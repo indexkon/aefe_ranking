@@ -1,5 +1,3 @@
-https://indexkon.github.io/aefe_ranking/
-
 # AEFE 全球法国国际学校排名（2024–2026）
 
 一个纯静态、零后端依赖的交互式择校数据看板，基于 2024–2026 连续三届法国普通高中会考（Baccalauréat général）官方与公开数据，对全球 AEFE（法国海外教育署）认证法国国际学校进行统一口径的统计精算、横向对比与跨年趋势分析。
@@ -57,3 +55,14 @@ $$\text{Score}_i = \hat{\mu}_i^{\text{EB}} - \lambda \cdot \sqrt{\frac{\hat{\sig
 - **学费区间**：按法语标准轨年费折合欧元划分 5 档（`< €5k`、`€5k–€9k`、`€9k–€15k`、`€15k–€23k`、`> €23k`），123 所重点学校核对自 2025/26 官网价目及 MumExpat/Axiom 公开汇总，其余标注 `(参考)` 为按所在国家与体制的参考区间，不含餐费、校车及首年注册/债券费。
 
 ---
+
+## 一键部署到 GitHub Pages
+
+本项目为纯前端静态站点，无需任何构建工具（Node/npm）：
+
+1. 在 GitHub 新建一个公开仓库（例如 `aefe-schools-ranking`）。
+2. 将本压缩包解压后文件夹内的所有文件（`index.html`、`data.js`、`manifest.webmanifest`、`sw.js`、`README.md`、`.nojekyll` 及 `icons/` 目录）直接上传至仓库根目录。
+3. 打开仓库的 **Settings → Pages**：
+   - **Source** 选择 `Deploy from a branch`
+   - **Branch** 选择 `main`（或 `master`），目录保持 `/ (root)`，点击 **Save**。
+4. 等待约 1 分钟即可通过 `https://<你的用户名>.github.io/<仓库名>/` 访问，并在手机/电脑浏览器中一键安装至桌面。
