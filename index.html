@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AEFE 全球法国国际学校排名</title>
+<meta name="description" content="基于 2024–2026 法国普通高中会考（Bac général）成绩的 AEFE 全球法国国际学校统计精算排名，支持单年与合并稳态对比、大洲/国家/学费区间/办学体制筛选及个人收藏夹。">
+<meta name="theme-color" content="#0b1f33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AEFE 排名">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --navy: #0b1f33;
+  --navy-2: #153657;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --teal: #0f766e;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --tier-s-bg: #fef3c7; --tier-s-fg: #92400e; --tier-s-bd: #f59e0b;
+  --tier-ap-bg: #dbeafe; --tier-ap-fg: #1e40af; --tier-ap-bd: #60a5fa;
+  --tier-a-bg: #d1fae5; --tier-a-fg: #065f46; --tier-a-bd: #34d399;
+  --tier-b-bg: #f1f5f9; --tier-b-fg: #334155; --tier-b-bd: #cbd5e1;
+  --tier-c-bg: #f8fafc; --tier-c-fg: #64748b; --tier-c-bd: #e2e8f0;
+  --c-tb: #1d4ed8; --c-b: #0ea5e9; --c-ab: #94a3b8; --c-sm: #cbd5e1; --c-f: #ef4444;
+  --radius: 11px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --shadow-md: 0 4px 16px rgba(15,23,42,.08);
+  --shadow-lg: 0 18px 42px rgba(15,23,42,.20);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+/* Header */
+.topbar {
+  background: linear-gradient(135deg, #0b1f33 0%, #163b60 100%);
+  color: #fff;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 10px rgba(11,31,51,.18);
+}
+.topbar-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.brand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(255,255,255,.14);
+  color: #e0f2fe;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.lambda-group {
+  display: inline-flex;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 8px;
+  padding: 2px;
+  align-items: center;
+}
+.lambda-label {
+  font-size: 11px;
+  color: #cbd5e1;
+  padding: 0 6px 0 8px;
+}
+.lambda-btn {
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.lambda-btn:hover { background: rgba(255,255,255,.12); }
+.lambda-btn.active {
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.btn-top {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.btn-top:hover { background: rgba(255,255,255,.2); }
+.btn-top.highlight {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0f172a;
+  font-weight: 700;
+}
+.btn-top.highlight:hover { background: #fbbf24; }
+.btn-top.fav-btn-top.has-favs {
+  border-color: #fbbf24;
+  background: rgba(245,158,11,.22);
+  color: #fef3c7;
+}
+.btn-top:disabled { opacity: .42; cursor: not-allowed; }
+
+/* Main Container */
+.container {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px 20px 44px;
+}
+
+/* Board Tabs */
+.tabs-wrap {
+  margin-bottom: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs {
+  display: inline-flex;
+  gap: 5px;
+  background: var(--surface);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  min-width: max-content;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: #f1f5f9; color: var(--text); }
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15,41,66,.22);
+}
+.tab-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.08);
+  color: var(--text-muted);
+}
+.tab-btn.active .tab-count { background: rgba(255,255,255,.22); color: #fff; }
+.tab-divider { width: 1px; background: var(--border); margin: 4px 2px; }
+.tab-tag {
+  font-size: 10px;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.tab-btn.active .tab-tag { background: #f59e0b; color: #0f172a; }
+
+/* Board Banner */
+.board-banner {
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-title {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.kpi-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.tier-pills-mini { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.tp-mini {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+/* Filter Bar */
+.filter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.search-box {
+  flex: 1;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 9px 32px 9px 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: var(--text);
+  background: var(--surface-2);
+}
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(29,78,216,.10);
+}
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 16px;
+  display: none;
+  padding: 4px;
+}
+.btn-mobile-filter {
+  display: none;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.filter-select {
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+.filter-select:focus { outline: none; border-color: var(--primary); }
+.btn-reset {
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-reset:hover { background: #f1f5f9; color: var(--text); }
+.region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  align-items: center;
+}
+.r-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.r-pill:hover { border-color: var(--border-strong); color: var(--text); }
+.r-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+.r-pill.fav-pill.active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+
+/* Mobile sort bar (only visible <= 860px) */
+.mobile-sort-bar {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.mobile-sort-bar select {
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-size: 12px;
+  background: #fff;
+  color: var(--text);
+}
+
+/* Badges & Tags */
+.tier-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  min-width: 34px;
+  text-align: center;
+}
+.tier-S { background: var(--tier-s-bg); color: var(--tier-s-fg); border-color: var(--tier-s-bd); }
+.tier-Ap { background: var(--tier-ap-bg); color: var(--tier-ap-fg); border-color: var(--tier-ap-bd); }
+.tier-A { background: var(--tier-a-bg); color: var(--tier-a-fg); border-color: var(--tier-a-bd); }
+.tier-B { background: var(--tier-b-bg); color: var(--tier-b-fg); border-color: var(--tier-b-bd); }
+.tier-C { background: var(--tier-c-bg); color: var(--tier-c-fg); border-color: var(--tier-c-bd); }
+
+.chip {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+  display: inline-block;
+}
+.chip-yr3 { background: #dcfce7; color: #166534; }
+.chip-yr2 { background: #e0f2fe; color: #075985; }
+.chip-yr1 { background: #fef3c7; color: #92400e; }
+.chip-warn { background: #ffedd5; color: #9a3412; }
+
+.gov-EGD  { background: #e0e7ff; color: #3730a3; }
+.gov-CONV { background: #ccfbf1; color: #115e59; }
+.gov-PART { background: #f3e8ff; color: #6b21a8; }
+
+.fee-T1 { background: #ecfdf5; color: #065f46; }
+.fee-T2 { background: #eff6ff; color: #1e40af; }
+.fee-T3 { background: #fefce8; color: #854d0e; }
+.fee-T4 { background: #fff7ed; color: #9a3412; }
+.fee-T5 { background: #fef2f2; color: #991b1b; }
+
+/* Star favorite button */
+.star-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+  color: #cbd5e1;
+  transition: transform .12s, color .12s;
+}
+.star-btn:hover { color: #f59e0b; transform: scale(1.15); }
+.star-btn.is-fav { color: #f59e0b; }
+
+/* Desktop Table */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.legend-items { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+.table-scroll { overflow-x: auto; }
+table.rank-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1140px;
+}
+table.rank-table thead th {
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+table.rank-table thead th.sortable { cursor: pointer; }
+table.rank-table thead th.sortable:hover { color: var(--navy); background: #f1f5f9; }
+table.rank-table thead th.num, table.rank-table tbody td.num { text-align: right; }
+table.rank-table thead th.center, table.rank-table tbody td.center { text-align: center; }
+.sort-ind { margin-left: 3px; font-size: 10px; opacity: .5; }
+th.sorted .sort-ind { opacity: 1; color: var(--primary); }
+
+table.rank-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background .12s;
+}
+table.rank-table tbody tr:hover { background: #f8fafc; }
+table.rank-table tbody tr.selected-row { background: #eff6ff; }
+table.rank-table tbody td { padding: 9px 8px; vertical-align: middle; }
+
+.rank-num { font-size: 14px; font-weight: 700; color: var(--navy); }
+.rank-local { font-size: 10.5px; color: var(--teal); font-weight: 600; display: block; }
+.school-cell-title {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.school-cell-sub {
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.score-main { font-size: 15px; font-weight: 700; color: var(--navy); }
+.ci-sub { font-size: 11px; color: var(--text-light); display: block; }
+
+/* Mini stacked distribution bar */
+.dist-wrap { min-width: 162px; }
+.dist-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e2e8f0;
+  margin-bottom: 4px;
+}
+.dist-bar > span { display: block; height: 100%; }
+.db-tb { background: var(--c-tb); }
+.db-b  { background: var(--c-b); }
+.db-ab { background: var(--c-ab); }
+.db-sm { background: var(--c-sm); }
+.db-f  { background: var(--c-f); }
+.dist-nums {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  white-space: nowrap;
+}
+.dist-nums b { color: var(--text); }
+.sigma-tag {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 2px;
+}
+.sg-low { background: #ecfdf5; color: #047857; }
+.sg-mid { background: #f1f5f9; color: #475569; }
+.sg-hi  { background: #fff7ed; color: #c2410c; }
+.trend-mini { font-size: 11px; color: var(--text-muted); line-height: 1.45; white-space: nowrap; }
+.delta-up { color: #059669; font-weight: 600; }
+.delta-dn { color: #dc2626; font-weight: 600; }
+
+/* Mobile Card List (hidden on desktop) */
+.mobile-cards { display: none; padding: 10px; gap: 10px; flex-direction: column; background: var(--bg); }
+.m-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 13px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.m-card.selected-row { border-color: var(--primary); background: #f8fbff; }
+.m-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.m-card-rank-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.m-card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.m-cmp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.m-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 6px 0 3px;
+  line-height: 1.35;
+}
+.m-card-loc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.m-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.m-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid #edf2f7;
+  border-radius: 8px;
+  padding: 7px 8px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.m-met-lbl { font-size: 10px; color: var(--text-light); }
+.m-met-val { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+.m-met-sub { font-size: 10px; color: var(--text-muted); }
+
+.empty-state {
+  text-align: center;
+  padding: 46px 20px;
+  color: var(--text-light);
+}
+
+/* Overlays, Drawers & Modals */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.5);
+  z-index: 900;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+.overlay.open { display: block; }
+.drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(640px, 100vw);
+  height: 100dvh;
+  background: #fff;
+  z-index: 950;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform .22s ease;
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: calc(15px + env(safe-area-inset-top)) 18px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-2);
+}
+.drawer-head h2 { margin: 0; font-size: 16.5px; color: var(--navy); line-height: 1.3; }
+.drawer-close {
+  border: 1px solid var(--border);
+  background: #fff;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.drawer-body {
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  flex: 1;
+}
+.d-section { margin-bottom: 18px; }
+.d-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 9px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.info-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.kv-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.kv-lbl { font-size: 11px; color: var(--text-light); }
+.kv-val { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+.board-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.bm-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 4px;
+  text-align: center;
+}
+.bm-box.active-b { border-color: var(--primary); background: var(--primary-soft); }
+.bm-yr { font-size: 10.5px; color: var(--text-light); font-weight: 600; }
+.bm-rk { font-size: 14px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+.bm-sc { font-size: 11px; color: var(--text-muted); }
+
+table.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.mini-table th, table.mini-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: right; }
+table.mini-table th:first-child, table.mini-table td:first-child { text-align: left; }
+table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-weight: 600; }
+
+.fav-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.fav-item:hover { border-color: var(--primary); background: #f8fbff; }
+
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(.96);
+  width: min(1020px, 95vw);
+  max-height: 88dvh;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 960;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal.open { display: flex; transform: translate(-50%, -50%) scale(1); }
+.modal-head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.modal-head h2 { margin: 0; font-size: 16px; color: var(--navy); }
+.modal-body { padding: 16px 18px 22px; overflow-y: auto; flex: 1; }
+.formula-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 11px 13px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+.footer-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE <= 860px)
+   ===================================================== */
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .topbar { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+  .brand-logo { width: 32px; height: 32px; }
+  .brand h1 { font-size: 16px; }
+  .brand p { display: none; }
+  .lambda-label { display: none; }
+  .top-actions { width: 100%; justify-content: space-between; gap: 5px; }
+  .btn-top { padding: 5px 8px; font-size: 11.5px; }
+  .lambda-btn { padding: 4px 7px; font-size: 11px; }
+  .container { padding: 12px 12px 36px; }
+  .kpi-grid { gap: 8px; }
+  .kpi-card { padding: 10px 11px; }
+  .kpi-val { font-size: 17.5px; }
+  .btn-mobile-filter { display: inline-flex; align-items: center; gap: 4px; }
+  .filter-selects { display: none; margin-top: 10px; grid-template-columns: 1fr 1fr; }
+  .filter-selects.mobile-open { display: grid; }
+  .desktop-table-wrap { display: none; }
+  .mobile-cards { display: flex; }
+  .mobile-sort-bar { display: flex; }
+  .legend-bar { font-size: 11px; padding: 8px 11px; }
+  .legend-hint { display: none; }
+  .board-mini-grid { grid-template-columns: repeat(3, 1fr); }
+  .info-kv-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="./icons/icon-192.png" alt="AEFE" class="brand-logo">
+      <div>
+        <h1>
+          AEFE 全球法国国际学校排名
+          <span class="brand-badge">2024–2026</span>
+        </h1>
+        <p>基于法国普通高中会考（Bac général）统计精算 · 含学费区间、办学体制与三年稳态对照</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lambda-group" title="风险惩罚系数 λ：0.0 为中性无偏期望，越高越偏好大样本低分化">
+        <span class="lambda-label">系数 λ</span>
+        <button class="lambda-btn active" data-lam="0">0.0 中性</button>
+        <button class="lambda-btn" data-lam="0.5">0.5 稳健</button>
+        <button class="lambda-btn" data-lam="1">1.0 保守</button>
+      </div>
+      <button id="btnWatchlist" class="btn-top fav-btn-top">★ 收藏夹 (<span id="favCountTop">0</span>)</button>
+      <button id="btnCompare" class="btn-top" disabled>对比 (<span id="cmpCount">0</span>/5)</button>
+      <button id="btnInstall" class="btn-top">📲 添加桌面</button>
+      <button id="btnExport" class="btn-top">导出</button>
+      <button id="btnMethod" class="btn-top">方法论</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 5-Board Switcher -->
+  <div class="tabs-wrap">
+    <div class="tabs" id="boardTabs">
+      <button class="tab-btn active" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
+      <button class="tab-btn" data-board="2025">2025 单年 <span class="tab-count" id="tc-2025"></span></button>
+      <button class="tab-btn" data-board="2024">2024 单年 <span class="tab-count" id="tc-2024"></span></button>
+      <div class="tab-divider"></div>
+      <button class="tab-btn" data-board="25_26">25+26 合并 <span class="tab-count" id="tc-25_26"></span></button>
+      <button class="tab-btn" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
+    </div>
+  </div>
+
+  <div class="board-banner" id="boardBanner"></div>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">当前筛选校数 / 样本量</div>
+      <div class="kpi-val mono" id="kpiSchools">-</div>
+      <div class="kpi-sub" id="kpiStudents">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">筛选平均精算分 / 先验基准</div>
+      <div class="kpi-val mono" id="kpiAvgScore">-</div>
+      <div class="kpi-sub" id="kpiPrior">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">筛选平均 TB 率 / 全过校占比</div>
+      <div class="kpi-val mono" id="kpiAvgTB">-</div>
+      <div class="kpi-sub" id="kpiPass100">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">梯队分布（点击筛选）</div>
+      <div class="tier-pills-mini" id="kpiTiers"></div>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="filter-card">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索学校、城市或国家（中法文皆可：香港、瓦伦西亚、波尔图、都灵、FIS、Madrid）">
+        <button class="search-clear" id="searchClear" title="清空">×</button>
+      </div>
+      <button class="btn-mobile-filter" id="btnMobileFilter">⚙ 筛选<span id="activeFilterBadge"></span></button>
+    </div>
+
+    <div class="filter-selects" id="filterSelects">
+      <select class="filter-select" id="regionSelect"><option value="ALL">全部大洲 / 区域</option></select>
+      <select class="filter-select" id="countrySelect"><option value="ALL">全部国家</option></select>
+      <select class="filter-select" id="govSelect">
+        <option value="ALL">全部办学体制</option>
+        <option value="EGD">AEFE 直属 (EGD)</option>
+        <option value="CONV">AEFE 协约 (Conventionné)</option>
+        <option value="PART">AEFE 合作 (Partenaire)</option>
+      </select>
+      <select class="filter-select" id="feeSelect">
+        <option value="ALL">全部学费区间 (年/欧)</option>
+        <option value="T1">&lt; €5k/年 · 亲民档</option>
+        <option value="T2">€5k–€9k/年 · 高性价比</option>
+        <option value="T3">€9k–€15k/年 · 中高端</option>
+        <option value="T4">€15k–€23k/年 · 国际大都会</option>
+        <option value="T5">&gt; €23k/年 · 顶奢档</option>
+      </select>
+      <select class="filter-select" id="tierSelect">
+        <option value="ALL">全部梯队</option>
+        <option value="S">Tier S (≥15.80)</option>
+        <option value="A+">Tier A+ (15.10–15.79)</option>
+        <option value="A">Tier A (14.55–15.09)</option>
+        <option value="B">Tier B (14.00–14.54)</option>
+        <option value="C">Tier C (&lt;14.00)</option>
+      </select>
+      <select class="filter-select" id="sizeSelect">
+        <option value="ALL">全部考生规模</option>
+        <option value="large">大校 (N ≥ 100)</option>
+        <option value="mid">中校 (50 ≤ N &lt; 100)</option>
+        <option value="small">小校 (N &lt; 50)</option>
+      </select>
+      <select class="filter-select" id="coverageSelect" style="display:none;">
+        <option value="ALL">全部数据年数</option>
+        <option value="FULL">仅看完整连续年份</option>
+        <option value="GE2">至少 2 年完整数据</option>
+      </select>
+      <button class="btn-reset" id="btnReset">重置筛选</button>
+    </div>
+
+    <div class="region-pills" id="regionPills"></div>
+  </section>
+
+  <!-- Main Content Card (Desktop Table + Mobile Cards) -->
+  <section class="table-card">
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span>成绩分布条：</span>
+        <span><i class="lg-dot db-tb"></i>TB (16–20)</span>
+        <span><i class="lg-dot db-b"></i>B (14–16)</span>
+        <span><i class="lg-dot db-ab"></i>AB (12–14)</span>
+        <span><i class="lg-dot db-sm"></i>SM (10–12)</span>
+        <span><i class="lg-dot db-f"></i>未过 (&lt;10)</span>
+      </div>
+      <div class="legend-hint">点击任意学校查看 2024–2026 三年详情 · 点 ☆ 收藏 · 勾选 2–5 校横向对比</div>
+    </div>
+
+    <!-- Mobile Sort Bar -->
+    <div class="mobile-sort-bar">
+      <span id="mobileResultCount">共 0 所学校</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span>排序：</span>
+        <select id="mobileSortSelect">
+          <option value="rank:asc">精算排名 (高→低)</option>
+          <option value="TB:desc">TB 率 (高→低)</option>
+          <option value="N:desc">考生规模 N (大→小)</option>
+          <option value="fee:asc">学费区间 (低→高)</option>
+          <option value="sg:asc">校内离散度 σ (稳→散)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Desktop Table -->
+    <div class="table-scroll desktop-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th class="center" style="width:34px;" title="收藏">★</th>
+            <th class="center" style="width:34px;" title="横向对比">比</th>
+            <th class="center sortable sorted" data-sort="rank" style="width:62px;">排名<span class="sort-ind">▲</span></th>
+            <th class="center" style="width:58px;">梯队</th>
+            <th style="min-width:240px;">学校 / 城市与国家</th>
+            <th class="center sortable" data-sort="gov" style="width:84px;">办学体制<span class="sort-ind">⇅</span></th>
+            <th class="center sortable" data-sort="fee" style="width:122px;">学费区间<span class="sort-ind">⇅</span></th>
+            <th class="num sortable" data-sort="N" style="width:74px;">考生 N<span class="sort-ind">⇅</span></th>
+            <th class="num sortable" data-sort="score" style="width:118px;">精算分 / 95%CI<span class="sort-ind">⇅</span></th>
+            <th class="sortable" data-sort="TB" style="width:190px;">五档分布 (TB · TB+B · 过)<span class="sort-ind">⇅</span></th>
+            <th class="center sortable" data-sort="sg" style="width:76px;">离散 σ<span class="sort-ind">⇅</span></th>
+            <th style="width:142px;" id="colExtraHead">原榜参考</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="mobile-cards" id="mobileCards"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      未找到符合当前筛选条件的学校，请尝试放宽筛选或清空关键词。
+    </div>
+  </section>
+
+  <div class="footer-note">
+    数据来源：Averroès e-learning（Bac général 2024–2026）、AEFE 官方办学名录、各校 2025/26 公开收费标准及 MumExpat 欧元折算参考。<br>
+    学费区间为法语标准轨年费参考（不含餐费、校车及首年注册/债券费），标“(参考)”者为国别估算；实际费用请以各校官网最新公告为准。
+  </div>
+</main>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- School Detail Slide-over Drawer -->
+<aside class="drawer" id="detailDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="min-width:0;">
+      <h2 id="dTitle">学校详情</h2>
+      <div id="dSub" style="font-size:12px;color:#475569;margin-top:4px;"></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+      <button id="dBtnFav" class="btn-reset" style="font-weight:600;">☆ 收藏</button>
+      <button id="dBtnCmp" class="btn-reset" style="font-weight:600;">+ 对比</button>
+      <button class="drawer-close" id="dClose">×</button>
+    </div>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</aside>
+
+<!-- Watchlist / Favorites Slide-over Drawer -->
+<aside class="drawer" id="favDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2>★ 我的择校收藏夹 (<span id="favDrawerCount">0</span>)</h2>
+      <div style="font-size:12px;color:#475569;margin-top:3px;">自动保存在本机浏览器中，支持离线查阅与一键横向对比</div>
+    </div>
+    <button class="drawer-close" id="favClose">×</button>
+  </div>
+  <div class="drawer-body" id="favBody"></div>
+</aside>
+
+<!-- Compare Modal -->
+<div class="modal" id="compareModal">
+  <div class="modal-head">
+    <h2>多校横向对比（学术稳态 · 办学体制 · 学费全景）</h2>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn-reset" id="btnClearCmp">清空已选</button>
+      <button class="drawer-close" id="cmpClose">×</button>
+    </div>
+  </div>
+  <div class="modal-body" id="cmpBody"></div>
+</div>
+
+<!-- Methodology Modal -->
+<div class="modal" id="methodModal">
+  <div class="modal-head">
+    <h2>精算方法论、办学体制与学费口径说明</h2>
+    <button class="drawer-close" id="methodClose">×</button>
+  </div>
+  <div class="modal-body">
+    <p style="margin-top:0;">本工具将 Averroès e-learning 发布的 2024–2026 三届法国普通高中会考（Bac général）分档成绩还原至 <strong>20 分制预期均分</strong>，并通过经验贝叶斯（Empirical Bayes）解决大小校样本量悬殊问题。</p>
+    <div class="formula-box">
+      <strong>第一步 · 分布还原（中性锚点）</strong><br>
+      <span class="mono">μ̂ᵢ = 17.2·p_TB + 15.0·p_B + 13.0·p_AB + 11.0·p_SM + 8.5·p_Fail</span><br>
+      <span class="mono">σ̂ᵢ² = Σ p_g·(w_g − μ̂ᵢ)² + 0.5</span>（含 0.5 分箱连续性校正）
+    </div>
+    <div class="formula-box">
+      <strong>第二步 · 经验贝叶斯平滑</strong><br>
+      <span class="mono">μ̂ᵢᴱᴮ = (Nᵢ·μ̂ᵢ + kᵢ·μ₀) / (Nᵢ + kᵢ), &nbsp; kᵢ = σ̂ᵢ² / τ̂²</span><br>
+      其中 <span class="mono">μ₀</span> 为当前榜考生加权全网均值，<span class="mono">τ̂²</span> 由矩估计法自动计算校际真实方差。
+    </div>
+    <div class="formula-box">
+      <strong>第三步 · 风险系数调整（默认 λ = 0.0 中性显示）</strong><br>
+      <span class="mono">Scoreᵢ = μ̂ᵢᴱᴮ − λ · √(σ̂ᵢ² / (Nᵢ + kᵢ))</span><br>
+      默认 <span class="mono">λ = 0.0</span> 直接呈现贝叶斯平滑后的无偏预期均分；切换 <span class="mono">0.5 稳健</span> 或 <span class="mono">1.0 保守</span> 可按风险厌恶程度惩罚小样本与高离散度学校。
+    </div>
+    <h4 style="margin:14px 0 6px;color:var(--navy);">AEFE 三类办学体制说明</h4>
+    <ul style="margin:0 0 12px;padding-left:18px;color:var(--text-muted);line-height:1.7;">
+      <li><strong>AEFE 直属 (EGD · Gestion directe)</strong>：由法国外交部下属 AEFE 直接运营管理并派驻公派师资，通常为各国历史最久的旗舰法国中学，学费受法国财政补贴较为稳定。</li>
+      <li><strong>AEFE 协约 (Conventionné)</strong>：由当地家长协会或非营利基金会运营，与 AEFE 签署行政及财务协约并派驻部分公派教师。</li>
+      <li><strong>AEFE 合作 (Partenaire)</strong>：通过法国教育部课程认证（Homologation）的独立私立/教会/MLF/OSUI 合作校，运营与定价高度自主，既含顶奢名校也含高性价比区域校。</li>
+    </ul>
+    <h4 style="margin:12px 0 6px;color:var(--navy);">学费区间与多年度合并口径</h4>
+    <ul style="margin:0;padding-left:18px;color:var(--text-muted);line-height:1.7;">
+      <li><strong>学费区间</strong>：按法语标准轨年费折合欧元分为 5 档（<code>&lt;€5k</code>、<code>€5k–€9k</code>、<code>€9k–€15k</code>、<code>€15k–€23k</code>、<code>&gt;€23k</code>），其中 123 所重点学校已核对 2025/26 公开收费表，其余标注“(参考)”为按国别基准估算。</li>
+      <li><strong>2024–2026 三年合并默认方案</strong>：2024 原表未列考生人数 <code>N</code>，采用各校 25–26 均人数代理（标 <code>~</code>）；仅合并具备完整五档分布的年份，2024 缺 B/AB 明细的学校（如都灵、纽约 LFNY）在列表中单标 2024 裸 TB 率作参考。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PWA Install Guide Modal -->
+<div class="modal" id="installModal" style="max-width:480px;">
+  <div class="modal-head">
+    <h2>📲 添加到手机 / 电脑桌面</h2>
+    <button class="drawer-close" id="installClose">×</button>
+  </div>
+  <div class="modal-body" id="installBody"></div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+const RAW_DATA = window.AEFE_DATA;
+
+const REGION_ORDER = ['EUROPE', 'ASIE', 'AMERIQUE', 'AMERIQUE_SUD', 'MOYEN_ORIENT', 'AFRIQUE'];
+const REGION_LABELS = {
+  EUROPE: '欧洲', ASIE: '亚太', AMERIQUE: '北美与中美',
+  AMERIQUE_SUD: '南美 (南半球)', MOYEN_ORIENT: '中东', AFRIQUE: '非洲'
+};
+
+const GOV_META = {
+  EGD:  { short: 'AEFE 直属', full: 'AEFE 直属 (EGD · Gestion directe)', cls: 'gov-EGD', order: 1 },
+  CONV: { short: 'AEFE 协约', full: 'AEFE 协约 (Conventionné)', cls: 'gov-CONV', order: 2 },
+  PART: { short: 'AEFE 合作', full: 'AEFE 合作 (Partenaire)', cls: 'gov-PART', order: 3 }
+};
+
+const FEE_META = {
+  T1: { label: '< €5k/年', cls: 'fee-T1', order: 1 },
+  T2: { label: '€5k–€9k/年', cls: 'fee-T2', order: 2 },
+  T3: { label: '€9k–€15k/年', cls: 'fee-T3', order: 3 },
+  T4: { label: '€15k–€23k/年', cls: 'fee-T4', order: 4 },
+  T5: { label: '> €23k/年', cls: 'fee-T5', order: 5 }
+};
+
+const BOARD_META = {
+  '2026': { banner: '<strong>2026 单年精算（132 校）</strong>：已剔除中东与马里 53 所平时分替代校及 &lt;20 人小校。' },
+  '2025': { banner: '<strong>2025 单年精算（175 校）</strong>：含中东与纽约 LFNY、米兰、慕尼黑、卢森堡等 2026 缺席强校。' },
+  '2024': { banner: '<strong>2024 单年精算（127 校）</strong>：2024 原表无人数列，借用各校 25–26 均人数（标 ~）平滑。' },
+  '25_26': { banner: '<strong>2025+2026 两年合并（202 校 · 26,020 人次）</strong>：按两年实际考生人数精确加权合并（总 N ≥ 20）。' },
+  '24_25_26': { banner: '<strong>2024–2026 三年合并默认方案（223 校 · 37,801 人次）</strong>：等年权合并完整五档年份，过滤单年波动。' }
+};
+
+// Persistent Favorites
+const FAV_KEY = 'aefe_ranking_favs_v1';
+function loadFavs() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    return Array.isArray(arr) ? arr.filter(id => RAW_DATA.schools[id]) : [];
+  } catch { return []; }
+}
+function saveFavs(arr) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
+}
+
+// App State (Default λ = 0.0 中性)
+const state = {
+  board: '2026',
+  lam: 0.0,
+  region: 'ALL',
+  country: 'ALL',
+  gov: 'ALL',
+  fee: 'ALL',
+  tier: 'ALL',
+  size: 'ALL',
+  coverage: 'ALL',
+  onlyFav: false,
+  search: '',
+  sortKey: 'rank',
+  sortDir: 'asc',
+  compareIds: [],
+  favIds: loadFavs()
+};
+
+function computeBoardRows(bkey, lam) {
+  const b = RAW_DATA.boards[bkey];
+  const mu0 = b.mu0, tau2 = b.tau2;
+  const rows = b.rows.map(r => {
+    const s = RAW_DATA.schools[r.id];
+    const k = r.vr / tau2;
+    const mu_eb = (r.N * r.mu + k * mu0) / (r.N + k);
+    const se = Math.sqrt(r.vr / (r.N + k));
+    const score = mu_eb - lam * se;
+    const ci_lo = mu_eb - 1.96 * se;
+    const ci_hi = mu_eb + 1.96 * se;
+    const tbb = +(r.TB + r.B).toFixed(1);
+    const tier = score >= 15.80 ? 'S' : score >= 15.10 ? 'A+' : score >= 14.55 ? 'A' : score >= 14.00 ? 'B' : 'C';
+    const gm = GOV_META[s.g] || GOV_META.PART;
+    const fm = FEE_META[s.f] || FEE_META.T2;
+    const searchBlob = (s.n + ' ' + s.c + ' ' + s.cz + ' ' + s.cf + ' ' + s.cn + ' ' + s.rz + ' ' + gm.full + ' ' + s.ft).toLowerCase();
+    return { ...r, s, mu_eb, se, score, ci_lo, ci_hi, tbb, tier, govOrder: gm.order, feeOrder: fm.order, searchBlob };
+  });
+  rows.sort((a, b) => (b.score - a.score) || (b.mu_eb - a.mu_eb) || (b.N - a.N));
+  rows.forEach((r, idx) => r.rank = idx + 1);
+  return { rows, mu0, tau2, total_N: b.total_N };
+}
+
+function getAllBoardsComputed(lam) {
+  const out = {};
+  for (const k of Object.keys(RAW_DATA.boards)) out[k] = computeBoardRows(k, lam);
+  return out;
+}
+
+let COMPUTED = getAllBoardsComputed(state.lam);
+
+function updateTabCounts() {
+  for (const k of Object.keys(RAW_DATA.boards)) {
+    const el = document.getElementById('tc-' + k);
+    if (el) el.textContent = RAW_DATA.boards[k].rows.length;
+  }
+}
+
+function getTierClass(t) {
+  return t === 'S' ? 'tier-S' : t === 'A+' ? 'tier-Ap' : t === 'A' ? 'tier-A' : t === 'B' ? 'tier-B' : 'tier-C';
+}
+function getSigmaMeta(sg) {
+  if (sg < 2.0) return ['极整齐', 'sg-low'];
+  if (sg <= 2.28) return ['稳健', 'sg-mid'];
+  return ['偏分化', 'sg-hi'];
+}
+function getSizeCat(n, isMerged, yrsCount) {
+  const ann = isMerged ? (n / Math.max(1, yrsCount)) : n;
+  return ann >= 100 ? 'large' : ann >= 50 ? 'mid' : 'small';
+}
+
+function toggleFav(sid) {
+  const idx = state.favIds.indexOf(sid);
+  if (idx >= 0) state.favIds.splice(idx, 1);
+  else state.favIds.push(sid);
+  saveFavs(state.favIds);
+  updateFavUI();
+  renderAll();
+  if (document.getElementById('favDrawer').classList.contains('open')) renderFavDrawer();
+  if (currentDetailId === sid && document.getElementById('detailDrawer').classList.contains('open')) {
+    document.getElementById('dBtnFav').textContent = state.favIds.includes(sid) ? '★ 已收藏' : '☆ 收藏';
+  }
+}
+
+function updateFavUI() {
+  const cnt = state.favIds.length;
+  document.getElementById('favCountTop').textContent = cnt;
+  document.getElementById('btnWatchlist').classList.toggle('has-favs', cnt > 0);
+}
+
+function populateRegionAndCountryControls() {
+  const cur = COMPUTED[state.board].rows;
+  const rCounts = {};
+  cur.forEach(r => { rCounts[r.s.rc] = (rCounts[r.s.rc] || 0) + 1; });
+
+  document.getElementById('regionSelect').innerHTML =
+    `<option value="ALL">全部大洲 / 区域 (${cur.length})</option>` +
+    REGION_ORDER.filter(rc => rCounts[rc]).map(rc =>
+      `<option value="${rc}" ${state.region===rc?'selected':''}>${REGION_LABELS[rc]} (${rCounts[rc]})</option>`
+    ).join('');
+
+  const favInBoard = cur.filter(r => state.favIds.includes(r.id)).length;
+  document.getElementById('regionPills').innerHTML =
+    `<button class="r-pill fav-pill ${state.onlyFav?'active':''}" data-fav-toggle="1">★ 只看收藏 (${favInBoard})</button>` +
+    `<button class="r-pill ${!state.onlyFav && state.region==='ALL'?'active':''}" data-reg="ALL">全部 (${cur.length})</button>` +
+    REGION_ORDER.filter(rc => rCounts[rc]).map(rc =>
+      `<button class="r-pill ${state.region===rc?'active':''}" data-reg="${rc}">${REGION_LABELS[rc]} (${rCounts[rc]})</button>`
+    ).join('');
+
+  const cMap = {};
+  cur.forEach(r => {
+    if (state.region !== 'ALL' && r.s.rc !== state.region) return;
+    if (!cMap[r.s.cf]) cMap[r.s.cf] = { cf: r.s.cf, cn: r.s.cn, cnt: 0 };
+    cMap[r.s.cf].cnt++;
+  });
+  const cList = Object.values(cMap).sort((a, b) => b.cnt - a.cnt || a.cn.localeCompare(b.cn, 'zh-CN'));
+  if (state.country !== 'ALL' && !cMap[state.country]) state.country = 'ALL';
+
+  document.getElementById('countrySelect').innerHTML =
+    `<option value="ALL">全部国家 (${cList.length} 国)</option>` +
+    cList.map(c => `<option value="${c.cf.replace(/"/g,'&quot;')}" ${state.country===c.cf?'selected':''}>${c.cn} · ${c.cf} (${c.cnt})</option>`).join('');
+
+  const covSel = document.getElementById('coverageSelect');
+  const isMerged = state.board === '25_26' || state.board === '24_25_26';
+  covSel.style.display = isMerged ? '' : 'none';
+  if (isMerged) {
+    const maxY = state.board === '24_25_26' ? 3 : 2;
+    covSel.options[1].text = `仅看 ${maxY} 年完整校`;
+    covSel.options[2].style.display = maxY === 3 ? '' : 'none';
+    if (maxY === 2 && state.coverage === 'GE2') state.coverage = 'FULL';
+  }
+
+  // Active filter count badge for mobile toggle button
+  let af = 0;
+  if (state.region !== 'ALL') af++;
+  if (state.country !== 'ALL') af++;
+  if (state.gov !== 'ALL') af++;
+  if (state.fee !== 'ALL') af++;
+  if (state.tier !== 'ALL') af++;
+  if (state.size !== 'ALL') af++;
+  if (isMerged && state.coverage !== 'ALL') af++;
+  document.getElementById('activeFilterBadge').textContent = af ? ` (${af})` : '';
+}
+
+function getFilteredRows() {
+  const cur = COMPUTED[state.board].rows;
+  const isMerged = state.board === '25_26' || state.board === '24_25_26';
+  const maxY = state.board === '24_25_26' ? 3 : (state.board === '25_26' ? 2 : 1);
+  const q = state.search.trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  let filtered = cur.filter(r => {
+    if (state.onlyFav && !state.favIds.includes(r.id)) return false;
+    if (state.region !== 'ALL' && r.s.rc !== state.region) return false;
+    if (state.country !== 'ALL' && r.s.cf !== state.country) return false;
+    if (state.gov !== 'ALL' && r.s.g !== state.gov) return false;
+    if (state.fee !== 'ALL' && r.s.f !== state.fee) return false;
+    if (state.tier !== 'ALL' && r.tier !== state.tier) return false;
+    if (state.size !== 'ALL' && getSizeCat(r.N, isMerged, r.yi.length) !== state.size) return false;
+    if (isMerged && state.coverage === 'FULL' && r.yi.length < maxY) return false;
+    if (isMerged && state.coverage === 'GE2' && r.yi.length < 2) return false;
+    if (tokens.length && !tokens.every(t => r.searchBlob.includes(t))) return false;
+    return true;
+  });
+
+  const dir = state.sortDir === 'asc' ? 1 : -1;
+  filtered.sort((a, b) => {
+    let va, vb;
+    if (state.sortKey === 'gov') { va = a.govOrder; vb = b.govOrder; }
+    else if (state.sortKey === 'fee') { va = a.feeOrder; vb = b.feeOrder; }
+    else { va = a[state.sortKey]; vb = b[state.sortKey]; }
+    return (va - vb) * dir || (a.rank - b.rank);
+  });
+  return filtered;
+}
+
+function renderAll() {
+  const bInfo = COMPUTED[state.board];
+  const isMerged = state.board === '25_26' || state.board === '24_25_26';
+  document.getElementById('boardBanner').innerHTML =
+    `<div>${BOARD_META[state.board].banner}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ₀=${bInfo.mu0.toFixed(2)} · τ̂=${Math.sqrt(bInfo.tau2).toFixed(2)} · λ=${state.lam.toFixed(1)}</div>`;
+
+  populateRegionAndCountryControls();
+  const rows = getFilteredRows();
+
+  // KPIs
+  const totalBoardSchools = bInfo.rows.length;
+  const fStudents = rows.reduce((acc, r) => acc + r.N, 0);
+  document.getElementById('kpiSchools').textContent = `${rows.length} / ${totalBoardSchools}`;
+  document.getElementById('kpiStudents').textContent = `${fStudents.toLocaleString()} ${isMerged ? '人次' : '名考生'}`;
+  document.getElementById('mobileResultCount').textContent = `共 ${rows.length} 所学校`;
+
+  if (rows.length > 0) {
+    const avgSc = rows.reduce((a, r) => a + r.score, 0) / rows.length;
+    const avgTB = rows.reduce((a, r) => a + r.TB, 0) / rows.length;
+    const pass100 = rows.filter(r => r.R >= 99.95).length;
+    document.getElementById('kpiAvgScore').textContent = avgSc.toFixed(2);
+    document.getElementById('kpiPrior').textContent = `基准 μ₀=${bInfo.mu0.toFixed(2)} · λ=${state.lam.toFixed(1)}`;
+    document.getElementById('kpiAvgTB').textContent = avgTB.toFixed(1) + '%';
+    document.getElementById('kpiPass100').textContent = `100% 全过：${pass100} 校 (${(pass100/rows.length*100).toFixed(0)}%)`;
+  } else {
+    ['kpiAvgScore','kpiPrior','kpiAvgTB','kpiPass100'].forEach(id => document.getElementById(id).textContent = '-');
+  }
+
+  const tCnt = { S:0, 'A+':0, A:0, B:0, C:0 };
+  rows.forEach(r => tCnt[r.tier]++);
+  document.getElementById('kpiTiers').innerHTML = ['S','A+','A','B','C'].map(t => {
+    const st = state.tier === t ? 'outline:2px solid #0b1f33;' : '';
+    return `<span class="tp-mini ${getTierClass(t)}" style="${st}" data-tier-click="${t}">${t}: ${tCnt[t]}</span>`;
+  }).join('');
+
+  document.getElementById('colExtraHead').textContent = isMerged ? '分年裸均走势' : '原榜参考';
+
+  document.querySelectorAll('th.sortable').forEach(th => {
+    const k = th.dataset.sort;
+    th.classList.toggle('sorted', k === state.sortKey);
+    const ind = th.querySelector('.sort-ind');
+    ind.textContent = k === state.sortKey ? (state.sortDir === 'asc' ? '▲' : '▼') : '⇅';
+  });
+
+  const tbody = document.getElementById('tableBody');
+  const mCards = document.getElementById('mobileCards');
+  const empty = document.getElementById('emptyState');
+  const isFiltered = state.onlyFav || state.region !== 'ALL' || state.country !== 'ALL' || state.gov !== 'ALL' || state.fee !== 'ALL' || state.tier !== 'ALL' || state.size !== 'ALL' || state.search.trim() !== '' || (isMerged && state.coverage !== 'ALL');
+
+  if (!rows.length) {
+    tbody.innerHTML = '';
+    mCards.innerHTML = '';
+    empty.style.display = 'block';
+    updateCompareBtn();
+    return;
+  }
+  empty.style.display = 'none';
+
+  const deskHtml = [];
+  const mobHtml = [];
+
+  rows.forEach((r, i) => {
+    const s = r.s;
+    const isCmp = state.compareIds.includes(r.id);
+    const isFav = state.favIds.includes(r.id);
+    const [sgText, sgCls] = getSigmaMeta(r.sg);
+    const gm = GOV_META[s.g] || GOV_META.PART;
+    const fm = FEE_META[s.f] || FEE_META.T2;
+
+    let badges = '';
+    if (isMerged) {
+      const yc = r.yi.length;
+      const yCls = yc === 3 ? 'chip-yr3' : yc === 2 ? 'chip-yr2' : 'chip-yr1';
+      badges += `<span class="chip ${yCls}">${yc}年(${r.yi.map(y=>String(y).slice(2)).join('+')})</span>`;
+      if (r.t24) badges += `<span class="chip chip-warn">24年TB ${r.t24}%</span>`;
+    } else if (r.nt) {
+      badges += `<span class="chip chip-warn">已校准</span>`;
+    }
+
+    let nMark = '';
+    if (r.Ns === 'proxy_2526' || r.Ns === 'proxy_cat') nMark = '<span title="2024借用25–26均人数代理" style="color:#d97706;">~</span>';
+    else if (r.Ns && (r.Ns.includes('fallback') || r.Ns.startsWith('>='))) nMark = '<span title="按保守下限代入" style="color:#d97706;">*</span>';
+    const annN = isMerged ? Math.round(r.N / r.yi.length) : r.N;
+    const sizeLabel = annN >= 100 ? '大校' : annN >= 50 ? '中校' : '小校';
+
+    let extraHtml = '';
+    if (isMerged && r.ym) {
+      const yrs = Object.keys(r.ym).sort();
+      const parts = yrs.map(y => `${y.slice(2)}:<b>${r.ym[y].toFixed(2)}</b>`).join(' · ');
+      let deltaHtml = '';
+      if (yrs.length >= 2) {
+        const d = r.ym[yrs[yrs.length-1]] - r.ym[yrs[0]];
+        deltaHtml = `<div class="${d>=0?'delta-up':'delta-dn'} mono">${d>=0?'+':''}${d.toFixed(2)}</div>`;
+      } else {
+        deltaHtml = `<div style="font-size:10px;color:#94a3b8;">单年样本</div>`;
+      }
+      extraHtml = `<div class="trend-mini mono">${parts}${deltaHtml}</div>`;
+    } else {
+      const catLabel = r.oc === '>=80' ? '大校' : r.oc === '<80' ? '中小' : (r.oc === '1000+' ? '千人+' : '500+');
+      extraHtml = `<div class="trend-mini">原${catLabel} <b>#${r.or}</b><div style="font-size:10px;color:#94a3b8;">${r.ip ? 'IP '+r.ip.toFixed(2) : '按TB排'}</div></div>`;
+    }
+
+    const cityDisplay = s.cz ? `${s.cz.split(' ')[0]} · ${s.c}` : s.c;
+
+    // Desktop Row
+    deskHtml.push(`<tr data-sid="${r.id}" class="${isCmp?'selected-row':''}">
+      <td class="center" onclick="event.stopPropagation()">
+        <button class="star-btn ${isFav?'is-fav':''}" data-fav="${r.id}" title="${isFav?'取消收藏':'加入收藏'}">${isFav?'★':'☆'}</button>
+      </td>
+      <td class="center" onclick="event.stopPropagation()">
+        <input type="checkbox" class="cmp-chk" data-sid="${r.id}" ${isCmp?'checked':''} aria-label="对比">
+      </td>
+      <td class="center mono">
+        <span class="rank-num">#${r.rank}</span>
+        ${isFiltered ? `<span class="rank-local">筛#${i+1}</span>` : ''}
+      </td>
+      <td class="center"><span class="tier-badge ${getTierClass(r.tier)}">${r.tier}</span></td>
+      <td>
+        <div class="school-cell-title">${s.n} ${badges}</div>
+        <div class="school-cell-sub">
+          <span>${cityDisplay}</span> · <span>${s.cn}</span> · <span class="chip">${s.rz}</span>
+        </div>
+      </td>
+      <td class="center"><span class="chip ${gm.cls}" title="${gm.full}">${gm.short}</span></td>
+      <td class="center">
+        <span class="chip ${fm.cls}">${fm.label}</span>
+        <span class="ci-sub" style="font-size:10px;margin-top:2px;">${s.ft}</span>
+      </td>
+      <td class="num mono">
+        <strong>${r.N}</strong>${nMark}
+        <span class="ci-sub">${sizeLabel}</span>
+      </td>
+      <td class="num mono">
+        <span class="score-main">${r.score.toFixed(2)}</span>
+        <span class="ci-sub">${r.ci_lo.toFixed(2)}–${r.ci_hi.toFixed(2)}</span>
+      </td>
+      <td>
+        <div class="dist-wrap">
+          <div class="dist-bar" title="TB ${r.TB}% | B ${r.B}% | AB ${r.AB}% | SM ${r.SM}% | 未过 ${r.F}%">
+            <span class="db-tb" style="width:${r.TB}%"></span>
+            <span class="db-b"  style="width:${r.B}%"></span>
+            <span class="db-ab" style="width:${r.AB}%"></span>
+            <span class="db-sm" style="width:${r.SM}%"></span>
+            <span class="db-f"  style="width:${r.F}%"></span>
+          </div>
+          <div class="dist-nums mono">
+            <span>TB <b>${r.TB.toFixed(1)}%</b></span>
+            <span>B+ <b>${r.tbb.toFixed(1)}%</b></span>
+            <span>过 <b>${r.R.toFixed(0)}%</b></span>
+          </div>
+        </div>
+      </td>
+      <td class="center mono">
+        <div>${r.sg.toFixed(2)}</div>
+        <span class="sigma-tag ${sgCls}">${sgText}</span>
+      </td>
+      <td>${extraHtml}</td>
+    </tr>`);
+
+    // Mobile Card
+    mobHtml.push(`<article class="m-card ${isCmp?'selected-row':''}" data-sid="${r.id}">
+      <div class="m-card-top">
+        <div class="m-card-rank-wrap mono">
+          <span class="rank-num">#${r.rank}</span>
+          ${isFiltered ? `<span class="chip" style="color:#0f766e;background:#f0fdfa;">筛#${i+1}</span>` : ''}
+          <span class="tier-badge ${getTierClass(r.tier)}">${r.tier}</span>
+          ${badges}
+        </div>
+        <div class="m-card-actions" onclick="event.stopPropagation()">
+          <label class="m-cmp-label"><input type="checkbox" class="cmp-chk" data-sid="${r.id}" ${isCmp?'checked':''}> 对比</label>
+          <button class="star-btn ${isFav?'is-fav':''}" data-fav="${r.id}" aria-label="收藏">${isFav?'★':'☆'}</button>
+        </div>
+      </div>
+      <div class="m-card-title">${s.n}</div>
+      <div class="m-card-loc">${cityDisplay} · ${s.cn} · ${s.rz}</div>
+      <div class="m-card-tags">
+        <span class="chip ${gm.cls}">${gm.short}</span>
+        <span class="chip ${fm.cls}">${s.ft}</span>
+        <span class="chip">N=${r.N}${r.Ns==='proxy_2526'||r.Ns==='proxy_cat'?'~':''} (${sizeLabel})</span>
+      </div>
+      <div class="m-card-metrics mono">
+        <div>
+          <div class="m-met-lbl">精算分</div>
+          <div class="m-met-val">${r.score.toFixed(2)}</div>
+          <div class="m-met-sub">${r.ci_lo.toFixed(1)}–${r.ci_hi.toFixed(1)}</div>
+        </div>
+        <div>
+          <div class="m-met-lbl">TB / TB+B</div>
+          <div class="m-met-val">${r.TB.toFixed(1)}%</div>
+          <div class="m-met-sub">B+ ${r.tbb.toFixed(1)}%</div>
+        </div>
+        <div>
+          <div class="m-met-lbl">通过 / 离散</div>
+          <div class="m-met-val">${r.R.toFixed(1)}%</div>
+          <div class="m-met-sub">σ ${r.sg.toFixed(2)} (${sgText})</div>
+        </div>
+      </div>
+      <div class="dist-bar" style="height:7px;margin-bottom:0;">
+        <span class="db-tb" style="width:${r.TB}%"></span>
+        <span class="db-b"  style="width:${r.B}%"></span>
+        <span class="db-ab" style="width:${r.AB}%"></span>
+        <span class="db-sm" style="width:${r.SM}%"></span>
+        <span class="db-f"  style="width:${r.F}%"></span>
+      </div>
+    </article>`);
+  });
+
+  tbody.innerHTML = deskHtml.join('');
+  mCards.innerHTML = mobHtml.join('');
+  updateCompareBtn();
+}
+
+function updateCompareBtn() {
+  const btn = document.getElementById('btnCompare');
+  document.getElementById('cmpCount').textContent = state.compareIds.length;
+  btn.disabled = state.compareIds.length < 2;
+  btn.classList.toggle('highlight', state.compareIds.length >= 2);
+}
+
+// --- SCHOOL DETAIL DRAWER ---
+let currentDetailId = null;
+
+function openDetail(sid) {
+  closeAllModals();
+  currentDetailId = sid;
+  const s = RAW_DATA.schools[sid];
+  const gm = GOV_META[s.g] || GOV_META.PART;
+  const fm = FEE_META[s.f] || FEE_META.T2;
+
+  document.getElementById('dTitle').textContent = s.n;
+  const cityTxt = s.cz ? `${s.cz.split(' ')[0]} (${s.c})` : s.c;
+  document.getElementById('dSub').textContent = `${cityTxt} · ${s.cn} (${s.cf}) · ${s.rz}`;
+
+  document.getElementById('dBtnFav').textContent = state.favIds.includes(sid) ? '★ 已收藏' : '☆ 收藏';
+  document.getElementById('dBtnCmp').textContent = state.compareIds.includes(sid) ? '✓ 已对比' : '+ 对比';
+
+  const bKeys = [
+    ['2024', '2024单年'], ['2025', '2025单年'], ['2026', '2026单年'],
+    ['25_26', '25+26合并'], ['24_25_26', '24–26合并']
+  ];
+  const bmHtml = bKeys.map(([k, lbl]) => {
+    const found = COMPUTED[k].rows.find(r => r.id === sid);
+    const active = k === state.board ? 'active-b' : '';
+    if (!found) {
+      return `<div class="bm-box ${active}"><div class="bm-yr">${lbl}</div><div class="bm-rk" style="color:#94a3b8;font-size:12px;">未入榜</div><div class="bm-sc">-</div></div>`;
+    }
+    return `<div class="bm-box ${active}">
+      <div class="bm-yr">${lbl}</div>
+      <div class="bm-rk mono">#${found.rank} <span class="tier-badge ${getTierClass(found.tier)}" style="font-size:9.5px;padding:0 4px;min-width:22px;">${found.tier}</span></div>
+      <div class="bm-sc mono">${found.score.toFixed(2)}</div>
+    </div>`;
+  }).join('');
+
+  // 3-year SVG Sparkline
+  const pts = [];
+  ['2024','2025','2026'].forEach((yr, idx) => {
+    const y = s.y[yr];
+    if (y && y.mu !== null) pts.push({ yr, idx, mu: y.mu });
+  });
+  let svgHtml = '';
+  if (pts.length > 0) {
+    const W = 520, H = 132, padL = 38, padR = 24, padT = 20, padB = 24;
+    const minY = Math.min(13.2, ...pts.map(p => p.mu)) - 0.35;
+    const maxY = Math.max(16.6, ...pts.map(p => p.mu)) + 0.3;
+    const xPos = idx => padL + idx * ((W - padL - padR) / 2);
+    const yPos = v => padT + (maxY - v) / (maxY - minY) * (H - padT - padB);
+    const yMu0 = yPos(14.5);
+    svgHtml = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+      <line x1="${padL}" y1="${yMu0}" x2="${W-padR}" y2="${yMu0}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+      <text x="${W-padR-2}" y="${yMu0-4}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50</text>
+      ${[13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
+        <line x1="${padL}" y1="${yPos(v)}" x2="${W-padR}" y2="${yPos(v)}" stroke="#e2e8f0"/>
+        <text x="${padL-6}" y="${yPos(v)+3}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
+      `).join('')}
+      ${['2024','2025','2026'].map((yr,i) => `<text x="${xPos(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">${yr}</text>`).join('')}
+      ${pts.length > 1 ? `<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="${pts.map(p=>`${xPos(p.idx).toFixed(1)},${yPos(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
+      ${pts.map(p => `
+        <circle cx="${xPos(p.idx)}" cy="${yPos(p.mu)}" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+        <text x="${xPos(p.idx)}" y="${yPos(p.mu)-9}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1f33">${p.mu.toFixed(2)}</text>
+      `).join('')}
+    </svg>`;
+  } else {
+    svgHtml = `<div style="color:#64748b;font-size:12px;">暂无完整五档均分趋势数据。</div>`;
+  }
+
+  const yrRowsHtml = ['2026','2025','2024'].map(yr => {
+    const y = s.y[yr];
+    const found = COMPUTED[yr].rows.find(r => r.id === sid);
+    if (!y) return `<tr><td><b>${yr}</b></td><td colspan="7" style="text-align:center;color:#94a3b8;">当年未收录</td></tr>`;
+    if (y.st && y.st !== 'ok' && y.st !== 'non_classe') {
+      return `<tr><td><b>${yr}</b></td><td colspan="7" style="text-align:center;color:#b45309;background:#fffbeb;">${y.st}</td></tr>`;
+    }
+    const fmt = v => v !== null && v !== undefined ? v.toFixed(1) + '%' : '-';
+    const nStr = y.N ? `${y.N}${y.Ns && y.Ns.startsWith('proxy') ? '~' : (y.Ns && y.Ns.includes('fallback') ? '*' : '')}` : '-';
+    const scStr = found ? `<b>${found.score.toFixed(2)}</b> (#${found.rank})` : (y.st === 'non_classe' ? '<span style="color:#94a3b8;">&lt;20人</span>' : '<span style="color:#94a3b8;">缺分档</span>');
+    return `<tr class="mono">
+      <td><b>${yr}</b></td><td>${nStr}</td><td>${fmt(y.R)}</td><td><b>${fmt(y.TB)}</b></td>
+      <td>${fmt(y.B)}</td><td>${fmt(y.AB)}</td><td>${y.mu !== null ? y.mu.toFixed(2) : '-'}</td><td>${scStr}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('dBody').innerHTML = `
+    <div class="d-section">
+      <h3>办学体制与学费参考</h3>
+      <div class="info-kv-grid">
+        <div class="kv-box">
+          <div class="kv-lbl">AEFE 办学体制</div>
+          <div class="kv-val"><span class="chip ${gm.cls}" style="font-size:12px;padding:2px 8px;">${gm.full}</span></div>
+        </div>
+        <div class="kv-box">
+          <div class="kv-lbl">法语标准轨年学费参考 ${s.fv ? '✓ 已核对25/26价目' : '· 区域估算'}</div>
+          <div class="kv-val"><span class="chip ${fm.cls}" style="font-size:12px;padding:2px 8px;">${fm.label}</span> <span class="mono" style="font-size:12.5px;margin-left:4px;">${s.ft}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="d-section">
+      <h3>五大榜单排位与精算分（当前 λ = ${state.lam.toFixed(1)}）</h3>
+      <div class="board-mini-grid">${bmHtml}</div>
+    </div>
+    <div class="d-section">
+      <h3>2024–2026 会考预期裸均分走势（20 分制）</h3>
+      ${svgHtml}
+    </div>
+    <div class="d-section">
+      <h3>三年原始数据明细</h3>
+      <div style="overflow-x:auto;">
+        <table class="mini-table">
+          <thead><tr><th>年份</th><th>N</th><th>过</th><th>TB</th><th>B</th><th>AB</th><th>裸均</th><th>精算分</th></tr></thead>
+          <tbody>${yrRowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('detailDrawer').classList.add('open');
+}
+
+// --- FAVORITES / WATCHLIST DRAWER ---
+function renderFavDrawer() {
+  const favs = state.favIds;
+  document.getElementById('favDrawerCount').textContent = favs.length;
+  const body = document.getElementById('favBody');
+
+  if (!favs.length) {
+    body.innerHTML = `<div class="empty-state">
+      <div style="font-size:32px;margin-bottom:8px;">☆</div>
+      <div>收藏夹还是空的</div>
+      <div style="font-size:12px;margin-top:6px;">点击学校左侧或卡片右上角的星标 ☆，即可将目标学校加入收藏夹。</div>
+    </div>`;
+    return;
+  }
+
+  const actionsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+    <button class="btn-reset" id="favCompareBtn" style="background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600;" ${favs.length<2?'disabled':''}>横向对比收藏校 (前${Math.min(5,favs.length)}所)</button>
+    <button class="btn-reset" id="favFilterBtn">在主列表只看收藏</button>
+    <button class="btn-reset" id="favExportBtn">导出收藏 CSV</button>
+    <button class="btn-reset" id="favClearAllBtn" style="color:#dc2626;">清空收藏</button>
+  </div>`;
+
+  const listHtml = favs.map(sid => {
+    const s = RAW_DATA.schools[sid];
+    const r3 = COMPUTED['24_25_26'].rows.find(x => x.id === sid);
+    const rCur = COMPUTED[state.board].rows.find(x => x.id === sid);
+    const gm = GOV_META[s.g] || GOV_META.PART;
+    const fm = FEE_META[s.f] || FEE_META.T2;
+    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
+    return `<div class="fav-item" data-open-sid="${sid}">
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:700;font-size:13.5px;color:var(--text);">${s.n}</div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin:2px 0 5px;">${cityShort} · ${s.cn} · ${s.rz}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <span class="chip ${gm.cls}">${gm.short}</span>
+          <span class="chip ${fm.cls}">${s.ft}</span>
+          ${r3 ? `<span class="chip chip-yr3 mono">三年合并 #${r3.rank} (${r3.score.toFixed(2)})</span>` : ''}
+          ${rCur && state.board !== '24_25_26' ? `<span class="chip mono">当前榜 #${rCur.rank} (${rCur.score.toFixed(2)})</span>` : ''}
+        </div>
+      </div>
+      <button class="star-btn is-fav" data-rm-fav="${sid}" title="移出收藏" onclick="event.stopPropagation()">★</button>
+    </div>`;
+  }).join('');
+
+  body.innerHTML = actionsHtml + listHtml;
+
+  document.getElementById('favCompareBtn')?.addEventListener('click', () => {
+    if (state.favIds.length < 2) return;
+    state.compareIds = state.favIds.slice(0, 5);
+    closeAllModals();
+    renderAll();
+    openCompareModal();
+  });
+  document.getElementById('favFilterBtn')?.addEventListener('click', () => {
+    state.onlyFav = true;
+    closeAllModals();
+    renderAll();
+  });
+  document.getElementById('favExportBtn')?.addEventListener('click', () => exportCSV(true));
+  document.getElementById('favClearAllBtn')?.addEventListener('click', () => {
+    if (confirm('确定清空全部已收藏学校吗？')) {
+      state.favIds = [];
+      state.onlyFav = false;
+      saveFavs([]);
+      updateFavUI();
+      renderFavDrawer();
+      renderAll();
+    }
+  });
+  body.querySelectorAll('[data-rm-fav]').forEach(btn => {
+    btn.addEventListener('click', () => toggleFav(btn.dataset.rmFav));
+  });
+  body.querySelectorAll('[data-open-sid]').forEach(el => {
+    el.addEventListener('click', () => openDetail(el.dataset.openSid));
+  });
+}
+
+function openFavDrawer() {
+  closeAllModals();
+  renderFavDrawer();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('favDrawer').classList.add('open');
+}
+
+// --- COMPARE MODAL ---
+function openCompareModal() {
+  if (state.compareIds.length < 2) return;
+  closeAllModals();
+  const ids = state.compareIds;
+  const palette = ['#1d4ed8', '#0f766e', '#d97706', '#dc2626', '#7c3aed'];
+
+  const W = 880, H = 200, padL = 42, padR = 24, padT = 20, padB = 28;
+  let allMus = [14.5];
+  ids.forEach(id => {
+    ['2024','2025','2026'].forEach(yr => {
+      const y = RAW_DATA.schools[id].y[yr];
+      if (y && y.mu !== null) allMus.push(y.mu);
+    });
+  });
+  const minY = Math.min(...allMus) - 0.35, maxY = Math.max(...allMus) + 0.35;
+  const xPos = i => padL + i * ((W - padL - padR) / 2);
+  const yPos = v => padT + (maxY - v) / (maxY - minY) * (H - padT - padB);
+
+  const linesSvg = ids.map((id, ci) => {
+    const s = RAW_DATA.schools[id];
+    const pts = [];
+    ['2024','2025','2026'].forEach((yr, idx) => {
+      if (s.y[yr] && s.y[yr].mu !== null) pts.push({ idx, mu: s.y[yr].mu });
+    });
+    const col = palette[ci % palette.length];
+    return `${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${pts.map(p=>`${xPos(p.idx)},${yPos(p.mu)}`).join(' ')}"/>` : ''}
+      ${pts.map(p => `<circle cx="${xPos(p.idx)}" cy="${yPos(p.mu)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`).join('')}`;
+  }).join('');
+
+  const legendHtml = ids.map((id, ci) => {
+    const s = RAW_DATA.schools[id];
+    const col = palette[ci % palette.length];
+    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
+    return `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;">
+      <i style="width:10px;height:10px;border-radius:3px;background:${col};display:inline-block;"></i>${cityShort} · ${s.n}
+    </span>`;
+  }).join('');
+
+  const metricRows = [
+    ['AEFE 办学体制', id => { const g = GOV_META[RAW_DATA.schools[id].g]; return `<span class="chip ${g.cls}">${g.short}</span>`; }],
+    ['年学费区间 (参考)', id => { const s = RAW_DATA.schools[id]; const f = FEE_META[s.f]; return `<span class="chip ${f.cls}">${s.ft}</span>`; }],
+    ['24–26 三年合并', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
+    ['25+26 两年合并', id => { const f = COMPUTED['25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
+    ['2026 单年精算分', id => { const f = COMPUTED['2026'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2026']?.st || '-'); }],
+    ['2025 单年精算分', id => { const f = COMPUTED['2025'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2025']?.st || '-'); }],
+    ['2024 单年精算分', id => { const f = COMPUTED['2024'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2024']?.TB ? `TB ${RAW_DATA.schools[id].y['2024'].TB}%` : '-'); }],
+    ['三年合并 TB / B+', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.TB.toFixed(1)}% / ${f.tbb.toFixed(1)}%` : '-'; }],
+    ['三年合并离散 σ', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.sg.toFixed(2)} (${getSigmaMeta(f.sg)[0]})` : '-'; }],
+    ['三年累计样本 N', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.N} 人次` : '-'; }],
+  ];
+
+  const ths = ids.map((id, ci) => {
+    const s = RAW_DATA.schools[id];
+    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
+    return `<th style="border-top:3px solid ${palette[ci%palette.length]};text-align:center;">${cityShort}<br><span style="font-weight:400;font-size:11px;">${s.n}</span></th>`;
+  }).join('');
+
+  const trs = metricRows.map(([lbl, fn]) =>
+    `<tr><td style="font-weight:600;color:var(--navy);">${lbl}</td>${ids.map(id => `<td class="mono" style="text-align:center;">${fn(id)}</td>`).join('')}</tr>`
+  ).join('');
+
+  document.getElementById('cmpBody').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;">${legendHtml}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;">
+      <line x1="${padL}" y1="${yPos(14.5)}" x2="${W-padR}" y2="${yPos(14.5)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+      ${[12,13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
+        <line x1="${padL}" y1="${yPos(v)}" x2="${W-padR}" y2="${yPos(v)}" stroke="#e2e8f0"/>
+        <text x="${padL-6}" y="${yPos(v)+3}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
+      `).join('')}
+      ${['2024','2025','2026'].map((yr,i) => `<text x="${xPos(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${yr}</text>`).join('')}
+      ${linesSvg}
+    </svg>
+    <div style="overflow-x:auto;">
+      <table class="mini-table">
+        <thead><tr><th style="min-width:130px;">评估维度 (λ=${state.lam.toFixed(1)})</th>${ths}</tr></thead>
+        <tbody>${trs}</tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('compareModal').classList.add('open');
+}
+
+function closeAllModals() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('detailDrawer').classList.remove('open');
+  document.getElementById('favDrawer').classList.remove('open');
+  document.getElementById('compareModal').classList.remove('open');
+  document.getElementById('methodModal').classList.remove('open');
+  document.getElementById('installModal').classList.remove('open');
+}
+
+// --- CSV EXPORT ---
+function exportCSV(onlyFavs = false) {
+  const rows = onlyFavs
+    ? COMPUTED[state.board].rows.filter(r => state.favIds.includes(r.id))
+    : getFilteredRows();
+  const isMerged = state.board === '25_26' || state.board === '24_25_26';
+  const headers = ['Global_Rank','Tier','Region','Country_ZH','Country_FR','City','School','Governance','Tuition_Band','Tuition_Ref','N','Score','CI_Low','CI_High','EB_Mean','Raw_Mean','Sigma','Pass_R%','TB%','B%','AB%','TB_plus_B%'];
+  if (isMerged) headers.push('Years_Included');
+  const lines = [headers.join(',')];
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  rows.forEach(r => {
+    const arr = [
+      r.rank, r.tier, esc(r.s.rz), esc(r.s.cn), esc(r.s.cf), esc(r.s.c), esc(r.s.n),
+      esc(GOV_META[r.s.g]?.short || r.s.g), esc(FEE_META[r.s.f]?.label || r.s.f), esc(r.s.ft),
+      r.N, r.score.toFixed(3), r.ci_lo.toFixed(3), r.ci_hi.toFixed(3), r.mu_eb.toFixed(3), r.mu.toFixed(3),
+      r.sg.toFixed(3), r.R, r.TB, r.B, r.AB, r.tbb
+    ];
+    if (isMerged) arr.push(esc(r.yi.join('+')));
+    lines.push(arr.join(','));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `AEFE_${onlyFavs?'Favorites_':''}${state.board}_lam${state.lam}.csv`;
+  a.click();
+}
+
+// --- PWA INSTALL & SERVICE WORKER ---
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('btnInstall').classList.add('highlight');
+});
+
+function handleInstallClick() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(() => {
+      deferredPrompt = null;
+      document.getElementById('btnInstall').classList.remove('highlight');
+    });
+    return;
+  }
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  const body = document.getElementById('installBody');
+  if (isStandalone) {
+    body.innerHTML = `<p style="margin:0;">当前已处于桌面独立应用模式运行，可直接离线使用。</p>`;
+  } else if (isIOS) {
+    body.innerHTML = `
+      <p style="margin-top:0;">在 <strong>iPhone / iPad（Safari 浏览器）</strong> 上添加到主屏幕：</p>
+      <ol style="padding-left:20px;line-height:1.9;color:var(--text-muted);">
+        <li>点击浏览器底部的 <strong>分享按钮（方框带向上箭头 ⬆️）</strong></li>
+        <li>向下滑动菜单，点击 <strong>“添加到主屏幕”</strong></li>
+        <li>点击右上角 <strong>“添加”</strong>，桌面即出现原生应用图标</li>
+      </ol>`;
+  } else {
+    body.innerHTML = `
+      <p style="margin-top:0;">将本应用原生安装到桌面（支持离线打开）：</p>
+      <ul style="padding-left:18px;line-height:1.85;color:var(--text-muted);">
+        <li><strong>Android（Chrome / Edge）</strong>：点击右上角菜单 <code>⋮</code> → 选择 <strong>“添加到主屏幕 / 安装应用”</strong>。</li>
+        <li><strong>iPhone / iPad（Safari）</strong>：点击底部分享图标 → <strong>“添加到主屏幕”</strong>。</li>
+        <li><strong>电脑端（Chrome / Edge）</strong>：在地址栏右侧点击 <strong>安装应用图标（⊕）</strong> 即可创建独立桌面窗口。</li>
+      </ul>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:0;">提示：部署至 GitHub Pages（HTTPS 环境）后，系统会自动激活 PWA 原生安装提示与离线缓存。</p>`;
+  }
+  closeAllModals();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('installModal').classList.add('open');
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// --- EVENT LISTENERS ---
+document.getElementById('boardTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  state.board = btn.dataset.board;
+  state.sortKey = 'rank'; state.sortDir = 'asc';
+  document.getElementById('mobileSortSelect').value = 'rank:asc';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderAll();
+});
+
+document.querySelectorAll('.lambda-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.lam = parseFloat(btn.dataset.lam);
+    document.querySelectorAll('.lambda-btn').forEach(b => b.classList.toggle('active', b === btn));
+    COMPUTED = getAllBoardsComputed(state.lam);
+    renderAll();
+  });
+});
+
+document.getElementById('btnMobileFilter').addEventListener('click', () => {
+  document.getElementById('filterSelects').classList.toggle('mobile-open');
+});
+
+document.getElementById('regionSelect').addEventListener('change', e => { state.region = e.target.value; state.country = 'ALL'; renderAll(); });
+document.getElementById('countrySelect').addEventListener('change', e => { state.country = e.target.value; renderAll(); });
+document.getElementById('govSelect').addEventListener('change', e => { state.gov = e.target.value; renderAll(); });
+document.getElementById('feeSelect').addEventListener('change', e => { state.fee = e.target.value; renderAll(); });
+document.getElementById('tierSelect').addEventListener('change', e => { state.tier = e.target.value; renderAll(); });
+document.getElementById('sizeSelect').addEventListener('change', e => { state.size = e.target.value; renderAll(); });
+document.getElementById('coverageSelect').addEventListener('change', e => { state.coverage = e.target.value; renderAll(); });
+
+document.getElementById('regionPills').addEventListener('click', e => {
+  const favBtn = e.target.closest('[data-fav-toggle]');
+  if (favBtn) { state.onlyFav = !state.onlyFav; renderAll(); return; }
+  const btn = e.target.closest('.r-pill[data-reg]');
+  if (!btn) return;
+  state.onlyFav = false;
+  state.region = btn.dataset.reg;
+  state.country = 'ALL';
+  renderAll();
+});
+
+document.getElementById('kpiTiers').addEventListener('click', e => {
+  const el = e.target.closest('[data-tier-click]');
+  if (!el) return;
+  const t = el.dataset.tierClick;
+  state.tier = state.tier === t ? 'ALL' : t;
+  document.getElementById('tierSelect').value = state.tier;
+  renderAll();
+});
+
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+searchInput.addEventListener('input', e => {
+  state.search = e.target.value;
+  searchClear.style.display = state.search ? 'block' : 'none';
+  renderAll();
+});
+searchClear.addEventListener('click', () => {
+  state.search = ''; searchInput.value = ''; searchClear.style.display = 'none'; renderAll();
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  state.region = 'ALL'; state.country = 'ALL'; state.gov = 'ALL'; state.fee = 'ALL';
+  state.tier = 'ALL'; state.size = 'ALL'; state.coverage = 'ALL'; state.onlyFav = false;
+  state.search = ''; state.sortKey = 'rank'; state.sortDir = 'asc';
+  searchInput.value = ''; searchClear.style.display = 'none';
+  ['govSelect','feeSelect','tierSelect','sizeSelect','coverageSelect'].forEach(id => document.getElementById(id).value = 'ALL');
+  document.getElementById('mobileSortSelect').value = 'rank:asc';
+  renderAll();
+});
+
+document.querySelectorAll('th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+    else { state.sortKey = k; state.sortDir = (k === 'rank' || k === 'sg' || k === 'fee' || k === 'gov') ? 'asc' : 'desc'; }
+    renderAll();
+  });
+});
+
+document.getElementById('mobileSortSelect').addEventListener('change', e => {
+  const [k, d] = e.target.value.split(':');
+  state.sortKey = k; state.sortDir = d;
+  renderAll();
+});
+
+function handleRowOrCardClick(e) {
+  const star = e.target.closest('.star-btn[data-fav]');
+  if (star) { toggleFav(star.dataset.fav); return; }
+  if (e.target.classList.contains('cmp-chk')) {
+    const sid = e.target.dataset.sid;
+    if (e.target.checked) {
+      if (state.compareIds.length >= 5) { e.target.checked = false; alert('最多同时对比 5 所学校'); return; }
+      if (!state.compareIds.includes(sid)) state.compareIds.push(sid);
+    } else {
+      state.compareIds = state.compareIds.filter(x => x !== sid);
+    }
+    renderAll();
+    return;
+  }
+  const row = e.target.closest('[data-sid]');
+  if (row) openDetail(row.dataset.sid);
+}
+document.getElementById('tableBody').addEventListener('click', handleRowOrCardClick);
+document.getElementById('mobileCards').addEventListener('click', handleRowOrCardClick);
+
+document.getElementById('dBtnFav').addEventListener('click', () => { if (currentDetailId) toggleFav(currentDetailId); });
+document.getElementById('dBtnCmp').addEventListener('click', () => {
+  if (!currentDetailId) return;
+  const idx = state.compareIds.indexOf(currentDetailId);
+  if (idx >= 0) state.compareIds.splice(idx, 1);
+  else {
+    if (state.compareIds.length >= 5) { alert('最多同时对比 5 所学校'); return; }
+    state.compareIds.push(currentDetailId);
+  }
+  document.getElementById('dBtnCmp').textContent = state.compareIds.includes(currentDetailId) ? '✓ 已对比' : '+ 对比';
+  renderAll();
+});
+
+document.getElementById('btnWatchlist').addEventListener('click', openFavDrawer);
+document.getElementById('btnCompare').addEventListener('click', openCompareModal);
+document.getElementById('btnClearCmp').addEventListener('click', () => { state.compareIds = []; closeAllModals(); renderAll(); });
+document.getElementById('btnExport').addEventListener('click', () => exportCSV(false));
+document.getElementById('btnInstall').addEventListener('click', handleInstallClick);
+document.getElementById('btnMethod').addEventListener('click', () => {
+  closeAllModals();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('methodModal').classList.add('open');
+});
+
+['overlay','dClose','favClose','cmpClose','methodClose','installClose'].forEach(id => {
+  document.getElementById(id).addEventListener('click', closeAllModals);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+
+// Boot
+updateTabCounts();
+updateFavUI();
+renderAll();
+</script>
+</body>
+</html>
