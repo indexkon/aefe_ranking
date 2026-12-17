@@ -55,11 +55,11 @@ body {
 }
 .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-/* Header (Non-sticky: scrolls out naturally with page) */
+/* Header (Non-sticky: single-row bar that scrolls out naturally) */
 .topbar {
   background: linear-gradient(135deg, #0b1f33 0%, #163b60 100%);
   color: #fff;
-  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
   border-bottom: 1px solid rgba(255,255,255,.08);
   box-shadow: 0 2px 10px rgba(11,31,51,.14);
 }
@@ -67,25 +67,27 @@ body {
   max-width: 1480px;
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
-.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-logo {
-  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
 .brand h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
   gap: 7px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
 }
 .brand-badge {
   font-size: 10.5px;
@@ -95,6 +97,7 @@ body {
   padding: 2px 7px;
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,.18);
+  flex-shrink: 0;
 }
 .info-icon-btn {
   display: inline-flex;
@@ -116,46 +119,12 @@ body {
   color: #fff;
   transform: scale(1.06);
 }
-.brand p {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: #cbd5e1;
-}
 .top-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
-}
-.lambda-group {
-  display: inline-flex;
-  background: rgba(255,255,255,.10);
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 8px;
-  padding: 2px;
-  align-items: center;
-}
-.lambda-label {
-  font-size: 11px;
-  color: #cbd5e1;
-  padding: 0 6px 0 8px;
-}
-.lambda-btn {
-  border: none;
-  background: transparent;
-  color: #e2e8f0;
-  font-size: 11.5px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all .15s;
-}
-.lambda-btn:hover { background: rgba(255,255,255,.12); }
-.lambda-btn.active {
-  background: #ffffff;
-  color: var(--navy);
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  flex-shrink: 0;
 }
 .btn-top {
   border: 1px solid rgba(255,255,255,.24);
@@ -945,14 +914,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 860px) {
-  .topbar { padding: calc(12px + env(safe-area-inset-top)) 12px 12px; }
-  .brand-logo { width: 32px; height: 32px; }
-  .brand h1 { font-size: 17px; }
-  .brand p { display: none; }
-  .lambda-label { display: none; }
-  .top-actions { width: 100%; justify-content: space-between; gap: 6px; }
+  .topbar { padding: calc(9px + env(safe-area-inset-top)) 12px 9px; }
+  .brand { gap: 8px; }
+  .brand-logo { width: 30px; height: 30px; }
+  .brand h1 { font-size: 16px; gap: 5px; }
+  .brand-badge { font-size: 10px; padding: 1.5px 6px; }
   .btn-top { padding: 5px 10px; font-size: 12px; }
-  .lambda-btn { padding: 4px 7px; font-size: 11px; }
   .container { padding: 12px 12px 36px; }
   .kpi-grid { gap: 8px; }
   .kpi-card { padding: 10px 11px; }
@@ -978,6 +945,9 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     bottom: max(18px, calc(14px + env(safe-area-inset-bottom)));
   }
 }
+@media (max-width: 440px) {
+  .brand-badge { display: none; }
+}
 </style>
 </head>
 <body>
@@ -995,28 +965,19 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <rect x="16" y="42.5" width="32" height="11" rx="5.5" fill="#f59e0b"/>
         <text x="32" y="50.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-weight="800" font-size="8" fill="#0f172a">24–26</text>
       </svg>
-      <div>
-        <h1>
-          AEFE Ranking
-          <span class="brand-badge">2024–2026</span>
-          <button id="btnMethod" class="info-icon-btn" type="button" title="精算方法论与数据口径" aria-label="查看方法论">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-          </button>
-        </h1>
-        <p>基于法国普通高中会考（Bac général）统计精算 · 含学费区间、办学体制与三年稳态对照</p>
-      </div>
+      <h1>
+        AEFE Ranking
+        <span class="brand-badge">2024–2026</span>
+        <button id="btnMethod" class="info-icon-btn" type="button" title="精算方法论与数据口径" aria-label="查看方法论">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </h1>
     </div>
     <div class="top-actions">
-      <div class="lambda-group" title="风险惩罚系数 λ：0.0 为中性无偏期望，越高越偏好大样本低分化">
-        <span class="lambda-label">系数 λ</span>
-        <button class="lambda-btn active" type="button" data-lam="0">0.0 中性</button>
-        <button class="lambda-btn" type="button" data-lam="0.5">0.5 稳健</button>
-        <button class="lambda-btn" type="button" data-lam="1">1.0 保守</button>
-      </div>
       <button id="btnWatchlist" class="btn-top fav-btn-top" type="button">★ 收藏对比 (<span id="favCountTop">0</span>)</button>
     </div>
   </div>
@@ -1055,7 +1016,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <div class="kpi-sub" id="kpiPass100">-</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-title">梯队分布（按无偏 μ_EB · 点击筛选）</div>
+      <div class="kpi-title">梯队分布（点击筛选）</div>
       <div class="tier-pills-mini" id="kpiTiers"></div>
     </div>
   </section>
@@ -1092,8 +1053,8 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <option value="T4">€15k–€23k/年 · 国际大都会</option>
         <option value="T5">&gt; €23k/年 · 顶奢档</option>
       </select>
-      <select class="filter-select" id="tierSelect" title="梯队固定按无偏后验期望 μ_EB 划分，不随 λ 漂移">
-        <option value="ALL">全部梯队 (按 μ_EB)</option>
+      <select class="filter-select" id="tierSelect" title="梯队按无偏后验期望 μ_EB 划分">
+        <option value="ALL">全部梯队</option>
         <option value="S">Tier S (≥15.80)</option>
         <option value="A+">Tier A+ (15.10–15.79)</option>
         <option value="A">Tier A (14.55–15.09)</option>
@@ -1245,10 +1206,10 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       • <strong>跨年池化</strong>：多年度合并按各年精度 <span class="mono">1/v<sub>it</sub></span> 做逆方差加权（BLUE），含补全或小样本年份自动降权。
     </div>
     <div class="formula-box">
-      <strong>第三步 · 层级经验贝叶斯平滑与风险调整（默认 λ = 0.0）</strong><br>
+      <strong>第三步 · 层级经验贝叶斯平滑（固定中性无偏 λ = 0.0）</strong><br>
       <span class="mono">μ<sub>i</sub><sup>EB</sup> = (τ<sup>2</sup>·μ<sub>i</sub> + V<sub>i</sub><sup>obs</sup>·μ<sub>0</sub>) / (τ<sup>2</sup> + V<sub>i</sub><sup>obs</sup>), &nbsp; SE<sub>i</sub> = √[τ<sup>2</sup>·V<sub>i</sub><sup>obs</sup> / (τ<sup>2</sup> + V<sub>i</sub><sup>obs</sup>)]</span><br>
-      <span class="mono">Score<sub>i</sub>(λ) = μ<sub>i</sub><sup>EB</sup> − λ · SE<sub>i</sub></span><br>
-      全网先验均值 <span class="mono">μ<sub>0</sub></span> 与校际真实方差 <span class="mono">τ<sup>2</sup></span> 统一由 DerSimonian-Laird 随机效应模型估算；梯队（<code>S / A+ / A / B / C</code>）固定按无偏期望 <span class="mono">μ<sub>i</sub><sup>EB</sup></span> 划分，不随 <span class="mono">λ</span> 切换整体降档。
+      <span class="mono">Score<sub>i</sub> = μ<sub>i</sub><sup>EB</sup></span>（固定风险惩罚系数 <span class="mono">λ = 0.0</span>），并排给出 95% 置信区间 <span class="mono">μ<sub>i</sub><sup>EB</sup> ± 1.96·SE<sub>i</sub></span>。<br>
+      全网先验均值 <span class="mono">μ<sub>0</sub></span> 与校际真实方差 <span class="mono">τ<sup>2</sup></span> 统一由 DerSimonian-Laird 随机效应模型估算。由于层级贝叶斯本身已完成对小样本、单年波动与残缺补全的收缩去噪，固定 <span class="mono">λ = 0.0</span>（50% 后验期望，预测 RMSE 最优）可避免对小校双重惩罚及绝对分系统性低估，使精算分居中于置信区间、可直接对照法国 20 分制；梯队（<code>S / A+ / A / B / C</code>）亦按无偏期望划分。
     </div>
     <h4 style="margin:14px 0 6px;color:var(--navy);">AEFE 三类办学体制说明</h4>
     <ul style="margin:0 0 12px;padding-left:18px;color:var(--text-muted);line-height:1.7;">
@@ -1334,7 +1295,6 @@ function saveFavs(arr) {
 
 function loadSavedState() {
   const validBoards = new Set(Object.keys(RAW_DATA.boards || {}));
-  const validLams = new Set([0, 0.5, 1]);
   const validGovs = new Set(['ALL', 'EGD', 'CONV', 'PART']);
   const validFees = new Set(['ALL', 'T1', 'T2', 'T3', 'T4', 'T5']);
   const validTiers = new Set(['ALL', 'S', 'A+', 'A', 'B', 'C']);
@@ -1346,7 +1306,6 @@ function loadSavedState() {
     if (!raw || typeof raw !== 'object') return {};
     const out = {};
     if (typeof raw.board === 'string' && validBoards.has(raw.board)) out.board = raw.board;
-    if (typeof raw.lam === 'number' && validLams.has(raw.lam)) out.lam = raw.lam;
     if (typeof raw.region === 'string' && (raw.region === 'ALL' || REGION_ORDER.includes(raw.region))) out.region = raw.region;
     if (typeof raw.country === 'string') out.country = raw.country;
     if (typeof raw.gov === 'string' && validGovs.has(raw.gov)) out.gov = raw.gov;
@@ -1374,7 +1333,6 @@ function saveState(scrollOverride) {
     }
     const payload = {
       board: state.board,
-      lam: state.lam,
       region: state.region,
       country: state.country,
       gov: state.gov,
@@ -1393,11 +1351,10 @@ function saveState(scrollOverride) {
   } catch {}
 }
 
-// App State (First-visit default: 2026 单年榜, λ = 0.0 中性; subsequent visits restore last position)
+// App State (First-visit default: 2026 单年榜; subsequent visits restore last position; fixed λ = 0.0)
 const _savedState = loadSavedState();
 const state = {
   board: '2026',
-  lam: 0.0,
   region: 'ALL',
   country: 'ALL',
   gov: 'ALL',
@@ -1415,7 +1372,7 @@ const state = {
   favIds: loadFavs()
 };
 
-function computeBoardRows(bkey, lam) {
+function computeBoardRows(bkey) {
   const b = RAW_DATA.boards[bkey];
   const mu0 = b.mu0, tau2 = b.tau2, syr2 = b.syr2 || 0;
   const rows = b.rows.map(r => {
@@ -1423,11 +1380,11 @@ function computeBoardRows(bkey, lam) {
     const vobs = r.vobs !== undefined ? r.vobs : (r.vr / r.N + syr2);
     const mu_eb = (tau2 * r.mu + vobs * mu0) / (tau2 + vobs);
     const se = Math.sqrt((tau2 * vobs) / (tau2 + vobs));
-    const score = mu_eb - lam * se;
+    // Fixed λ = 0.0 (unbiased posterior expectation)
+    const score = mu_eb;
     const ci_lo = mu_eb - 1.96 * se;
     const ci_hi = mu_eb + 1.96 * se;
     const tbb = +(r.TB + r.B).toFixed(1);
-    // Tier is anchored to unbiased posterior mean mu_eb so switching λ does not systematically demote schools
     const tier = mu_eb >= 15.80 ? 'S' : mu_eb >= 15.10 ? 'A+' : mu_eb >= 14.55 ? 'A' : mu_eb >= 14.00 ? 'B' : 'C';
     const hasImp = Array.isArray(r.imp) ? r.imp.length > 0 : Boolean(r.imp);
     const gm = GOV_META[s.g] || GOV_META.PART;
@@ -1435,18 +1392,18 @@ function computeBoardRows(bkey, lam) {
     const searchBlob = (s.n + ' ' + s.c + ' ' + s.cz + ' ' + s.cf + ' ' + s.cn + ' ' + s.rz + ' ' + gm.full + ' ' + s.ft).toLowerCase();
     return { ...r, s, vobs, mu_eb, se, score, ci_lo, ci_hi, tbb, tier, hasImp, govOrder: gm.order, feeOrder: fm.order, searchBlob };
   });
-  rows.sort((a, b) => (b.score - a.score) || (b.mu_eb - a.mu_eb) || (b.N - a.N));
+  rows.sort((a, b) => (b.score - a.score) || (b.N - a.N));
   rows.forEach((r, idx) => r.rank = idx + 1);
   return { rows, mu0, tau2, syr2, total_N: b.total_N, imp_count: b.imp_count || 0 };
 }
 
-function getAllBoardsComputed(lam) {
+function getAllBoardsComputed() {
   const out = {};
-  for (const k of Object.keys(RAW_DATA.boards)) out[k] = computeBoardRows(k, lam);
+  for (const k of Object.keys(RAW_DATA.boards)) out[k] = computeBoardRows(k);
   return out;
 }
 
-let COMPUTED = getAllBoardsComputed(state.lam);
+const COMPUTED = getAllBoardsComputed();
 
 function updateTabCounts() {
   for (const k of Object.keys(RAW_DATA.boards)) {
@@ -1589,7 +1546,7 @@ function renderAll() {
   const isMerged = state.board === '25_26' || state.board === '24_25_26';
   const syrStr = bInfo.syr2 ? ` · σ<sub>yr</sub>=${Math.sqrt(bInfo.syr2).toFixed(2)}` : '';
   document.getElementById('boardBanner').innerHTML =
-    `<div>${getBoardBannerHtml(state.board)}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ<sub>0</sub>=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)}${syrStr} · λ=${state.lam.toFixed(1)}</div>`;
+    `<div>${getBoardBannerHtml(state.board)}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ<sub>0</sub>=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)}${syrStr}</div>`;
 
   populateRegionAndCountryControls();
   saveState();
@@ -1606,7 +1563,7 @@ function renderAll() {
     const avgTB = rows.reduce((a, r) => a + r.TB, 0) / rows.length;
     const pass100 = rows.filter(r => r.R >= 99.95).length;
     document.getElementById('kpiAvgScore').textContent = avgSc.toFixed(2);
-    document.getElementById('kpiPrior').textContent = `基准 μ0=${bInfo.mu0.toFixed(2)} · λ=${state.lam.toFixed(1)}`;
+    document.getElementById('kpiPrior').textContent = `基准 μ0=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)}`;
     document.getElementById('kpiAvgTB').textContent = avgTB.toFixed(1) + '%';
     document.getElementById('kpiPass100').textContent = `100% 全过：${pass100} 校 (${(pass100/rows.length*100).toFixed(0)}%)`;
   } else {
@@ -1922,7 +1879,7 @@ function openDetail(sid) {
       </div>
     </div>
     <div class="d-section">
-      <h3>五大榜单排位与精算分（当前 λ = ${state.lam.toFixed(1)}）</h3>
+      <h3>五大榜单排位与精算分</h3>
       <div class="board-mini-grid">${bmHtml}</div>
       ${weightNoteHtml}
     </div>
@@ -2053,7 +2010,7 @@ function renderFavCompareModal() {
     </svg>
     <div style="overflow-x:auto;">
       <table class="mini-table">
-        <thead><tr><th style="min-width:128px;">对比维度 (λ=${state.lam.toFixed(1)})</th>${ths}</tr></thead>
+        <thead><tr><th style="min-width:128px;">对比维度</th>${ths}</tr></thead>
         <tbody>${trs}</tbody>
       </table>
     </div>`;
@@ -2093,17 +2050,6 @@ document.getElementById('boardTabs').addEventListener('click', e => {
   document.getElementById('mobileSortSelect').value = 'rank:asc';
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
   renderAll();
-});
-
-document.querySelectorAll('.lambda-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.lam = parseFloat(btn.dataset.lam);
-    document.querySelectorAll('.lambda-btn').forEach(b => b.classList.toggle('active', b === btn));
-    COMPUTED = getAllBoardsComputed(state.lam);
-    renderAll();
-    if (document.getElementById('favModal').classList.contains('open')) renderFavCompareModal();
-    if (currentDetailId && document.getElementById('detailDrawer').classList.contains('open')) openDetail(currentDetailId);
-  });
 });
 
 document.getElementById('btnMobileFilter').addEventListener('click', () => {
@@ -2297,9 +2243,6 @@ function syncControlsFromState() {
     if (isAct && typeof b.scrollIntoView === 'function') {
       try { b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch {}
     }
-  });
-  document.querySelectorAll('.lambda-btn').forEach(b => {
-    b.classList.toggle('active', parseFloat(b.dataset.lam) === state.lam);
   });
   document.getElementById('govSelect').value = state.gov;
   document.getElementById('feeSelect').value = state.fee;
