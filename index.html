@@ -985,12 +985,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   <!-- 5-Board Switcher -->
   <div class="tabs-wrap">
     <div class="tabs" id="boardTabs">
-      <button class="tab-btn active" type="button" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
+      <button class="tab-btn" type="button" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
       <button class="tab-btn" type="button" data-board="2025">2025 单年 <span class="tab-count" id="tc-2025"></span></button>
       <button class="tab-btn" type="button" data-board="2024">2024 单年 <span class="tab-count" id="tc-2024"></span></button>
       <div class="tab-divider"></div>
       <button class="tab-btn" type="button" data-board="25_26">25+26 合并 <span class="tab-count" id="tc-25_26"></span></button>
-      <button class="tab-btn" type="button" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
+      <button class="tab-btn active" type="button" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
     </div>
   </div>
 
@@ -1014,7 +1014,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <div class="kpi-sub" id="kpiPass100">-</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-title">梯队分布（点击筛选）</div>
+      <div class="kpi-title">梯队分布（按无偏 μ_EB · 点击筛选）</div>
       <div class="tier-pills-mini" id="kpiTiers"></div>
     </div>
   </section>
@@ -1050,8 +1050,8 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <option value="T4">€15k–€23k/年 · 国际大都会</option>
         <option value="T5">&gt; €23k/年 · 顶奢档</option>
       </select>
-      <select class="filter-select" id="tierSelect">
-        <option value="ALL">全部梯队</option>
+      <select class="filter-select" id="tierSelect" title="梯队固定按无偏后验期望 μ_EB 划分，不随 λ 漂移">
+        <option value="ALL">全部梯队 (按 μ_EB)</option>
         <option value="S">Tier S (≥15.80)</option>
         <option value="A+">Tier A+ (15.10–15.79)</option>
         <option value="A">Tier A (14.55–15.09)</option>
@@ -1064,10 +1064,11 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <option value="mid">中校 (50 ≤ N &lt; 100)</option>
         <option value="small">小校 (N &lt; 50)</option>
       </select>
-      <select class="filter-select" id="coverageSelect" style="display:none;">
-        <option value="ALL">全部数据年数</option>
-        <option value="FULL">仅看完整连续年份</option>
-        <option value="GE2">至少 2 年完整数据</option>
+      <select class="filter-select" id="coverageSelect">
+        <option value="ALL">全部数据完整性</option>
+        <option value="FULL">仅看 3 年完整校</option>
+        <option value="GE2">至少 2 年数据</option>
+        <option value="EXACT_ONLY">仅看纯实测无补全校</option>
       </select>
       <button class="btn-reset" id="btnReset" type="button">重置筛选</button>
     </div>
@@ -1177,25 +1178,28 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
 <!-- Methodology Modal -->
 <div class="modal" id="methodModal" aria-hidden="true">
   <div class="modal-head">
-    <h2>精算方法论、办学体制与学费口径说明</h2>
+    <h2>精算方法论 v2、办学体制与学费口径说明</h2>
     <button class="drawer-close" id="methodClose" type="button">×</button>
   </div>
   <div class="modal-body">
-    <p style="margin-top:0;">本工具将 Averroès e-learning 发布的 2024–2026 三届法国普通高中会考（Bac général）分档成绩还原至 <strong>20 分制预期均分</strong>，并通过经验贝叶斯（Empirical Bayes）解决大小校样本量悬殊问题。</p>
+    <p style="margin-top:0;">本工具将 Averroès e-learning 发布的 2024–2026 三届法国普通高中会考（Bac général）分档成绩还原至 <strong>20 分制预期均分</strong>，采用 <strong>层级经验贝叶斯（Hierarchical Empirical Bayes · v2）</strong> 统一处理大小校样本量悬殊、年度届次随机波动与残缺年份补全。</p>
     <div class="formula-box">
-      <strong>第一步 · 分布还原（中性锚点）</strong><br>
-      <span class="mono">μ<sub>i</sub> = 17.2·p_TB + 15.0·p_B + 13.0·p_AB + 11.0·p_SM + 8.5·p_Fail</span><br>
-      <span class="mono">σ<sub>i</sub><sup>2</sup> = Σ p_g·(w_g − μ<sub>i</sub>)² + 0.5</span>（含 0.5 分箱连续性校正）
+      <strong>第一步 · 五档分布还原与分箱类内方差</strong><br>
+      <span class="mono">μ<sub>it</sub> = 17.2·p_TB + 15.0·p_B + 13.0·p_AB + 11.0·p_SM + 8.5·p_Fail</span><br>
+      <span class="mono">σ<sub>it</sub><sup>2</sup> = Σ p<sub>g</sub>·[(w<sub>g</sub> − μ<sub>it</sub>)² + v<sub>g</sub><sup>in</sup>]</span>，其中类内方差 <span class="mono">v<sup>in</sup> = (1.25, 0.33, 0.33, 0.33, 1.00)</span> 匹配各荣誉档宽度（TB 宽 4 分、B/AB/SM 宽 2 分），修复高 TB 校的顶部方差坍缩。
     </div>
     <div class="formula-box">
-      <strong>第二步 · 经验贝叶斯平滑</strong><br>
-      <span class="mono">μ<sub>i</sub><sup>EB</sup> = (N<sub>i</sub>·μ<sub>i</sub> + k<sub>i</sub>·μ<sub>0</sub>) / (N<sub>i</sub> + k<sub>i</sub>), &nbsp; k<sub>i</sub> = σ<sub>i</sub><sup>2</sup> / τ<sup>2</sup></span><br>
-      其中 <span class="mono">μ<sub>0</sub></span> 为当前榜考生加权全网均值，<span class="mono">τ<sup>2</sup></span> 由矩估计法自动计算校际真实方差。
+      <strong>第二步 · 残缺年份条件补全、年度随机冲击与逆方差池化</strong><br>
+      <span class="mono">v<sub>it</sub> = σ<sub>it</sub><sup>2</sup> / N<sub>it</sub> + σ<sub>year</sub><sup>2</sup> + σ<sub>imp,it</sub><sup>2</sup></span>，&nbsp; <span class="mono">V<sub>i</sub><sup>obs</sup> = (Σ<sub>t</sub> v<sub>it</sub><sup>−1</sup>)<sup>−1</sup></span><br>
+      • <strong>年度随机效应</strong>：由 25–26 精确样本校经 DerSimonian-Laird 法测算校内届次/考题波动 <span class="mono">σ<sub>year</sub><sup>2</sup> ≈ 0.0352</span>（<span class="mono">σ<sub>year</sub> ≈ 0.19</span> 分），避免大校及多年合并校的 95% 置信区间过窄。<br>
+      • <strong>残缺年份补全</strong>：对公开了 <code>TB</code> 或 <code>B</code> 锚点但缺 <code>B/AB/M/R</code> 细分的年份（如 2024 年都灵、纽约 LFNY、迪拜、蒙特利尔等），采用零泄露跨校经验约束回归补全缺档，并按留一校交叉验证（LOO-CV）显式计入补全误差方差 <span class="mono">σ<sub>imp</sub><sup>2</sup></span>（<code>0.0012–0.0750</code>）；仅含 <code>R/M</code> 而无 <code>TB/B</code> 锚点者不强行补全。<br>
+      • <strong>跨年池化</strong>：多年度合并按各年精度 <span class="mono">1/v<sub>it</sub></span> 做逆方差加权（BLUE），含补全或小样本年份自动降权。
     </div>
     <div class="formula-box">
-      <strong>第三步 · 风险系数调整（默认 λ = 0.0 中性显示）</strong><br>
-      <span class="mono">Score<sub>i</sub> = μ<sub>i</sub><sup>EB</sup> − λ · √(σ<sub>i</sub><sup>2</sup> / (N<sub>i</sub> + k<sub>i</sub>))</span><br>
-      默认 <span class="mono">λ = 0.0</span> 直接呈现贝叶斯平滑后的无偏预期均分；切换 <span class="mono">0.5 稳健</span> 或 <span class="mono">1.0 保守</span> 可按风险厌恶程度惩罚小样本与高离散度学校。
+      <strong>第三步 · 层级经验贝叶斯平滑与风险调整（默认 λ = 0.0）</strong><br>
+      <span class="mono">μ<sub>i</sub><sup>EB</sup> = (τ<sup>2</sup>·μ<sub>i</sub> + V<sub>i</sub><sup>obs</sup>·μ<sub>0</sub>) / (τ<sup>2</sup> + V<sub>i</sub><sup>obs</sup>), &nbsp; SE<sub>i</sub> = √[τ<sup>2</sup>·V<sub>i</sub><sup>obs</sup> / (τ<sup>2</sup> + V<sub>i</sub><sup>obs</sup>)]</span><br>
+      <span class="mono">Score<sub>i</sub>(λ) = μ<sub>i</sub><sup>EB</sup> − λ · SE<sub>i</sub></span><br>
+      全网先验均值 <span class="mono">μ<sub>0</sub></span> 与校际真实方差 <span class="mono">τ<sup>2</sup></span> 统一由 DerSimonian-Laird 随机效应模型估算；梯队（<code>S / A+ / A / B / C</code>）固定按无偏期望 <span class="mono">μ<sub>i</sub><sup>EB</sup></span> 划分，不随 <span class="mono">λ</span> 切换整体降档。
     </div>
     <h4 style="margin:14px 0 6px;color:var(--navy);">AEFE 三类办学体制说明</h4>
     <ul style="margin:0 0 12px;padding-left:18px;color:var(--text-muted);line-height:1.7;">
@@ -1203,10 +1207,11 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <li><strong>AEFE 协约 (Conventionné)</strong>：由当地家长协会或非营利基金会运营，与 AEFE 签署行政及财务协约并派驻部分公派教师。</li>
       <li><strong>AEFE 合作 (Partenaire)</strong>：通过法国教育部课程认证（Homologation）的独立私立/教会/MLF/OSUI 合作校，运营与定价高度自主，既含顶奢名校也含高性价比区域校。</li>
     </ul>
-    <h4 style="margin:12px 0 6px;color:var(--navy);">学费区间与多年度合并口径</h4>
+    <h4 style="margin:12px 0 6px;color:var(--navy);">数据口径、代理规则与评价边界</h4>
     <ul style="margin:0;padding-left:18px;color:var(--text-muted);line-height:1.7;">
+      <li><strong>人数代理与源数据校准</strong>：2024 年无官方人数列及部分年份缺精确人数时，借用同校相邻实考人数代理（标 <code>~</code>）；未列人数的 <code>&lt;20</code> 人小校（<code>non_classe</code>）采用实测小校中位数 <code>13</code> 参与多年合并，避免低分年份被选择性丢弃；对源数据中将荣誉细分按“获荣誉者”而非“全体考生”作分母的异常记录（如 2026 塔那那利佛、2025 里约莫里哀）已做等比校准（标 <code>已校准</code>）。</li>
       <li><strong>学费区间</strong>：按法语标准轨年费折合欧元分为 5 档（<code>&lt;€5k</code>、<code>€5k–€9k</code>、<code>€9k–€15k</code>、<code>€15k–€23k</code>、<code>&gt;€23k</code>），其中 123 所重点学校已核对 2025/26 公开收费表，其余标注“(参考)”为按国别基准估算。</li>
-      <li><strong>2024–2026 三年合并默认方案</strong>：2024 原表未列考生人数 <code>N</code>，采用各校 25–26 均人数代理（标 <code>~</code>）；仅合并具备完整五档分布的年份，2024 缺 B/AB 明细的学校（如都灵、纽约 LFNY）在列表中单标 2024 裸 TB 率作参考。</li>
+      <li><strong>评价边界提示</strong>：本榜单仅衡量 <em>Bac général</em>（普通高中会考）的<strong>学术产出水平</strong>，不等同于法国教育部 IVAL 式的“教学增值评价”（未扣除生源筛选、家庭社会经济背景 IPS 及分流/留存率差异），亦无法完全剥离 2021 新会考制度下 <strong>40% 校内平时分（Contrôle continu）</strong> 的给分宽严差异及分考区命题差异；且不含 BFI/IB 赛道与升学去向。择校建议结合跨年走势、办学体制、学费与口碑综合研判。</li>
     </ul>
   </div>
 </div>
@@ -1235,13 +1240,33 @@ const FEE_META = {
   T5: { label: '> €23k/年', cls: 'fee-T5', order: 5 }
 };
 
-const BOARD_META = {
-  '2026': { banner: '<strong>2026 单年精算（132 校）</strong>：已剔除中东与马里 53 所平时分替代校及 &lt;20 人小校。' },
-  '2025': { banner: '<strong>2025 单年精算（175 校）</strong>：含中东与纽约 LFNY、米兰、慕尼黑、卢森堡等 2026 缺席强校。' },
-  '2024': { banner: '<strong>2024 单年精算（127 校）</strong>：2024 原表无人数列，借用各校 25–26 均人数（标 ~）平滑。' },
-  '25_26': { banner: '<strong>2025+2026 两年合并（202 校 · 26,020 人次）</strong>：按两年实际考生人数精确加权合并（总 N ≥ 20）。' },
-  '24_25_26': { banner: '<strong>2024–2026 三年合并默认方案（223 校 · 37,801 人次）</strong>：等年权合并完整五档年份，过滤单年波动。' }
+const IMP_LABELS = {
+  imp_noR:  '缺通过率补全 (LOO 误差 ±0.03)',
+  imp_RMTB: '由 R+M+TB 约束补全 (LOO 误差 ±0.12)',
+  imp_TBB:  '由 TB+B 约束补全 (LOO 误差 ±0.12)',
+  imp_MTB:  '由 M+TB 约束补全 (LOO 误差 ±0.13)',
+  imp_RTB:  '由 R+TB 约束补全 (LOO 误差 ±0.27)'
 };
+
+function getBoardBannerHtml(bkey) {
+  const b = RAW_DATA.boards[bkey];
+  const n = b.rows.length;
+  const imp = b.imp_count || 0;
+  const totN = b.total_N.toLocaleString();
+  if (bkey === '2026') {
+    return `<strong>2026 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：已剔除中东与马里 53 所平时分替代校及 &lt;20 人小校，计入年度冲击 σ<sub>yr</sub>。`;
+  }
+  if (bkey === '2025') {
+    return `<strong>2025 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：含中东与纽约 LFNY、米兰、慕尼黑、卢森堡等 2026 缺席强校。`;
+  }
+  if (bkey === '2024') {
+    return `<strong>2024 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：借用 25–26 实考均人数代理（~），并纳入都灵、纽约 LFNY、迪拜等含 TB/B 锚点校。`;
+  }
+  if (bkey === '25_26') {
+    return `<strong>2025+2026 两年合并（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：按逆方差精度加权池化（总 N ≥ 20），自动降权补全与小样本年份。`;
+  }
+  return `<strong>2024–2026 三年合并默认方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：层级 EB + 逆方差精度池化，纳入 2024 含 TB/B 锚点校并显式计入补全与年度误差。`;
+}
 
 // Persistent Favorites
 const FAV_KEY = 'aefe_ranking_favs_v1';
@@ -1255,9 +1280,9 @@ function saveFavs(arr) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
 }
 
-// App State (Default λ = 0.0 中性)
+// App State (Default: 24_25_26 稳态方案, λ = 0.0 中性)
 const state = {
-  board: '2026',
+  board: '24_25_26',
   lam: 0.0,
   region: 'ALL',
   country: 'ALL',
@@ -1275,25 +1300,27 @@ const state = {
 
 function computeBoardRows(bkey, lam) {
   const b = RAW_DATA.boards[bkey];
-  const mu0 = b.mu0, tau2 = b.tau2;
+  const mu0 = b.mu0, tau2 = b.tau2, syr2 = b.syr2 || 0;
   const rows = b.rows.map(r => {
     const s = RAW_DATA.schools[r.id];
-    const k = r.vr / tau2;
-    const mu_eb = (r.N * r.mu + k * mu0) / (r.N + k);
-    const se = Math.sqrt(r.vr / (r.N + k));
+    const vobs = r.vobs !== undefined ? r.vobs : (r.vr / r.N + syr2);
+    const mu_eb = (tau2 * r.mu + vobs * mu0) / (tau2 + vobs);
+    const se = Math.sqrt((tau2 * vobs) / (tau2 + vobs));
     const score = mu_eb - lam * se;
     const ci_lo = mu_eb - 1.96 * se;
     const ci_hi = mu_eb + 1.96 * se;
     const tbb = +(r.TB + r.B).toFixed(1);
-    const tier = score >= 15.80 ? 'S' : score >= 15.10 ? 'A+' : score >= 14.55 ? 'A' : score >= 14.00 ? 'B' : 'C';
+    // Tier is anchored to unbiased posterior mean mu_eb so switching λ does not systematically demote schools
+    const tier = mu_eb >= 15.80 ? 'S' : mu_eb >= 15.10 ? 'A+' : mu_eb >= 14.55 ? 'A' : mu_eb >= 14.00 ? 'B' : 'C';
+    const hasImp = Array.isArray(r.imp) ? r.imp.length > 0 : Boolean(r.imp);
     const gm = GOV_META[s.g] || GOV_META.PART;
     const fm = FEE_META[s.f] || FEE_META.T2;
     const searchBlob = (s.n + ' ' + s.c + ' ' + s.cz + ' ' + s.cf + ' ' + s.cn + ' ' + s.rz + ' ' + gm.full + ' ' + s.ft).toLowerCase();
-    return { ...r, s, mu_eb, se, score, ci_lo, ci_hi, tbb, tier, govOrder: gm.order, feeOrder: fm.order, searchBlob };
+    return { ...r, s, vobs, mu_eb, se, score, ci_lo, ci_hi, tbb, tier, hasImp, govOrder: gm.order, feeOrder: fm.order, searchBlob };
   });
   rows.sort((a, b) => (b.score - a.score) || (b.mu_eb - a.mu_eb) || (b.N - a.N));
   rows.forEach((r, idx) => r.rank = idx + 1);
-  return { rows, mu0, tau2, total_N: b.total_N };
+  return { rows, mu0, tau2, syr2, total_N: b.total_N, imp_count: b.imp_count || 0 };
 }
 
 function getAllBoardsComputed(lam) {
@@ -1380,13 +1407,21 @@ function populateRegionAndCountryControls() {
 
   const covSel = document.getElementById('coverageSelect');
   const isMerged = state.board === '25_26' || state.board === '24_25_26';
-  covSel.style.display = isMerged ? '' : 'none';
+  covSel.style.display = '';
   if (isMerged) {
     const maxY = state.board === '24_25_26' ? 3 : 2;
+    covSel.options[0].text = '全部数据完整性';
+    covSel.options[1].style.display = '';
     covSel.options[1].text = `仅看 ${maxY} 年完整校`;
     covSel.options[2].style.display = maxY === 3 ? '' : 'none';
     if (maxY === 2 && state.coverage === 'GE2') state.coverage = 'FULL';
+  } else {
+    covSel.options[0].text = '全部来源 (含补全)';
+    covSel.options[1].style.display = 'none';
+    covSel.options[2].style.display = 'none';
+    if (state.coverage === 'FULL' || state.coverage === 'GE2') state.coverage = 'ALL';
   }
+  covSel.value = state.coverage;
 
   let af = 0;
   if (state.region !== 'ALL') af++;
@@ -1395,7 +1430,7 @@ function populateRegionAndCountryControls() {
   if (state.fee !== 'ALL') af++;
   if (state.tier !== 'ALL') af++;
   if (state.size !== 'ALL') af++;
-  if (isMerged && state.coverage !== 'ALL') af++;
+  if (state.coverage !== 'ALL') af++;
   document.getElementById('activeFilterBadge').textContent = af ? ` (${af})` : '';
 }
 
@@ -1416,6 +1451,7 @@ function getFilteredRows() {
     if (state.size !== 'ALL' && getSizeCat(r.N, isMerged, r.yi.length) !== state.size) return false;
     if (isMerged && state.coverage === 'FULL' && r.yi.length < maxY) return false;
     if (isMerged && state.coverage === 'GE2' && r.yi.length < 2) return false;
+    if (state.coverage === 'EXACT_ONLY' && r.hasImp) return false;
     if (tokens.length && !tokens.every(t => r.searchBlob.includes(t))) return false;
     return true;
   });
@@ -1434,8 +1470,9 @@ function getFilteredRows() {
 function renderAll() {
   const bInfo = COMPUTED[state.board];
   const isMerged = state.board === '25_26' || state.board === '24_25_26';
+  const syrStr = bInfo.syr2 ? ` · σ<sub>yr</sub>=${Math.sqrt(bInfo.syr2).toFixed(2)}` : '';
   document.getElementById('boardBanner').innerHTML =
-    `<div>${BOARD_META[state.board].banner}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ<sub>0</sub>=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)} · λ=${state.lam.toFixed(1)}</div>`;
+    `<div>${getBoardBannerHtml(state.board)}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ<sub>0</sub>=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)}${syrStr} · λ=${state.lam.toFixed(1)}</div>`;
 
   populateRegionAndCountryControls();
   const rows = getFilteredRows();
@@ -1477,7 +1514,7 @@ function renderAll() {
   const tbody = document.getElementById('tableBody');
   const mCards = document.getElementById('mobileCards');
   const empty = document.getElementById('emptyState');
-  const isFiltered = state.onlyFav || state.region !== 'ALL' || state.country !== 'ALL' || state.gov !== 'ALL' || state.fee !== 'ALL' || state.tier !== 'ALL' || state.size !== 'ALL' || state.search.trim() !== '' || (isMerged && state.coverage !== 'ALL');
+  const isFiltered = state.onlyFav || state.region !== 'ALL' || state.country !== 'ALL' || state.gov !== 'ALL' || state.fee !== 'ALL' || state.tier !== 'ALL' || state.size !== 'ALL' || state.search.trim() !== '' || state.coverage !== 'ALL';
 
   if (!rows.length) {
     tbody.innerHTML = '';
@@ -1502,21 +1539,38 @@ function renderAll() {
       const yc = r.yi.length;
       const yCls = yc === 3 ? 'chip-yr3' : yc === 2 ? 'chip-yr2' : 'chip-yr1';
       badges += `<span class="chip ${yCls}">${yc}年(${r.yi.map(y=>String(y).slice(2)).join('+')})</span>`;
-      if (r.t24) badges += `<span class="chip chip-warn">24年TB ${r.t24}%</span>`;
-    } else if (r.nt) {
-      badges += `<span class="chip chip-warn">已校准</span>`;
+      if (r.hasImp) {
+        const impLbl = r.imp.map(y => String(y).slice(2)).join('+');
+        badges += `<span class="chip chip-warn" title="该校 ${r.imp.join('、')} 年缺部分细档，已用 TB/B 锚点按经验约束模型补全并计入额外补全误差方差">含${impLbl}补全</span>`;
+      }
+    } else {
+      if (r.hasImp) {
+        badges += `<span class="chip chip-warn" title="${IMP_LABELS[r.imp] || '残缺分档条件补全'}">补全估算</span>`;
+      }
+      if (r.nt) {
+        const ntTip = r.nt === 'scaled_from_mentions' ? '源表荣誉分档以获荣誉者为分母，已按全体考生口径校准' : '源表荣誉分档以通过者为分母，已按全体考生口径校准';
+        badges += `<span class="chip chip-warn" title="${ntTip}">已校准</span>`;
+      }
     }
 
     let nMark = '';
-    if (r.Ns === 'proxy_2526' || r.Ns === 'proxy_cat') nMark = '<span title="2024借用25–26均人数代理" style="color:#d97706;">~</span>';
-    else if (r.Ns && (r.Ns.includes('fallback') || r.Ns.startsWith('>='))) nMark = '<span title="按保守下限代入" style="color:#d97706;">*</span>';
+    let nMarkPlain = '';
+    if (r.Ns && (r.Ns.startsWith('proxy') || r.Ns === 'pooled_proxy')) {
+      const nTip = r.Ns === 'proxy_adj' ? '借用同校相邻实考人数代理' : (r.Ns === 'proxy_nc' ? '未公布人数小校按实测中位 13 代理' : '含代理人数年份（借用相邻实考或分档基准）');
+      nMark = `<span title="${nTip}" style="color:#d97706;">~</span>`;
+      nMarkPlain = '~';
+    } else if (r.Ns && (r.Ns.includes('fallback') || r.Ns.startsWith('>='))) {
+      nMark = '<span title="按保守下限代入" style="color:#d97706;">*</span>';
+      nMarkPlain = '*';
+    }
     const annN = isMerged ? Math.round(r.N / r.yi.length) : r.N;
     const sizeLabel = annN >= 100 ? '大校' : annN >= 50 ? '中校' : '小校';
 
     let extraHtml = '';
     if (isMerged && r.ym) {
       const yrs = Object.keys(r.ym).sort();
-      const parts = yrs.map(y => `${y.slice(2)}:<b>${r.ym[y].toFixed(2)}</b>`).join(' · ');
+      const impSet = new Set(Array.isArray(r.imp) ? r.imp.map(String) : []);
+      const parts = yrs.map(y => `${y.slice(2)}:<b>${r.ym[y].toFixed(2)}${impSet.has(y)?'~':''}</b>`).join(' · ');
       let deltaHtml = '';
       if (yrs.length >= 2) {
         const d = r.ym[yrs[yrs.length-1]] - r.ym[yrs[0]];
@@ -1524,10 +1578,11 @@ function renderAll() {
       } else {
         deltaHtml = `<div style="font-size:10px;color:#94a3b8;">单年样本</div>`;
       }
-      extraHtml = `<div class="trend-mini mono">${parts}${deltaHtml}</div>`;
+      const wTip = r.yw ? ` title="逆方差精度权重：${yrs.map(y => `${y.slice(2)}年 ${Math.round((r.yw[y]||0)*100)}%`).join(' · ')}"` : '';
+      extraHtml = `<div class="trend-mini mono"${wTip}>${parts}${deltaHtml}</div>`;
     } else {
       const catLabel = r.oc === '>=80' ? '大校' : r.oc === '<80' ? '中小' : (r.oc === '1000+' ? '千人+' : '500+');
-      extraHtml = `<div class="trend-mini">原${catLabel} <b>#${r.or}</b><div style="font-size:10px;color:#94a3b8;">${r.ip ? 'IP '+r.ip.toFixed(2) : '按TB排'}</div></div>`;
+      extraHtml = `<div class="trend-mini">原${catLabel} <b>#${r.or}</b><div style="font-size:10px;color:#94a3b8;">${r.ip ? 'IP '+r.ip.toFixed(2) : (r.hasImp ? '残缺补全' : '按TB排')}</div></div>`;
     }
 
     const cityDisplay = s.cz ? `${s.cz.split(' ')[0]} · ${s.c}` : s.c;
@@ -1541,7 +1596,7 @@ function renderAll() {
         <span class="rank-num">#${r.rank}</span>
         ${isFiltered ? `<span class="rank-local">筛#${i+1}</span>` : ''}
       </td>
-      <td class="center"><span class="tier-badge ${getTierClass(r.tier)}">${r.tier}</span></td>
+      <td class="center"><span class="tier-badge ${getTierClass(r.tier)}" title="按无偏期望 μ_EB = ${r.mu_eb.toFixed(2)} 划分">${r.tier}</span></td>
       <td>
         <div class="school-cell-title">${s.n} ${badges}</div>
         <div class="school-cell-sub">
@@ -1602,7 +1657,7 @@ function renderAll() {
       <div class="m-card-tags">
         <span class="chip ${gm.cls}">${gm.short}</span>
         <span class="chip ${fm.cls}">${s.ft}</span>
-        <span class="chip">N=${r.N}${r.Ns==='proxy_2526'||r.Ns==='proxy_cat'?'~':''} (${sizeLabel})</span>
+        <span class="chip">N=${r.N}${nMarkPlain} (${sizeLabel})</span>
       </div>
       <div class="m-card-metrics mono">
         <div>
@@ -1668,37 +1723,47 @@ function openDetail(sid) {
     </div>`;
   }).join('');
 
-  // 3-year SVG Sparkline
+  // 3-year SVG Sparkline (hollow amber dot for imputed partial years)
   const pts = [];
   ['2024','2025','2026'].forEach((yr, idx) => {
     const y = s.y[yr];
-    if (y && y.mu !== null) pts.push({ yr, idx, mu: y.mu });
+    if (y && y.mu !== null) pts.push({ yr, idx, mu: y.mu, imp: Boolean(y.imp) });
   });
   let svgHtml = '';
   if (pts.length > 0) {
-    const W = 520, H = 132, padL = 38, padR = 24, padT = 20, padB = 24;
+    const W = 520, H = 136, padL = 38, padR = 24, padT = 22, padB = 24;
     const minY = Math.min(13.2, ...pts.map(p => p.mu)) - 0.35;
     const maxY = Math.max(16.6, ...pts.map(p => p.mu)) + 0.3;
     const xPos = idx => padL + idx * ((W - padL - padR) / 2);
     const yPos = v => padT + (maxY - v) / (maxY - minY) * (H - padT - padB);
     const yMu0 = yPos(14.5);
+    const hasAnyImp = pts.some(p => p.imp);
     svgHtml = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
       <line x1="${padL}" y1="${yMu0}" x2="${W-padR}" y2="${yMu0}" stroke="#94a3b8" stroke-dasharray="4 4"/>
       <text x="${W-padR-2}" y="${yMu0-4}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50</text>
+      ${hasAnyImp ? `<text x="${padL+2}" y="13" font-size="9.5" fill="#b45309">● 实测五档 · ○ 残缺补全 (~)</text>` : ''}
       ${[13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
         <line x1="${padL}" y1="${yPos(v)}" x2="${W-padR}" y2="${yPos(v)}" stroke="#e2e8f0"/>
         <text x="${padL-6}" y="${yPos(v)+3}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
       `).join('')}
       ${['2024','2025','2026'].map((yr,i) => `<text x="${xPos(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">${yr}</text>`).join('')}
       ${pts.length > 1 ? `<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="${pts.map(p=>`${xPos(p.idx).toFixed(1)},${yPos(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
-      ${pts.map(p => `
+      ${pts.map(p => p.imp ? `
+        <circle cx="${xPos(p.idx)}" cy="${yPos(p.mu)}" r="4.8" fill="#fff" stroke="#d97706" stroke-width="2.2"/>
+        <text x="${xPos(p.idx)}" y="${yPos(p.mu)-9}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">${p.mu.toFixed(2)}~</text>
+      ` : `
         <circle cx="${xPos(p.idx)}" cy="${yPos(p.mu)}" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
         <text x="${xPos(p.idx)}" y="${yPos(p.mu)-9}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1f33">${p.mu.toFixed(2)}</text>
       `).join('')}
     </svg>`;
   } else {
-    svgHtml = `<div style="color:#64748b;font-size:12px;">暂无完整五档均分趋势数据。</div>`;
+    svgHtml = `<div style="color:#64748b;font-size:12px;">暂无完整或可补全的均分趋势数据。</div>`;
   }
+
+  const f3yr = COMPUTED['24_25_26'].rows.find(r => r.id === sid);
+  const weightNoteHtml = (f3yr && f3yr.yw && Object.keys(f3yr.yw).length > 1)
+    ? `<div style="font-size:11.5px;color:#475569;margin-top:7px;">三年合并逆方差精度权重：${Object.keys(f3yr.yw).sort().map(yr => `<strong>${yr}</strong> ${Math.round(f3yr.yw[yr]*100)}%`).join(' · ')}（含补全或小样本年份自动降权）</div>`
+    : '';
 
   const yrRowsHtml = ['2026','2025','2024'].map(yr => {
     const y = s.y[yr];
@@ -1708,11 +1773,17 @@ function openDetail(sid) {
       return `<tr><td><b>${yr}</b></td><td colspan="7" style="text-align:center;color:#b45309;background:#fffbeb;">${y.st}</td></tr>`;
     }
     const fmt = v => v !== null && v !== undefined ? v.toFixed(1) + '%' : '-';
-    const nStr = y.N ? `${y.N}${y.Ns && y.Ns.startsWith('proxy') ? '~' : (y.Ns && y.Ns.includes('fallback') ? '*' : '')}` : '-';
-    const scStr = found ? `<b>${found.score.toFixed(2)}</b> (#${found.rank})` : (y.st === 'non_classe' ? '<span style="color:#94a3b8;">&lt;20人</span>' : '<span style="color:#94a3b8;">缺分档</span>');
+    const nStr = y.N ? `${y.N}${y.Ns && y.Ns.startsWith('proxy') ? '~' : (y.Ns && (y.Ns.includes('fallback') || y.Ns.startsWith('>=')) ? '*' : '')}` : '-';
+    const muStr = y.mu !== null
+      ? (y.imp ? `<span style="color:#b45309;" title="${IMP_LABELS[y.imp] || '条件补全'}">${y.mu.toFixed(2)}~</span>` : y.mu.toFixed(2))
+      : '-';
+    const scStr = found
+      ? `<b>${found.score.toFixed(2)}</b> (#${found.rank})${found.hasImp ? ' <span class="chip chip-warn" style="font-size:9.5px;padding:0 4px;">补全</span>' : ''}`
+      : (y.st === 'non_classe' ? '<span style="color:#94a3b8;">&lt;20人</span>' : '<span style="color:#94a3b8;">缺TB/B</span>');
+    const ntBadge = y.nt ? ' <span class="chip chip-warn" style="font-size:9px;padding:0 3px;">校准</span>' : '';
     return `<tr class="mono">
-      <td><b>${yr}</b></td><td>${nStr}</td><td>${fmt(y.R)}</td><td><b>${fmt(y.TB)}</b></td>
-      <td>${fmt(y.B)}</td><td>${fmt(y.AB)}</td><td>${y.mu !== null ? y.mu.toFixed(2) : '-'}</td><td>${scStr}</td>
+      <td><b>${yr}</b>${ntBadge}</td><td>${nStr}</td><td>${fmt(y.R)}</td><td><b>${fmt(y.TB)}</b></td>
+      <td>${fmt(y.B)}</td><td>${fmt(y.AB)}</td><td>${muStr}</td><td>${scStr}</td>
     </tr>`;
   }).join('');
 
@@ -1733,6 +1804,7 @@ function openDetail(sid) {
     <div class="d-section">
       <h3>五大榜单排位与精算分（当前 λ = ${state.lam.toFixed(1)}）</h3>
       <div class="board-mini-grid">${bmHtml}</div>
+      ${weightNoteHtml}
     </div>
     <div class="d-section">
       <h3>2024–2026 会考预期裸均分走势（20 分制）</h3>
@@ -1803,11 +1875,14 @@ function renderFavCompareModal() {
     const s = RAW_DATA.schools[id];
     const pts = [];
     ['2024','2025','2026'].forEach((yr, idx) => {
-      if (s.y[yr] && s.y[yr].mu !== null) pts.push({ idx, mu: s.y[yr].mu });
+      if (s.y[yr] && s.y[yr].mu !== null) pts.push({ idx, mu: s.y[yr].mu, imp: Boolean(s.y[yr].imp) });
     });
     const col = palette[ci % palette.length];
     return `${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${pts.map(p=>`${xPos(p.idx).toFixed(1)},${yPos(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
-      ${pts.map(p => `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`).join('')}`;
+      ${pts.map(p => p.imp
+        ? `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.8" fill="#fff" stroke="${col}" stroke-width="2.2"/>`
+        : `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`
+      ).join('')}`;
   }).join('');
 
   const oneSchoolTip = ids.length === 1
@@ -1820,9 +1895,9 @@ function renderFavCompareModal() {
     ['年学费区间 (参考)', id => { const s = RAW_DATA.schools[id]; const f = FEE_META[s.f] || FEE_META.T2; return `<span class="chip ${f.cls}">${s.ft}</span>`; }],
     ['24–26 三年合并', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank}) <span class="tier-badge ${getTierClass(f.tier)}" style="font-size:9.5px;padding:0 4px;min-width:22px;">${f.tier}</span>` : '-'; }],
     ['25+26 两年合并', id => { const f = COMPUTED['25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
-    ['2026 单年精算分', id => { const f = COMPUTED['2026'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2026']?.st || '-'); }],
-    ['2025 单年精算分', id => { const f = COMPUTED['2025'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2025']?.st || '-'); }],
-    ['2024 单年精算分', id => { const f = COMPUTED['2024'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2024']?.TB ? `TB ${RAW_DATA.schools[id].y['2024'].TB}%` : '-'); }],
+    ['2026 单年精算分', id => { const f = COMPUTED['2026'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2026']?.st || '-'); }],
+    ['2025 单年精算分', id => { const f = COMPUTED['2025'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2025']?.st || '-'); }],
+    ['2024 单年精算分', id => { const f = COMPUTED['2024'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2024']?.TB ? `TB ${RAW_DATA.schools[id].y['2024'].TB}%` : '-'); }],
     ['三年合并 TB / B+', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.TB.toFixed(1)}% / ${f.tbb.toFixed(1)}%` : '-'; }],
     ['三年合并通过率 R', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.R.toFixed(1)}%` : '-'; }],
     ['三年合并离散 σ', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.sg.toFixed(2)} (${getSigmaMeta(f.sg)[0]})` : '-'; }],
@@ -1848,7 +1923,7 @@ function renderFavCompareModal() {
     <div class="fav-pill-list">${pillsHtml}</div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;">
       <line x1="${padL}" y1="${yPos(14.5).toFixed(1)}" x2="${W-padR}" y2="${yPos(14.5).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
-      <text x="${W-padR-2}" y="${(yPos(14.5)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50</text>
+      <text x="${W-padR-2}" y="${(yPos(14.5)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50（空心点为残缺补全）</text>
       ${[12,13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
         <line x1="${padL}" y1="${yPos(v).toFixed(1)}" x2="${W-padR}" y2="${yPos(v).toFixed(1)}" stroke="#e2e8f0"/>
         <text x="${padL-6}" y="${(yPos(v)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
