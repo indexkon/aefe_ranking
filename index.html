@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AEFE 全球法国国际学校排名</title>
-<meta name="description" content="基于 2024–2026 法国普通高中会考（Bac général）成绩的 AEFE 全球法国国际学校统计精算排名，支持单年与合并稳态对比、大洲/国家/学费区间/办学体制筛选及个人收藏夹。">
+<title>AEFE Ranking</title>
+<meta name="description" content="基于 2024–2026 法国普通高中会考（Bac général）成绩的 AEFE 全球法国国际学校统计精算排名，支持单年与合并稳态对比、大洲/国家/学费区间/办学体制筛选及收藏对比。">
 <meta name="theme-color" content="#0b1f33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="AEFE Ranking">
 <meta name="application-name" content="AEFE Ranking">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <style>
 :root {
   --bg: #f4f6f9;
@@ -39,7 +39,7 @@
   --c-tb: #1d4ed8; --c-b: #0ea5e9; --c-ab: #94a3b8; --c-sm: #cbd5e1; --c-f: #ef4444;
   --radius: 11px;
   --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
-  --shadow-md: 0 4px 16px rgba(15,23,42,.08);
+  --shadow-md: 0 4px 16px rgba(15,23,42,.10);
   --shadow-lg: 0 18px 42px rgba(15,23,42,.20);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -55,16 +55,13 @@ body {
 }
 .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-/* Header */
+/* Header (Non-sticky: scrolls out naturally with page) */
 .topbar {
   background: linear-gradient(135deg, #0b1f33 0%, #163b60 100%);
   color: #fff;
   padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
   border-bottom: 1px solid rgba(255,255,255,.08);
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  box-shadow: 0 2px 10px rgba(11,31,51,.18);
+  box-shadow: 0 2px 10px rgba(11,31,51,.14);
 }
 .topbar-inner {
   max-width: 1480px;
@@ -87,7 +84,7 @@ body {
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 .brand-badge {
@@ -99,6 +96,26 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,.18);
 }
+.info-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.26);
+  background: rgba(255,255,255,.10);
+  color: #e0f2fe;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.info-icon-btn:hover {
+  background: rgba(255,255,255,.24);
+  color: #fff;
+  transform: scale(1.06);
+}
 .brand p {
   margin: 2px 0 0;
   font-size: 12px;
@@ -108,7 +125,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 .lambda-group {
   display: inline-flex;
@@ -141,12 +158,12 @@ body {
   box-shadow: 0 1px 3px rgba(0,0,0,.2);
 }
 .btn-top {
-  border: 1px solid rgba(255,255,255,.22);
-  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.12);
   color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
@@ -155,20 +172,13 @@ body {
   transition: all .15s;
   white-space: nowrap;
 }
-.btn-top:hover { background: rgba(255,255,255,.2); }
-.btn-top.highlight {
-  background: #f59e0b;
-  border-color: #f59e0b;
-  color: #0f172a;
-  font-weight: 700;
-}
-.btn-top.highlight:hover { background: #fbbf24; }
+.btn-top:hover { background: rgba(255,255,255,.22); }
 .btn-top.fav-btn-top.has-favs {
-  border-color: #fbbf24;
-  background: rgba(245,158,11,.22);
-  color: #fef3c7;
+  border-color: #f59e0b;
+  background: #f59e0b;
+  color: #0f172a;
 }
-.btn-top:disabled { opacity: .42; cursor: not-allowed; }
+.btn-top.fav-btn-top.has-favs:hover { background: #fbbf24; }
 
 /* Main Container */
 .container {
@@ -293,20 +303,24 @@ body {
   cursor: pointer;
 }
 
-/* Filter Bar */
-.filter-card {
-  background: var(--surface);
+/* Sticky Search Bar ONLY */
+.search-sticky-bar {
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  z-index: 180;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 13px 15px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-md);
 }
 .search-row {
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-bottom: 10px;
 }
 .search-box {
   flex: 1;
@@ -359,6 +373,16 @@ body {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+
+/* Non-sticky Filter Controls Card */
+.filter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
 }
 .filter-selects {
   display: grid;
@@ -490,9 +514,9 @@ body {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1;
-  padding: 4px;
+  padding: 5px;
   color: #cbd5e1;
   transition: transform .12s, color .12s;
 }
@@ -526,7 +550,7 @@ body {
 table.rank-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 1140px;
+  min-width: 1100px;
 }
 table.rank-table thead th {
   background: #f8fafc;
@@ -552,7 +576,8 @@ table.rank-table tbody tr {
   transition: background .12s;
 }
 table.rank-table tbody tr:hover { background: #f8fafc; }
-table.rank-table tbody tr.selected-row { background: #eff6ff; }
+table.rank-table tbody tr.fav-row { background: #fffbeb; }
+table.rank-table tbody tr.fav-row:hover { background: #fef3c7; }
 table.rank-table tbody td { padding: 9px 8px; vertical-align: middle; }
 
 .rank-num { font-size: 14px; font-weight: 700; color: var(--navy); }
@@ -628,7 +653,7 @@ table.rank-table tbody td { padding: 9px 8px; vertical-align: middle; }
   box-shadow: var(--shadow-sm);
   cursor: pointer;
 }
-.m-card.selected-row { border-color: var(--primary); background: #f8fbff; }
+.m-card.fav-row { border-color: #f59e0b; background: #fffdf5; }
 .m-card-top {
   display: flex;
   justify-content: space-between;
@@ -636,18 +661,7 @@ table.rank-table tbody td { padding: 9px 8px; vertical-align: middle; }
   gap: 8px;
 }
 .m-card-rank-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.m-card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.m-cmp-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  color: var(--text-muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 3px 7px;
-  border-radius: 6px;
-}
+.m-card-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .m-card-title {
   font-size: 14.5px;
   font-weight: 700;
@@ -776,30 +790,17 @@ table.rank-table tbody td { padding: 9px 8px; vertical-align: middle; }
 .bm-sc { font-size: 11px; color: var(--text-muted); }
 
 table.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-table.mini-table th, table.mini-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: right; }
+table.mini-table th, table.mini-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: right; }
 table.mini-table th:first-child, table.mini-table td:first-child { text-align: left; }
 table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-weight: 600; }
 
-.fav-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 8px;
-  background: var(--surface);
-  cursor: pointer;
-}
-.fav-item:hover { border-color: var(--primary); background: #f8fbff; }
-
+/* Favorites-Compare Modal */
 .modal {
   position: fixed;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%) scale(.96);
-  width: min(1020px, 95vw);
-  max-height: 88dvh;
+  width: min(1080px, 95vw);
+  max-height: 90dvh;
   background: #fff;
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -810,16 +811,81 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
 }
 .modal.open { display: flex; transform: translate(-50%, -50%) scale(1); }
 .modal-head {
-  padding: 15px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 .modal-head h2 { margin: 0; font-size: 16px; color: var(--navy); }
 .modal-body { padding: 16px 18px 22px; overflow-y: auto; flex: 1; }
+
+.fav-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.fav-school-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.fav-school-pill:hover { border-color: var(--primary); background: var(--primary-soft); }
+.fav-pill-dot {
+  width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0;
+}
+.fav-pill-rm {
+  border: none;
+  background: rgba(15,23,42,.08);
+  color: var(--text-muted);
+  width: 18px; height: 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.fav-pill-rm:hover { background: #fee2e2; color: #dc2626; }
+
+.cmp-th-school {
+  text-align: center !important;
+  min-width: 138px;
+  vertical-align: top;
+}
+.cmp-th-link {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+  display: block;
+}
+.cmp-th-link:hover { color: var(--primary); text-decoration: underline; }
+.cmp-th-rm {
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.cmp-th-rm:hover { background: #fee2e2; color: #dc2626; }
+
 .formula-box {
   background: #f8fafc;
   border: 1px solid var(--border);
@@ -844,21 +910,25 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 860px) {
-  .topbar { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+  .topbar { padding: calc(12px + env(safe-area-inset-top)) 12px 12px; }
   .brand-logo { width: 32px; height: 32px; }
-  .brand h1 { font-size: 16px; }
+  .brand h1 { font-size: 17px; }
   .brand p { display: none; }
   .lambda-label { display: none; }
-  .top-actions { width: 100%; justify-content: space-between; gap: 5px; }
-  .btn-top { padding: 5px 8px; font-size: 11.5px; }
+  .top-actions { width: 100%; justify-content: space-between; gap: 6px; }
+  .btn-top { padding: 5px 10px; font-size: 12px; }
   .lambda-btn { padding: 4px 7px; font-size: 11px; }
   .container { padding: 12px 12px 36px; }
   .kpi-grid { gap: 8px; }
   .kpi-card { padding: 10px 11px; }
   .kpi-val { font-size: 17.5px; }
+  .search-sticky-bar { padding: 8px 10px; }
   .btn-mobile-filter { display: inline-flex; align-items: center; gap: 4px; }
-  .filter-selects { display: none; margin-top: 10px; grid-template-columns: 1fr 1fr; }
+  .filter-card { padding: 10px 12px; }
+  .filter-selects { display: none; margin-bottom: 10px; grid-template-columns: 1fr 1fr; }
   .filter-selects.mobile-open { display: grid; }
+  .region-pills { margin-top: 0; padding-top: 0; border-top: none; }
+  .filter-selects.mobile-open + .region-pills { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
   .desktop-table-wrap { display: none; }
   .mobile-cards { display: flex; }
   .mobile-sort-bar { display: flex; }
@@ -886,8 +956,15 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       </svg>
       <div>
         <h1>
-          AEFE 全球法国国际学校排名
+          AEFE Ranking
           <span class="brand-badge">2024–2026</span>
+          <button id="btnMethod" class="info-icon-btn" type="button" title="精算方法论与数据口径" aria-label="查看方法论">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
         </h1>
         <p>基于法国普通高中会考（Bac général）统计精算 · 含学费区间、办学体制与三年稳态对照</p>
       </div>
@@ -895,16 +972,11 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     <div class="top-actions">
       <div class="lambda-group" title="风险惩罚系数 λ：0.0 为中性无偏期望，越高越偏好大样本低分化">
         <span class="lambda-label">系数 λ</span>
-        <button class="lambda-btn active" data-lam="0">0.0 中性</button>
-        <button class="lambda-btn" data-lam="0.5">0.5 稳健</button>
-        <button class="lambda-btn" data-lam="1">1.0 保守</button>
+        <button class="lambda-btn active" type="button" data-lam="0">0.0 中性</button>
+        <button class="lambda-btn" type="button" data-lam="0.5">0.5 稳健</button>
+        <button class="lambda-btn" type="button" data-lam="1">1.0 保守</button>
       </div>
-      <button id="btnWatchlist" class="btn-top fav-btn-top">★ 收藏夹 (<span id="favCountTop">0</span>)</button>
-      <button id="btnCompare" class="btn-top" disabled>对比 (<span id="cmpCount">0</span>/5)</button>
-      <button id="btnFullscreen" class="btn-top" title="切换全屏显示">⛶ 全屏</button>
-      <button id="btnInstall" class="btn-top">📲 添加桌面</button>
-      <button id="btnExport" class="btn-top">导出</button>
-      <button id="btnMethod" class="btn-top">方法论</button>
+      <button id="btnWatchlist" class="btn-top fav-btn-top" type="button">★ 收藏对比 (<span id="favCountTop">0</span>)</button>
     </div>
   </div>
 </header>
@@ -913,12 +985,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   <!-- 5-Board Switcher -->
   <div class="tabs-wrap">
     <div class="tabs" id="boardTabs">
-      <button class="tab-btn active" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
-      <button class="tab-btn" data-board="2025">2025 单年 <span class="tab-count" id="tc-2025"></span></button>
-      <button class="tab-btn" data-board="2024">2024 单年 <span class="tab-count" id="tc-2024"></span></button>
+      <button class="tab-btn active" type="button" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
+      <button class="tab-btn" type="button" data-board="2025">2025 单年 <span class="tab-count" id="tc-2025"></span></button>
+      <button class="tab-btn" type="button" data-board="2024">2024 单年 <span class="tab-count" id="tc-2024"></span></button>
       <div class="tab-divider"></div>
-      <button class="tab-btn" data-board="25_26">25+26 合并 <span class="tab-count" id="tc-25_26"></span></button>
-      <button class="tab-btn" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
+      <button class="tab-btn" type="button" data-board="25_26">25+26 合并 <span class="tab-count" id="tc-25_26"></span></button>
+      <button class="tab-btn" type="button" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
     </div>
   </div>
 
@@ -947,17 +1019,20 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     </div>
   </section>
 
-  <!-- Filter Bar -->
-  <section class="filter-card">
+  <!-- Sticky Search Bar (Only this bar sticks to top on scroll) -->
+  <div class="search-sticky-bar" id="searchStickyBar">
     <div class="search-row">
       <div class="search-box">
         <span class="search-icon">🔍</span>
         <input type="text" id="searchInput" placeholder="搜索学校、城市或国家（中法文皆可：香港、瓦伦西亚、波尔图、都灵、FIS、Madrid）">
-        <button class="search-clear" id="searchClear" title="清空">×</button>
+        <button class="search-clear" id="searchClear" type="button" title="清空">×</button>
       </div>
-      <button class="btn-mobile-filter" id="btnMobileFilter">⚙ 筛选<span id="activeFilterBadge"></span></button>
+      <button class="btn-mobile-filter" id="btnMobileFilter" type="button">⚙ 筛选<span id="activeFilterBadge"></span></button>
     </div>
+  </div>
 
+  <!-- Filter Controls (Non-sticky) -->
+  <section class="filter-card" id="filterCard">
     <div class="filter-selects" id="filterSelects">
       <select class="filter-select" id="regionSelect"><option value="ALL">全部大洲 / 区域</option></select>
       <select class="filter-select" id="countrySelect"><option value="ALL">全部国家</option></select>
@@ -994,7 +1069,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <option value="FULL">仅看完整连续年份</option>
         <option value="GE2">至少 2 年完整数据</option>
       </select>
-      <button class="btn-reset" id="btnReset">重置筛选</button>
+      <button class="btn-reset" id="btnReset" type="button">重置筛选</button>
     </div>
 
     <div class="region-pills" id="regionPills"></div>
@@ -1011,7 +1086,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <span><i class="lg-dot db-sm"></i>SM (10–12)</span>
         <span><i class="lg-dot db-f"></i>未过 (&lt;10)</span>
       </div>
-      <div class="legend-hint">点击任意学校查看 2024–2026 三年详情 · 点 ☆ 收藏 · 勾选 2–5 校横向对比</div>
+      <div class="legend-hint">点击任意学校查看 2024–2026 三年详情 · 点 ☆ 收藏，并在顶部「★ 收藏对比」中直接横向对比</div>
     </div>
 
     <!-- Mobile Sort Bar -->
@@ -1034,18 +1109,17 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <table class="rank-table">
         <thead>
           <tr>
-            <th class="center" style="width:34px;" title="收藏">★</th>
-            <th class="center" style="width:34px;" title="横向对比">比</th>
+            <th class="center" style="width:40px;" title="收藏并加入对比">★</th>
             <th class="center sortable sorted" data-sort="rank" style="width:62px;">排名<span class="sort-ind">▲</span></th>
             <th class="center" style="width:58px;">梯队</th>
-            <th style="min-width:240px;">学校 / 城市与国家</th>
-            <th class="center sortable" data-sort="gov" style="width:84px;">办学体制<span class="sort-ind">⇅</span></th>
-            <th class="center sortable" data-sort="fee" style="width:122px;">学费区间<span class="sort-ind">⇅</span></th>
+            <th style="min-width:248px;">学校 / 城市与国家</th>
+            <th class="center sortable" data-sort="gov" style="width:86px;">办学体制<span class="sort-ind">⇅</span></th>
+            <th class="center sortable" data-sort="fee" style="width:124px;">学费区间<span class="sort-ind">⇅</span></th>
             <th class="num sortable" data-sort="N" style="width:74px;">考生 N<span class="sort-ind">⇅</span></th>
             <th class="num sortable" data-sort="score" style="width:118px;">精算分 / 95%CI<span class="sort-ind">⇅</span></th>
             <th class="sortable" data-sort="TB" style="width:190px;">五档分布 (TB · TB+B · 过)<span class="sort-ind">⇅</span></th>
             <th class="center sortable" data-sort="sg" style="width:76px;">离散 σ<span class="sort-ind">⇅</span></th>
-            <th style="width:142px;" id="colExtraHead">原榜参考</th>
+            <th style="width:144px;" id="colExtraHead">原榜参考</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
@@ -1077,43 +1151,34 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <div id="dSub" style="font-size:12px;color:#475569;margin-top:4px;"></div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-      <button id="dBtnFav" class="btn-reset" style="font-weight:600;">☆ 收藏</button>
-      <button id="dBtnCmp" class="btn-reset" style="font-weight:600;">+ 对比</button>
-      <button class="drawer-close" id="dClose">×</button>
+      <button id="dBtnFav" class="btn-reset" type="button" style="font-weight:600;">☆ 收藏</button>
+      <button class="drawer-close" id="dClose" type="button">×</button>
     </div>
   </div>
   <div class="drawer-body" id="dBody"></div>
 </aside>
 
-<!-- Watchlist / Favorites Slide-over Drawer -->
-<aside class="drawer" id="favDrawer" aria-hidden="true">
-  <div class="drawer-head">
-    <div>
-      <h2>★ 我的择校收藏夹 (<span id="favDrawerCount">0</span>)</h2>
-      <div style="font-size:12px;color:#475569;margin-top:3px;">自动保存在本机浏览器中，支持离线查阅与一键横向对比</div>
-    </div>
-    <button class="drawer-close" id="favClose">×</button>
-  </div>
-  <div class="drawer-body" id="favBody"></div>
-</aside>
-
-<!-- Compare Modal -->
-<div class="modal" id="compareModal">
+<!-- Favorites & Direct Comparison Modal (收藏对比) -->
+<div class="modal" id="favModal" aria-hidden="true">
   <div class="modal-head">
-    <h2>多校横向对比（学术稳态 · 办学体制 · 学费全景）</h2>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <button class="btn-reset" id="btnClearCmp">清空已选</button>
-      <button class="drawer-close" id="cmpClose">×</button>
+    <div>
+      <h2>★ 收藏对比 (<span id="favModalCount">0</span>)</h2>
+      <div style="font-size:12px;color:#475569;margin-top:2px;">已收藏的学校自动保存于本机，并在此直接横向对比（点击学校名可看详情）</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-reset" id="btnFavFilterOnly" type="button">主列表只看收藏</button>
+      <button class="btn-reset" id="btnFavClearAll" type="button" style="color:#dc2626;">清空收藏</button>
+      <button class="drawer-close" id="favClose" type="button">×</button>
     </div>
   </div>
-  <div class="modal-body" id="cmpBody"></div>
+  <div class="modal-body" id="favBody"></div>
 </div>
 
 <!-- Methodology Modal -->
-<div class="modal" id="methodModal">
+<div class="modal" id="methodModal" aria-hidden="true">
   <div class="modal-head">
     <h2>精算方法论、办学体制与学费口径说明</h2>
-    <button class="drawer-close" id="methodClose">×</button>
+    <button class="drawer-close" id="methodClose" type="button">×</button>
   </div>
   <div class="modal-body">
     <p style="margin-top:0;">本工具将 Averroès e-learning 发布的 2024–2026 三届法国普通高中会考（Bac général）分档成绩还原至 <strong>20 分制预期均分</strong>，并通过经验贝叶斯（Empirical Bayes）解决大小校样本量悬殊问题。</p>
@@ -1144,15 +1209,6 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
       <li><strong>2024–2026 三年合并默认方案</strong>：2024 原表未列考生人数 <code>N</code>，采用各校 25–26 均人数代理（标 <code>~</code>）；仅合并具备完整五档分布的年份，2024 缺 B/AB 明细的学校（如都灵、纽约 LFNY）在列表中单标 2024 裸 TB 率作参考。</li>
     </ul>
   </div>
-</div>
-
-<!-- PWA Install Guide Modal -->
-<div class="modal" id="installModal" style="max-width:480px;">
-  <div class="modal-head">
-    <h2>📲 添加到手机 / 电脑桌面</h2>
-    <button class="drawer-close" id="installClose">×</button>
-  </div>
-  <div class="modal-body" id="installBody"></div>
 </div>
 
 <script src="./data.js"></script>
@@ -1192,7 +1248,7 @@ const FAV_KEY = 'aefe_ranking_favs_v1';
 function loadFavs() {
   try {
     const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-    return Array.isArray(arr) ? arr.filter(id => RAW_DATA.schools[id]) : [];
+    return Array.isArray(arr) ? arr.filter(id => RAW_DATA && RAW_DATA.schools && RAW_DATA.schools[id]) : [];
   } catch { return []; }
 }
 function saveFavs(arr) {
@@ -1214,7 +1270,6 @@ const state = {
   search: '',
   sortKey: 'rank',
   sortDir: 'asc',
-  compareIds: [],
   favIds: loadFavs()
 };
 
@@ -1270,13 +1325,16 @@ function getSizeCat(n, isMerged, yrsCount) {
 }
 
 function toggleFav(sid) {
+  if (!sid || !RAW_DATA.schools[sid]) return;
   const idx = state.favIds.indexOf(sid);
   if (idx >= 0) state.favIds.splice(idx, 1);
   else state.favIds.push(sid);
   saveFavs(state.favIds);
   updateFavUI();
   renderAll();
-  if (document.getElementById('favDrawer').classList.contains('open')) renderFavDrawer();
+  if (document.getElementById('favModal').classList.contains('open')) {
+    renderFavCompareModal();
+  }
   if (currentDetailId === sid && document.getElementById('detailDrawer').classList.contains('open')) {
     document.getElementById('dBtnFav').textContent = state.favIds.includes(sid) ? '★ 已收藏' : '☆ 收藏';
   }
@@ -1301,10 +1359,10 @@ function populateRegionAndCountryControls() {
 
   const favInBoard = cur.filter(r => state.favIds.includes(r.id)).length;
   document.getElementById('regionPills').innerHTML =
-    `<button class="r-pill fav-pill ${state.onlyFav?'active':''}" data-fav-toggle="1">★ 只看收藏 (${favInBoard})</button>` +
-    `<button class="r-pill ${!state.onlyFav && state.region==='ALL'?'active':''}" data-reg="ALL">全部 (${cur.length})</button>` +
+    `<button class="r-pill fav-pill ${state.onlyFav?'active':''}" type="button" data-fav-toggle="1">★ 只看收藏 (${favInBoard})</button>` +
+    `<button class="r-pill ${!state.onlyFav && state.region==='ALL'?'active':''}" type="button" data-reg="ALL">全部 (${cur.length})</button>` +
     REGION_ORDER.filter(rc => rCounts[rc]).map(rc =>
-      `<button class="r-pill ${state.region===rc?'active':''}" data-reg="${rc}">${REGION_LABELS[rc]} (${rCounts[rc]})</button>`
+      `<button class="r-pill ${state.region===rc?'active':''}" type="button" data-reg="${rc}">${REGION_LABELS[rc]} (${rCounts[rc]})</button>`
     ).join('');
 
   const cMap = {};
@@ -1330,7 +1388,6 @@ function populateRegionAndCountryControls() {
     if (maxY === 2 && state.coverage === 'GE2') state.coverage = 'FULL';
   }
 
-  // Active filter count badge for mobile toggle button
   let af = 0;
   if (state.region !== 'ALL') af++;
   if (state.country !== 'ALL') af++;
@@ -1383,7 +1440,6 @@ function renderAll() {
   populateRegionAndCountryControls();
   const rows = getFilteredRows();
 
-  // KPIs
   const totalBoardSchools = bInfo.rows.length;
   const fStudents = rows.reduce((acc, r) => acc + r.N, 0);
   document.getElementById('kpiSchools').textContent = `${rows.length} / ${totalBoardSchools}`;
@@ -1427,7 +1483,6 @@ function renderAll() {
     tbody.innerHTML = '';
     mCards.innerHTML = '';
     empty.style.display = 'block';
-    updateCompareBtn();
     return;
   }
   empty.style.display = 'none';
@@ -1437,7 +1492,6 @@ function renderAll() {
 
   rows.forEach((r, i) => {
     const s = r.s;
-    const isCmp = state.compareIds.includes(r.id);
     const isFav = state.favIds.includes(r.id);
     const [sgText, sgCls] = getSigmaMeta(r.sg);
     const gm = GOV_META[s.g] || GOV_META.PART;
@@ -1478,13 +1532,10 @@ function renderAll() {
 
     const cityDisplay = s.cz ? `${s.cz.split(' ')[0]} · ${s.c}` : s.c;
 
-    // Desktop Row
-    deskHtml.push(`<tr data-sid="${r.id}" class="${isCmp?'selected-row':''}">
-      <td class="center" onclick="event.stopPropagation()">
-        <button class="star-btn ${isFav?'is-fav':''}" data-fav="${r.id}" title="${isFav?'取消收藏':'加入收藏'}">${isFav?'★':'☆'}</button>
-      </td>
-      <td class="center" onclick="event.stopPropagation()">
-        <input type="checkbox" class="cmp-chk" data-sid="${r.id}" ${isCmp?'checked':''} aria-label="对比">
+    // Desktop Row (NO inline stopPropagation blocking delegation!)
+    deskHtml.push(`<tr data-sid="${r.id}" class="${isFav?'fav-row':''}">
+      <td class="center">
+        <button class="star-btn ${isFav?'is-fav':''}" type="button" data-fav="${r.id}" title="${isFav?'取消收藏':'加入收藏对比'}" aria-label="${isFav?'取消收藏':'加入收藏对比'}">${isFav?'★':'☆'}</button>
       </td>
       <td class="center mono">
         <span class="rank-num">#${r.rank}</span>
@@ -1533,8 +1584,8 @@ function renderAll() {
       <td>${extraHtml}</td>
     </tr>`);
 
-    // Mobile Card
-    mobHtml.push(`<article class="m-card ${isCmp?'selected-row':''}" data-sid="${r.id}">
+    // Mobile Card (NO inline stopPropagation blocking delegation!)
+    mobHtml.push(`<article class="m-card ${isFav?'fav-row':''}" data-sid="${r.id}">
       <div class="m-card-top">
         <div class="m-card-rank-wrap mono">
           <span class="rank-num">#${r.rank}</span>
@@ -1542,9 +1593,8 @@ function renderAll() {
           <span class="tier-badge ${getTierClass(r.tier)}">${r.tier}</span>
           ${badges}
         </div>
-        <div class="m-card-actions" onclick="event.stopPropagation()">
-          <label class="m-cmp-label"><input type="checkbox" class="cmp-chk" data-sid="${r.id}" ${isCmp?'checked':''}> 对比</label>
-          <button class="star-btn ${isFav?'is-fav':''}" data-fav="${r.id}" aria-label="收藏">${isFav?'★':'☆'}</button>
+        <div class="m-card-actions">
+          <button class="star-btn ${isFav?'is-fav':''}" type="button" data-fav="${r.id}" aria-label="${isFav?'取消收藏':'加入收藏对比'}">${isFav?'★':'☆'}</button>
         </div>
       </div>
       <div class="m-card-title">${s.n}</div>
@@ -1583,14 +1633,6 @@ function renderAll() {
 
   tbody.innerHTML = deskHtml.join('');
   mCards.innerHTML = mobHtml.join('');
-  updateCompareBtn();
-}
-
-function updateCompareBtn() {
-  const btn = document.getElementById('btnCompare');
-  document.getElementById('cmpCount').textContent = state.compareIds.length;
-  btn.disabled = state.compareIds.length < 2;
-  btn.classList.toggle('highlight', state.compareIds.length >= 2);
 }
 
 // --- SCHOOL DETAIL DRAWER ---
@@ -1608,7 +1650,6 @@ function openDetail(sid) {
   document.getElementById('dSub').textContent = `${cityTxt} · ${s.cn} (${s.cf}) · ${s.rz}`;
 
   document.getElementById('dBtnFav').textContent = state.favIds.includes(sid) ? '★ 已收藏' : '☆ 收藏';
-  document.getElementById('dBtnCmp').textContent = state.compareIds.includes(sid) ? '✓ 已对比' : '+ 对比';
 
   const bKeys = [
     ['2024', '2024单年'], ['2025', '2025单年'], ['2026', '2026单年'],
@@ -1712,98 +1753,41 @@ function openDetail(sid) {
   document.getElementById('detailDrawer').classList.add('open');
 }
 
-// --- FAVORITES / WATCHLIST DRAWER ---
-function renderFavDrawer() {
-  const favs = state.favIds;
-  document.getElementById('favDrawerCount').textContent = favs.length;
+// --- FAVORITES & DIRECT COMPARISON MODAL (收藏对比) ---
+function renderFavCompareModal() {
+  const ids = state.favIds;
+  document.getElementById('favModalCount').textContent = ids.length;
   const body = document.getElementById('favBody');
+  const btnOnly = document.getElementById('btnFavFilterOnly');
+  const btnClear = document.getElementById('btnFavClearAll');
+  btnOnly.style.display = ids.length ? '' : 'none';
+  btnClear.style.display = ids.length ? '' : 'none';
 
-  if (!favs.length) {
+  if (!ids.length) {
     body.innerHTML = `<div class="empty-state">
-      <div style="font-size:32px;margin-bottom:8px;">☆</div>
-      <div>收藏夹还是空的</div>
-      <div style="font-size:12px;margin-top:6px;">点击学校左侧或卡片右上角的星标 ☆，即可将目标学校加入收藏夹。</div>
+      <div style="font-size:34px;margin-bottom:8px;color:#f59e0b;">☆</div>
+      <div style="font-size:15px;font-weight:600;color:var(--navy);">尚未收藏任何学校</div>
+      <div style="font-size:12.5px;margin-top:6px;">点击列表或卡片上的星标 ☆ 收藏目标学校，即可在此直接进行三年走势与多维指标横向对比。</div>
     </div>`;
     return;
   }
 
-  const actionsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-    <button class="btn-reset" id="favCompareBtn" style="background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600;" ${favs.length<2?'disabled':''}>横向对比收藏校 (前${Math.min(5,favs.length)}所)</button>
-    <button class="btn-reset" id="favFilterBtn">在主列表只看收藏</button>
-    <button class="btn-reset" id="favExportBtn">导出收藏 CSV</button>
-    <button class="btn-reset" id="favClearAllBtn" style="color:#dc2626;">清空收藏</button>
-  </div>`;
+  const palette = ['#1d4ed8', '#0f766e', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#0284c7', '#65a30d'];
 
-  const listHtml = favs.map(sid => {
-    const s = RAW_DATA.schools[sid];
-    const r3 = COMPUTED['24_25_26'].rows.find(x => x.id === sid);
-    const rCur = COMPUTED[state.board].rows.find(x => x.id === sid);
-    const gm = GOV_META[s.g] || GOV_META.PART;
-    const fm = FEE_META[s.f] || FEE_META.T2;
+  // Top removable school chips
+  const pillsHtml = ids.map((id, ci) => {
+    const s = RAW_DATA.schools[id];
+    const col = palette[ci % palette.length];
     const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
-    return `<div class="fav-item" data-open-sid="${sid}">
-      <div style="min-width:0;flex:1;">
-        <div style="font-weight:700;font-size:13.5px;color:var(--text);">${s.n}</div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin:2px 0 5px;">${cityShort} · ${s.cn} · ${s.rz}</div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <span class="chip ${gm.cls}">${gm.short}</span>
-          <span class="chip ${fm.cls}">${s.ft}</span>
-          ${r3 ? `<span class="chip chip-yr3 mono">三年合并 #${r3.rank} (${r3.score.toFixed(2)})</span>` : ''}
-          ${rCur && state.board !== '24_25_26' ? `<span class="chip mono">当前榜 #${rCur.rank} (${rCur.score.toFixed(2)})</span>` : ''}
-        </div>
-      </div>
-      <button class="star-btn is-fav" data-rm-fav="${sid}" title="移出收藏" onclick="event.stopPropagation()">★</button>
-    </div>`;
+    return `<span class="fav-school-pill" data-open-sid="${id}">
+      <i class="fav-pill-dot" style="background:${col};"></i>
+      <span>${cityShort} · ${s.n}</span>
+      <button class="fav-pill-rm" type="button" data-rm-fav="${id}" title="移出收藏">×</button>
+    </span>`;
   }).join('');
 
-  body.innerHTML = actionsHtml + listHtml;
-
-  document.getElementById('favCompareBtn')?.addEventListener('click', () => {
-    if (state.favIds.length < 2) return;
-    state.compareIds = state.favIds.slice(0, 5);
-    closeAllModals();
-    renderAll();
-    openCompareModal();
-  });
-  document.getElementById('favFilterBtn')?.addEventListener('click', () => {
-    state.onlyFav = true;
-    closeAllModals();
-    renderAll();
-  });
-  document.getElementById('favExportBtn')?.addEventListener('click', () => exportCSV(true));
-  document.getElementById('favClearAllBtn')?.addEventListener('click', () => {
-    if (confirm('确定清空全部已收藏学校吗？')) {
-      state.favIds = [];
-      state.onlyFav = false;
-      saveFavs([]);
-      updateFavUI();
-      renderFavDrawer();
-      renderAll();
-    }
-  });
-  body.querySelectorAll('[data-rm-fav]').forEach(btn => {
-    btn.addEventListener('click', () => toggleFav(btn.dataset.rmFav));
-  });
-  body.querySelectorAll('[data-open-sid]').forEach(el => {
-    el.addEventListener('click', () => openDetail(el.dataset.openSid));
-  });
-}
-
-function openFavDrawer() {
-  closeAllModals();
-  renderFavDrawer();
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('favDrawer').classList.add('open');
-}
-
-// --- COMPARE MODAL ---
-function openCompareModal() {
-  if (state.compareIds.length < 2) return;
-  closeAllModals();
-  const ids = state.compareIds;
-  const palette = ['#1d4ed8', '#0f766e', '#d97706', '#dc2626', '#7c3aed'];
-
-  const W = 880, H = 200, padL = 42, padR = 24, padT = 20, padB = 28;
+  // Multi-school 3-year SVG trend chart
+  const W = 920, H = 210, padL = 42, padR = 26, padT = 20, padB = 28;
   let allMus = [14.5];
   ids.forEach(id => {
     ['2024','2025','2026'].forEach(yr => {
@@ -1822,145 +1806,79 @@ function openCompareModal() {
       if (s.y[yr] && s.y[yr].mu !== null) pts.push({ idx, mu: s.y[yr].mu });
     });
     const col = palette[ci % palette.length];
-    return `${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${pts.map(p=>`${xPos(p.idx)},${yPos(p.mu)}`).join(' ')}"/>` : ''}
-      ${pts.map(p => `<circle cx="${xPos(p.idx)}" cy="${yPos(p.mu)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`).join('')}`;
+    return `${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${pts.map(p=>`${xPos(p.idx).toFixed(1)},${yPos(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
+      ${pts.map(p => `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`).join('')}`;
   }).join('');
 
-  const legendHtml = ids.map((id, ci) => {
-    const s = RAW_DATA.schools[id];
-    const col = palette[ci % palette.length];
-    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
-    return `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;">
-      <i style="width:10px;height:10px;border-radius:3px;background:${col};display:inline-block;"></i>${cityShort} · ${s.n}
-    </span>`;
-  }).join('');
+  const oneSchoolTip = ids.length === 1
+    ? `<div style="font-size:12px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;padding:7px 11px;border-radius:8px;margin-bottom:12px;">当前已收藏 1 所学校；继续在列表中点 ☆ 收藏其他学校，即可在此叠加曲线并列对比。</div>`
+    : '';
 
   const metricRows = [
-    ['AEFE 办学体制', id => { const g = GOV_META[RAW_DATA.schools[id].g]; return `<span class="chip ${g.cls}">${g.short}</span>`; }],
-    ['年学费区间 (参考)', id => { const s = RAW_DATA.schools[id]; const f = FEE_META[s.f]; return `<span class="chip ${f.cls}">${s.ft}</span>`; }],
-    ['24–26 三年合并', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
+    ['城市 / 国家', id => { const s = RAW_DATA.schools[id]; const cityShort = s.cz ? s.cz.split(' ')[0] : s.c; return `${cityShort} · ${s.cn}`; }],
+    ['AEFE 办学体制', id => { const g = GOV_META[RAW_DATA.schools[id].g] || GOV_META.PART; return `<span class="chip ${g.cls}">${g.short}</span>`; }],
+    ['年学费区间 (参考)', id => { const s = RAW_DATA.schools[id]; const f = FEE_META[s.f] || FEE_META.T2; return `<span class="chip ${f.cls}">${s.ft}</span>`; }],
+    ['24–26 三年合并', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank}) <span class="tier-badge ${getTierClass(f.tier)}" style="font-size:9.5px;padding:0 4px;min-width:22px;">${f.tier}</span>` : '-'; }],
     ['25+26 两年合并', id => { const f = COMPUTED['25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
     ['2026 单年精算分', id => { const f = COMPUTED['2026'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2026']?.st || '-'); }],
     ['2025 单年精算分', id => { const f = COMPUTED['2025'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2025']?.st || '-'); }],
     ['2024 单年精算分', id => { const f = COMPUTED['2024'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : (RAW_DATA.schools[id].y['2024']?.TB ? `TB ${RAW_DATA.schools[id].y['2024'].TB}%` : '-'); }],
     ['三年合并 TB / B+', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.TB.toFixed(1)}% / ${f.tbb.toFixed(1)}%` : '-'; }],
+    ['三年合并通过率 R', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.R.toFixed(1)}%` : '-'; }],
     ['三年合并离散 σ', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.sg.toFixed(2)} (${getSigmaMeta(f.sg)[0]})` : '-'; }],
-    ['三年累计样本 N', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.N} 人次` : '-'; }],
+    ['三年累计样本 N', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.N} 人次` : '-'; }]
   ];
 
   const ths = ids.map((id, ci) => {
     const s = RAW_DATA.schools[id];
+    const col = palette[ci % palette.length];
     const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
-    return `<th style="border-top:3px solid ${palette[ci%palette.length]};text-align:center;">${cityShort}<br><span style="font-weight:400;font-size:11px;">${s.n}</span></th>`;
+    return `<th class="cmp-th-school" style="border-top:3px solid ${col};">
+      <span class="cmp-th-link" data-open-sid="${id}">${cityShort}<br><span style="font-weight:500;font-size:11px;">${s.n}</span></span>
+      <button class="cmp-th-rm" type="button" data-rm-fav="${id}">移出</button>
+    </th>`;
   }).join('');
 
   const trs = metricRows.map(([lbl, fn]) =>
-    `<tr><td style="font-weight:600;color:var(--navy);">${lbl}</td>${ids.map(id => `<td class="mono" style="text-align:center;">${fn(id)}</td>`).join('')}</tr>`
+    `<tr><td style="font-weight:600;color:var(--navy);white-space:nowrap;">${lbl}</td>${ids.map(id => `<td class="mono" style="text-align:center;">${fn(id)}</td>`).join('')}</tr>`
   ).join('');
 
-  document.getElementById('cmpBody').innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;">${legendHtml}</div>
+  body.innerHTML = `
+    ${oneSchoolTip}
+    <div class="fav-pill-list">${pillsHtml}</div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;">
-      <line x1="${padL}" y1="${yPos(14.5)}" x2="${W-padR}" y2="${yPos(14.5)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+      <line x1="${padL}" y1="${yPos(14.5).toFixed(1)}" x2="${W-padR}" y2="${yPos(14.5).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+      <text x="${W-padR-2}" y="${(yPos(14.5)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50</text>
       ${[12,13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
-        <line x1="${padL}" y1="${yPos(v)}" x2="${W-padR}" y2="${yPos(v)}" stroke="#e2e8f0"/>
-        <text x="${padL-6}" y="${yPos(v)+3}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
+        <line x1="${padL}" y1="${yPos(v).toFixed(1)}" x2="${W-padR}" y2="${yPos(v).toFixed(1)}" stroke="#e2e8f0"/>
+        <text x="${padL-6}" y="${(yPos(v)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
       `).join('')}
       ${['2024','2025','2026'].map((yr,i) => `<text x="${xPos(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${yr}</text>`).join('')}
       ${linesSvg}
     </svg>
     <div style="overflow-x:auto;">
       <table class="mini-table">
-        <thead><tr><th style="min-width:130px;">评估维度 (λ=${state.lam.toFixed(1)})</th>${ths}</tr></thead>
+        <thead><tr><th style="min-width:128px;">对比维度 (λ=${state.lam.toFixed(1)})</th>${ths}</tr></thead>
         <tbody>${trs}</tbody>
       </table>
     </div>`;
+}
 
+function openFavCompareModal() {
+  closeAllModals();
+  renderFavCompareModal();
   document.getElementById('overlay').classList.add('open');
-  document.getElementById('compareModal').classList.add('open');
+  document.getElementById('favModal').classList.add('open');
 }
 
 function closeAllModals() {
   document.getElementById('overlay').classList.remove('open');
   document.getElementById('detailDrawer').classList.remove('open');
-  document.getElementById('favDrawer').classList.remove('open');
-  document.getElementById('compareModal').classList.remove('open');
+  document.getElementById('favModal').classList.remove('open');
   document.getElementById('methodModal').classList.remove('open');
-  document.getElementById('installModal').classList.remove('open');
 }
 
-// --- CSV EXPORT ---
-function exportCSV(onlyFavs = false) {
-  const rows = onlyFavs
-    ? COMPUTED[state.board].rows.filter(r => state.favIds.includes(r.id))
-    : getFilteredRows();
-  const isMerged = state.board === '25_26' || state.board === '24_25_26';
-  const headers = ['Global_Rank','Tier','Region','Country_ZH','Country_FR','City','School','Governance','Tuition_Band','Tuition_Ref','N','Score','CI_Low','CI_High','EB_Mean','Raw_Mean','Sigma','Pass_R%','TB%','B%','AB%','TB_plus_B%'];
-  if (isMerged) headers.push('Years_Included');
-  const lines = [headers.join(',')];
-  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  rows.forEach(r => {
-    const arr = [
-      r.rank, r.tier, esc(r.s.rz), esc(r.s.cn), esc(r.s.cf), esc(r.s.c), esc(r.s.n),
-      esc(GOV_META[r.s.g]?.short || r.s.g), esc(FEE_META[r.s.f]?.label || r.s.f), esc(r.s.ft),
-      r.N, r.score.toFixed(3), r.ci_lo.toFixed(3), r.ci_hi.toFixed(3), r.mu_eb.toFixed(3), r.mu.toFixed(3),
-      r.sg.toFixed(3), r.R, r.TB, r.B, r.AB, r.tbb
-    ];
-    if (isMerged) arr.push(esc(r.yi.join('+')));
-    lines.push(arr.join(','));
-  });
-  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `AEFE_${onlyFavs?'Favorites_':''}${state.board}_lam${state.lam}.csv`;
-  a.click();
-}
-
-// --- PWA INSTALL & SERVICE WORKER ---
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('btnInstall').classList.add('highlight');
-});
-
-function handleInstallClick() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.finally(() => {
-      deferredPrompt = null;
-      document.getElementById('btnInstall').classList.remove('highlight');
-    });
-    return;
-  }
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  const body = document.getElementById('installBody');
-  if (isStandalone) {
-    body.innerHTML = `<p style="margin:0;">当前已处于桌面独立应用模式运行，可直接离线使用。</p>`;
-  } else if (isIOS) {
-    body.innerHTML = `
-      <p style="margin-top:0;">在 <strong>iPhone / iPad（Safari 浏览器）</strong> 上添加到主屏幕：</p>
-      <ol style="padding-left:20px;line-height:1.9;color:var(--text-muted);">
-        <li>点击浏览器底部的 <strong>分享按钮（方框带向上箭头 ⬆️）</strong></li>
-        <li>向下滑动菜单，点击 <strong>“添加到主屏幕”</strong></li>
-        <li>点击右上角 <strong>“添加”</strong>，桌面即出现 <strong>AEFE Ranking</strong> 原生应用图标，点击后将以全屏独立模式运行</li>
-      </ol>`;
-  } else {
-    body.innerHTML = `
-      <p style="margin-top:0;">将本应用原生安装到桌面（支持离线打开）：</p>
-      <ul style="padding-left:18px;line-height:1.85;color:var(--text-muted);">
-        <li><strong>Android（Chrome / Edge）</strong>：点击右上角菜单 <code>⋮</code> → 选择 <strong>“添加到主屏幕 / 安装应用”</strong>。</li>
-        <li><strong>iPhone / iPad（Safari）</strong>：点击底部分享图标 → <strong>“添加到主屏幕”</strong>。</li>
-        <li><strong>电脑端（Chrome / Edge）</strong>：在地址栏右侧点击 <strong>安装应用图标（⊕）</strong> 即可创建独立桌面窗口。</li>
-      </ul>
-      <p style="font-size:12px;color:var(--text-light);margin-bottom:0;">提示：部署至 GitHub Pages（HTTPS 环境）后，系统会自动激活 PWA 原生安装提示与离线缓存。</p>`;
-  }
-  closeAllModals();
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('installModal').classList.add('open');
-}
-
+// --- SERVICE WORKER ---
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1984,11 +1902,20 @@ document.querySelectorAll('.lambda-btn').forEach(btn => {
     document.querySelectorAll('.lambda-btn').forEach(b => b.classList.toggle('active', b === btn));
     COMPUTED = getAllBoardsComputed(state.lam);
     renderAll();
+    if (document.getElementById('favModal').classList.contains('open')) renderFavCompareModal();
   });
 });
 
 document.getElementById('btnMobileFilter').addEventListener('click', () => {
-  document.getElementById('filterSelects').classList.toggle('mobile-open');
+  const selects = document.getElementById('filterSelects');
+  const nowOpen = selects.classList.toggle('mobile-open');
+  if (nowOpen) {
+    const fc = document.getElementById('filterCard');
+    const rect = fc.getBoundingClientRect();
+    if (rect.top < 70 || rect.top > window.innerHeight - 60) {
+      fc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
 });
 
 document.getElementById('regionSelect').addEventListener('change', e => { state.region = e.target.value; state.country = 'ALL'; renderAll(); });
@@ -2055,18 +1982,12 @@ document.getElementById('mobileSortSelect').addEventListener('change', e => {
   renderAll();
 });
 
+// Delegated click for table rows & mobile cards (Fixed: no blocked propagation)
 function handleRowOrCardClick(e) {
   const star = e.target.closest('.star-btn[data-fav]');
-  if (star) { toggleFav(star.dataset.fav); return; }
-  if (e.target.classList.contains('cmp-chk')) {
-    const sid = e.target.dataset.sid;
-    if (e.target.checked) {
-      if (state.compareIds.length >= 5) { e.target.checked = false; alert('最多同时对比 5 所学校'); return; }
-      if (!state.compareIds.includes(sid)) state.compareIds.push(sid);
-    } else {
-      state.compareIds = state.compareIds.filter(x => x !== sid);
-    }
-    renderAll();
+  if (star) {
+    e.stopPropagation();
+    toggleFav(star.dataset.fav);
     return;
   }
   const row = e.target.closest('[data-sid]');
@@ -2075,51 +1996,49 @@ function handleRowOrCardClick(e) {
 document.getElementById('tableBody').addEventListener('click', handleRowOrCardClick);
 document.getElementById('mobileCards').addEventListener('click', handleRowOrCardClick);
 
-document.getElementById('dBtnFav').addEventListener('click', () => { if (currentDetailId) toggleFav(currentDetailId); });
-document.getElementById('dBtnCmp').addEventListener('click', () => {
-  if (!currentDetailId) return;
-  const idx = state.compareIds.indexOf(currentDetailId);
-  if (idx >= 0) state.compareIds.splice(idx, 1);
-  else {
-    if (state.compareIds.length >= 5) { alert('最多同时对比 5 所学校'); return; }
-    state.compareIds.push(currentDetailId);
+// Delegated click inside Favorites-Compare modal
+document.getElementById('favBody').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm-fav]');
+  if (rm) {
+    e.stopPropagation();
+    toggleFav(rm.dataset.rmFav);
+    return;
   }
-  document.getElementById('dBtnCmp').textContent = state.compareIds.includes(currentDetailId) ? '✓ 已对比' : '+ 对比';
-  renderAll();
+  const openEl = e.target.closest('[data-open-sid]');
+  if (openEl) {
+    openDetail(openEl.dataset.openSid);
+  }
 });
 
-document.getElementById('btnWatchlist').addEventListener('click', openFavDrawer);
-document.getElementById('btnCompare').addEventListener('click', openCompareModal);
-document.getElementById('btnClearCmp').addEventListener('click', () => { state.compareIds = []; closeAllModals(); renderAll(); });
-document.getElementById('btnExport').addEventListener('click', () => exportCSV(false));
-const btnFullscreen = document.getElementById('btnFullscreen');
-if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) {
-  btnFullscreen.style.display = 'none';
-} else {
-  const syncFsBtn = () => {
-    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    btnFullscreen.textContent = isFs ? '🗗 退出全屏' : '⛶ 全屏';
-  };
-  btnFullscreen.addEventListener('click', () => {
-    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    if (!isFs) {
-      const el = document.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
-    } else {
-      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
-    }
-  });
-  document.addEventListener('fullscreenchange', syncFsBtn);
-  document.addEventListener('webkitfullscreenchange', syncFsBtn);
-}
-document.getElementById('btnInstall').addEventListener('click', handleInstallClick);
+document.getElementById('dBtnFav').addEventListener('click', () => {
+  if (currentDetailId) toggleFav(currentDetailId);
+});
+
+document.getElementById('btnWatchlist').addEventListener('click', openFavCompareModal);
+document.getElementById('btnFavFilterOnly').addEventListener('click', () => {
+  state.onlyFav = true;
+  closeAllModals();
+  renderAll();
+});
+document.getElementById('btnFavClearAll').addEventListener('click', () => {
+  if (!state.favIds.length) return;
+  if (confirm('确定清空全部已收藏学校吗？')) {
+    state.favIds = [];
+    state.onlyFav = false;
+    saveFavs([]);
+    updateFavUI();
+    renderFavCompareModal();
+    renderAll();
+  }
+});
+
 document.getElementById('btnMethod').addEventListener('click', () => {
   closeAllModals();
   document.getElementById('overlay').classList.add('open');
   document.getElementById('methodModal').classList.add('open');
 });
 
-['overlay','dClose','favClose','cmpClose','methodClose','installClose'].forEach(id => {
+['overlay','dClose','favClose','methodClose'].forEach(id => {
   document.getElementById(id).addEventListener('click', closeAllModals);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
