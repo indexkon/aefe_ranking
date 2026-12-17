@@ -1268,8 +1268,11 @@ function getBoardBannerHtml(bkey) {
   return `<strong>2024–2026 三年合并稳态方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：层级 EB + 逆方差精度池化，纳入 2024 含 TB/B 锚点校并显式计入补全与年度误差。`;
 }
 
-// Persistent Favorites
+// Persistent Favorites & Last View State
 const FAV_KEY = 'aefe_ranking_favs_v1';
+const STATE_KEY = 'aefe_ranking_state_v1';
+let isBooting = true;
+
 function loadFavs() {
   try {
     const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
@@ -1280,7 +1283,69 @@ function saveFavs(arr) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
 }
 
-// App State (Default: 2026 单年榜, λ = 0.0 中性)
+function loadSavedState() {
+  const validBoards = new Set(Object.keys(RAW_DATA.boards || {}));
+  const validLams = new Set([0, 0.5, 1]);
+  const validGovs = new Set(['ALL', 'EGD', 'CONV', 'PART']);
+  const validFees = new Set(['ALL', 'T1', 'T2', 'T3', 'T4', 'T5']);
+  const validTiers = new Set(['ALL', 'S', 'A+', 'A', 'B', 'C']);
+  const validSizes = new Set(['ALL', 'large', 'mid', 'small']);
+  const validCovs = new Set(['ALL', 'FULL', 'GE2', 'EXACT_ONLY']);
+  const validSorts = new Set(['rank', 'gov', 'fee', 'N', 'score', 'TB', 'sg']);
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return {};
+    const out = {};
+    if (typeof raw.board === 'string' && validBoards.has(raw.board)) out.board = raw.board;
+    if (typeof raw.lam === 'number' && validLams.has(raw.lam)) out.lam = raw.lam;
+    if (typeof raw.region === 'string' && (raw.region === 'ALL' || REGION_ORDER.includes(raw.region))) out.region = raw.region;
+    if (typeof raw.country === 'string') out.country = raw.country;
+    if (typeof raw.gov === 'string' && validGovs.has(raw.gov)) out.gov = raw.gov;
+    if (typeof raw.fee === 'string' && validFees.has(raw.fee)) out.fee = raw.fee;
+    if (typeof raw.tier === 'string' && validTiers.has(raw.tier)) out.tier = raw.tier;
+    if (typeof raw.size === 'string' && validSizes.has(raw.size)) out.size = raw.size;
+    if (typeof raw.coverage === 'string' && validCovs.has(raw.coverage)) out.coverage = raw.coverage;
+    if (typeof raw.onlyFav === 'boolean') out.onlyFav = raw.onlyFav;
+    if (typeof raw.search === 'string') out.search = raw.search;
+    if (typeof raw.sortKey === 'string' && validSorts.has(raw.sortKey)) out.sortKey = raw.sortKey;
+    if (raw.sortDir === 'asc' || raw.sortDir === 'desc') out.sortDir = raw.sortDir;
+    if (typeof raw.scrollY === 'number' && isFinite(raw.scrollY) && raw.scrollY >= 0) out.scrollY = Math.round(raw.scrollY);
+    if (typeof raw.detailId === 'string' && RAW_DATA.schools && RAW_DATA.schools[raw.detailId]) out.detailId = raw.detailId;
+    return out;
+  } catch { return {}; }
+}
+
+function saveState(scrollOverride) {
+  if (isBooting) return;
+  try {
+    if (typeof scrollOverride === 'number' && isFinite(scrollOverride) && scrollOverride >= 0) {
+      state.scrollY = Math.round(scrollOverride);
+    } else if (typeof window !== 'undefined' && typeof window.scrollY === 'number') {
+      state.scrollY = Math.max(0, Math.round(window.scrollY));
+    }
+    const payload = {
+      board: state.board,
+      lam: state.lam,
+      region: state.region,
+      country: state.country,
+      gov: state.gov,
+      fee: state.fee,
+      tier: state.tier,
+      size: state.size,
+      coverage: state.coverage,
+      onlyFav: state.onlyFav,
+      search: state.search,
+      sortKey: state.sortKey,
+      sortDir: state.sortDir,
+      scrollY: state.scrollY,
+      detailId: state.detailId || null
+    };
+    localStorage.setItem(STATE_KEY, JSON.stringify(payload));
+  } catch {}
+}
+
+// App State (First-visit default: 2026 单年榜, λ = 0.0 中性; subsequent visits restore last position)
+const _savedState = loadSavedState();
 const state = {
   board: '2026',
   lam: 0.0,
@@ -1295,6 +1360,9 @@ const state = {
   search: '',
   sortKey: 'rank',
   sortDir: 'asc',
+  scrollY: 0,
+  detailId: null,
+  ..._savedState,
   favIds: loadFavs()
 };
 
@@ -1475,6 +1543,7 @@ function renderAll() {
     `<div>${getBoardBannerHtml(state.board)}</div><div class="mono" style="font-size:11.5px;opacity:.88;">μ<sub>0</sub>=${bInfo.mu0.toFixed(2)} · τ=${Math.sqrt(bInfo.tau2).toFixed(2)}${syrStr} · λ=${state.lam.toFixed(1)}</div>`;
 
   populateRegionAndCountryControls();
+  saveState();
   const rows = getFilteredRows();
 
   const totalBoardSchools = bInfo.rows.length;
@@ -1694,8 +1763,10 @@ function renderAll() {
 let currentDetailId = null;
 
 function openDetail(sid) {
-  closeAllModals();
+  closeAllModals(false);
   currentDetailId = sid;
+  state.detailId = sid;
+  saveState();
   const s = RAW_DATA.schools[sid];
   const gm = GOV_META[s.g] || GOV_META.PART;
   const fm = FEE_META[s.f] || FEE_META.T2;
@@ -1946,11 +2017,15 @@ function openFavCompareModal() {
   document.getElementById('favModal').classList.add('open');
 }
 
-function closeAllModals() {
+function closeAllModals(persist = true) {
   document.getElementById('overlay').classList.remove('open');
   document.getElementById('detailDrawer').classList.remove('open');
   document.getElementById('favModal').classList.remove('open');
   document.getElementById('methodModal').classList.remove('open');
+  if (persist && state.detailId) {
+    state.detailId = null;
+    saveState();
+  }
 }
 
 // --- SERVICE WORKER ---
@@ -1978,6 +2053,7 @@ document.querySelectorAll('.lambda-btn').forEach(btn => {
     COMPUTED = getAllBoardsComputed(state.lam);
     renderAll();
     if (document.getElementById('favModal').classList.contains('open')) renderFavCompareModal();
+    if (currentDetailId && document.getElementById('detailDrawer').classList.contains('open')) openDetail(currentDetailId);
   });
 });
 
@@ -2035,11 +2111,12 @@ searchClear.addEventListener('click', () => {
 document.getElementById('btnReset').addEventListener('click', () => {
   state.region = 'ALL'; state.country = 'ALL'; state.gov = 'ALL'; state.fee = 'ALL';
   state.tier = 'ALL'; state.size = 'ALL'; state.coverage = 'ALL'; state.onlyFav = false;
-  state.search = ''; state.sortKey = 'rank'; state.sortDir = 'asc';
+  state.search = ''; state.sortKey = 'rank'; state.sortDir = 'asc'; state.scrollY = 0;
   searchInput.value = ''; searchClear.style.display = 'none';
   ['govSelect','feeSelect','tierSelect','sizeSelect','coverageSelect'].forEach(id => document.getElementById(id).value = 'ALL');
   document.getElementById('mobileSortSelect').value = 'rank:asc';
   renderAll();
+  saveState(0);
 });
 
 document.querySelectorAll('th.sortable').forEach(th => {
@@ -2114,14 +2191,75 @@ document.getElementById('btnMethod').addEventListener('click', () => {
 });
 
 ['overlay','dClose','favClose','methodClose'].forEach(id => {
-  document.getElementById(id).addEventListener('click', closeAllModals);
+  document.getElementById(id).addEventListener('click', () => closeAllModals(true));
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(true); });
 
-// Boot
+// Persist scroll position continuously & on background/close (Desktop + Mobile/iOS PWA)
+let _scrollSaveTimer = null;
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('scroll', () => {
+    if (isBooting) return;
+    clearTimeout(_scrollSaveTimer);
+    _scrollSaveTimer = setTimeout(() => saveState(), 150);
+  }, { passive: true });
+  window.addEventListener('pagehide', () => saveState());
+  window.addEventListener('beforeunload', () => saveState());
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveState();
+});
+
+function syncControlsFromState() {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const isAct = b.dataset.board === state.board;
+    b.classList.toggle('active', isAct);
+    if (isAct && typeof b.scrollIntoView === 'function') {
+      try { b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch {}
+    }
+  });
+  document.querySelectorAll('.lambda-btn').forEach(b => {
+    b.classList.toggle('active', parseFloat(b.dataset.lam) === state.lam);
+  });
+  document.getElementById('govSelect').value = state.gov;
+  document.getElementById('feeSelect').value = state.fee;
+  document.getElementById('tierSelect').value = state.tier;
+  document.getElementById('sizeSelect').value = state.size;
+  document.getElementById('coverageSelect').value = state.coverage;
+  searchInput.value = state.search;
+  searchClear.style.display = state.search ? 'block' : 'none';
+  const mobSort = document.getElementById('mobileSortSelect');
+  const sortPair = state.sortKey + ':' + state.sortDir;
+  if (mobSort && Array.from(mobSort.options || []).some(o => o.value === sortPair)) {
+    mobSort.value = sortPair;
+  }
+}
+
+// Boot & Restore Last Position
 updateTabCounts();
 updateFavUI();
+syncControlsFromState();
 renderAll();
+
+const _restoreScrollY = state.scrollY;
+const _restoreDetailId = state.detailId;
+if (_restoreScrollY > 0 && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+  try {
+    if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch {}
+  const _raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn => fn());
+  _raf(() => {
+    window.scrollTo(0, _restoreScrollY);
+    _raf(() => {
+      window.scrollTo(0, _restoreScrollY);
+      isBooting = false;
+      if (_restoreDetailId && RAW_DATA.schools[_restoreDetailId]) openDetail(_restoreDetailId);
+    });
+  });
+} else {
+  isBooting = false;
+  if (_restoreDetailId && RAW_DATA.schools[_restoreDetailId]) openDetail(_restoreDetailId);
+}
 </script>
 </body>
 </html>
