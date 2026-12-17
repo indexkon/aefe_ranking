@@ -985,12 +985,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   <!-- 5-Board Switcher -->
   <div class="tabs-wrap">
     <div class="tabs" id="boardTabs">
-      <button class="tab-btn" type="button" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
+      <button class="tab-btn active" type="button" data-board="2026">2026 单年 <span class="tab-count" id="tc-2026"></span></button>
       <button class="tab-btn" type="button" data-board="2025">2025 单年 <span class="tab-count" id="tc-2025"></span></button>
       <button class="tab-btn" type="button" data-board="2024">2024 单年 <span class="tab-count" id="tc-2024"></span></button>
       <div class="tab-divider"></div>
       <button class="tab-btn" type="button" data-board="25_26">25+26 合并 <span class="tab-count" id="tc-25_26"></span></button>
-      <button class="tab-btn active" type="button" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
+      <button class="tab-btn" type="button" data-board="24_25_26">24–26 三年合并 <span class="tab-tag">稳态</span> <span class="tab-count" id="tc-24_25_26"></span></button>
     </div>
   </div>
 
@@ -1265,7 +1265,7 @@ function getBoardBannerHtml(bkey) {
   if (bkey === '25_26') {
     return `<strong>2025+2026 两年合并（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：按逆方差精度加权池化（总 N ≥ 20），自动降权补全与小样本年份。`;
   }
-  return `<strong>2024–2026 三年合并默认方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：层级 EB + 逆方差精度池化，纳入 2024 含 TB/B 锚点校并显式计入补全与年度误差。`;
+  return `<strong>2024–2026 三年合并稳态方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：层级 EB + 逆方差精度池化，纳入 2024 含 TB/B 锚点校并显式计入补全与年度误差。`;
 }
 
 // Persistent Favorites
@@ -1280,9 +1280,9 @@ function saveFavs(arr) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
 }
 
-// App State (Default: 24_25_26 稳态方案, λ = 0.0 中性)
+// App State (Default: 2026 单年榜, λ = 0.0 中性)
 const state = {
-  board: '24_25_26',
+  board: '2026',
   lam: 0.0,
   region: 'ALL',
   country: 'ALL',
