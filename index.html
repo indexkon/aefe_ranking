@@ -903,6 +903,41 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   line-height: 1.6;
 }
 
+/* Floating Back-to-Top Button (shown when search bar is sticky) */
+.back-to-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(24px, calc(16px + env(safe-area-inset-bottom)));
+  z-index: 220;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: linear-gradient(135deg, #0b1f33 0%, #163b60 100%);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(11, 31, 51, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(.92);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, box-shadow .15s ease;
+}
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 26px rgba(11, 31, 51, .36);
+}
+.back-to-top:active {
+  transform: translateY(0) scale(.95);
+}
+
 /* =====================================================
    RESPONSIVE DESIGN (TABLET & MOBILE <= 860px)
    ===================================================== */
@@ -936,6 +971,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   .legend-hint { display: none; }
   .board-mini-grid { grid-template-columns: repeat(3, 1fr); }
   .info-kv-grid { grid-template-columns: 1fr; }
+  .back-to-top {
+    width: 46px;
+    height: 46px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(18px, calc(14px + env(safe-area-inset-bottom)));
+  }
 }
 </style>
 </head>
@@ -1020,6 +1061,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   </section>
 
   <!-- Sticky Search Bar (Only this bar sticks to top on scroll) -->
+  <div id="searchStickySentinel" aria-hidden="true" style="height:1px;margin-top:-1px;pointer-events:none;"></div>
   <div class="search-sticky-bar" id="searchStickyBar">
     <div class="search-row">
       <div class="search-box">
@@ -1140,6 +1182,13 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     学费区间为法语标准轨年费参考（不含餐费、校车及首年注册/债券费），标“(参考)”者为国别估算；实际费用请以各校官网最新公告为准。
   </div>
 </main>
+
+<!-- Floating Back-to-Top Button -->
+<button id="btnBackToTop" class="back-to-top" type="button" title="返回顶部" aria-label="返回顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
 
 <!-- Overlay -->
 <div class="overlay" id="overlay"></div>
@@ -2195,14 +2244,45 @@ document.getElementById('btnMethod').addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(true); });
 
+// Floating Back-to-Top button: visible precisely when searchStickyBar sticks to top
+const btnBackToTop = document.getElementById('btnBackToTop');
+const searchStickyBar = document.getElementById('searchStickyBar');
+const searchStickySentinel = document.getElementById('searchStickySentinel');
+
+function updateBackToTop() {
+  if (!btnBackToTop || !searchStickySentinel || !searchStickyBar) return;
+  let stickyTop = 8;
+  try {
+    if (typeof getComputedStyle === 'function') {
+      stickyTop = parseFloat(getComputedStyle(searchStickyBar).top) || 8;
+    }
+  } catch {}
+  const sentinelTop = searchStickySentinel.getBoundingClientRect().top;
+  const isStuck = sentinelTop <= stickyTop + 1 && (window.scrollY || 0) > 20;
+  btnBackToTop.classList.toggle('visible', isStuck);
+}
+
+if (btnBackToTop) {
+  btnBackToTop.addEventListener('click', () => {
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    saveState(0);
+  });
+}
+
 // Persist scroll position continuously & on background/close (Desktop + Mobile/iOS PWA)
 let _scrollSaveTimer = null;
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('scroll', () => {
+    updateBackToTop();
     if (isBooting) return;
     clearTimeout(_scrollSaveTimer);
     _scrollSaveTimer = setTimeout(() => saveState(), 150);
   }, { passive: true });
+  window.addEventListener('resize', () => updateBackToTop(), { passive: true });
   window.addEventListener('pagehide', () => saveState());
   window.addEventListener('beforeunload', () => saveState());
 }
@@ -2253,11 +2333,13 @@ if (_restoreScrollY > 0 && typeof window !== 'undefined' && typeof window.scroll
     _raf(() => {
       window.scrollTo(0, _restoreScrollY);
       isBooting = false;
+      updateBackToTop();
       if (_restoreDetailId && RAW_DATA.schools[_restoreDetailId]) openDetail(_restoreDetailId);
     });
   });
 } else {
   isBooting = false;
+  updateBackToTop();
   if (_restoreDetailId && RAW_DATA.schools[_restoreDetailId]) openDetail(_restoreDetailId);
 }
 </script>
