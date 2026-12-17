@@ -467,6 +467,7 @@ body {
 .chip-yr2 { background: #e0f2fe; color: #075985; }
 .chip-yr1 { background: #fef3c7; color: #92400e; }
 .chip-warn { background: #ffedd5; color: #9a3412; }
+.chip-micro { background: #f1f5f9; color: #475569; border: 1px dashed #94a3b8; }
 
 .gov-EGD  { background: #e0e7ff; color: #3730a3; }
 .gov-CONV { background: #ccfbf1; color: #115e59; }
@@ -1501,7 +1502,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     <div class="search-row">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="搜索学校、城市或国家（中法文皆可：香港、瓦伦西亚、波尔图、都灵、FIS、Madrid）">
+        <input type="text" id="searchInput" placeholder="搜索学校、城市或国家（中法文皆可：香港、京都、瓦伦西亚、波尔图、都灵、FIS、Madrid）">
         <button class="search-clear" id="searchClear" type="button" title="清空">×</button>
       </div>
       <button class="btn-mobile-filter" id="btnMobileFilter" type="button">⚙ 筛选<span id="activeFilterBadge"></span></button>
@@ -1536,10 +1537,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
         <option value="C">Tier C (&lt;14.00)</option>
       </select>
       <select class="filter-select" id="sizeSelect">
-        <option value="ALL">全部考生规模</option>
+        <option value="ALL">全部考生规模 (含微校)</option>
+        <option value="reg">常规校 (年均 N ≥ 20)</option>
         <option value="large">大校 (N ≥ 100)</option>
         <option value="mid">中校 (50 ≤ N &lt; 100)</option>
-        <option value="small">小校 (N &lt; 50)</option>
+        <option value="small">小校 (20 ≤ N &lt; 50)</option>
+        <option value="micro">微校 (年均 N &lt; 20)</option>
       </select>
       <select class="filter-select" id="coverageSelect">
         <option value="ALL">全部数据完整性</option>
@@ -1693,7 +1696,8 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
     </ul>
     <h4 style="margin:12px 0 6px;color:var(--navy);">数据口径、代理规则与评价边界</h4>
     <ul style="margin:0;padding-left:18px;color:var(--text-muted);line-height:1.7;">
-      <li><strong>人数代理与源数据校准</strong>：2024 年无官方人数列及部分年份缺精确人数时，借用同校相邻实考人数代理（标 <code>~</code>）；未列人数的 <code>&lt;20</code> 人小校（<code>non_classe</code>）采用实测小校中位数 <code>13</code> 参与多年合并，避免低分年份被选择性丢弃；对源数据中将荣誉细分按“获荣誉者”而非“全体考生”作分母的异常记录（如 2026 塔那那利佛、2025 里约莫里哀）已做等比校准（标 <code>已校准</code>）。</li>
+      <li><strong>微校（N&lt;20）全量解锁与方差护栏</strong>：已全量解锁京都、台北、都柏林、波士顿、佛罗伦萨、开普敦、达拉斯、迈阿密等 <code>N&lt;20</code> 微校参与全网统一排序（列表中标 <code>微校 N&lt;20</code>，支持在“考生规模”中一键切换只看 <code>常规校 N≥20</code>）。为防止 3–10 人极微样本偶然集中在单一档位导致观测方差坍缩，对 <code>N&lt;20</code> 年份采用经验方差护栏 <span class="mono">v<sub>eff</sub> = (N·σ<sub>it</sub><sup>2</sup> + 5·4.69)/(N + 5)</span> 计入观测误差，自动加大向全网先验的贝叶斯收缩与 95% 置信区间宽度。</li>
+      <li><strong>人数代理与源数据校准</strong>：2024 年无官方人数列及部分年份缺精确人数时，借用同校相邻实考人数代理（标 <code>~</code>）；未列人数的 <code>&lt;20</code> 人微校（<code>non_classe</code>）采用实测微校中位数 <code>13</code> 代理；对源数据中将荣誉细分按“获荣誉者”而非“全体考生”作分母的异常记录（如 2026 塔那那利佛、2025 里约莫里哀）已做等比校准（标 <code>已校准</code>）。</li>
       <li><strong>学费区间</strong>：按法语标准轨年费折合欧元分为 5 档（<code>&lt;€5k</code>、<code>€5k–€9k</code>、<code>€9k–€15k</code>、<code>€15k–€23k</code>、<code>&gt;€23k</code>），其中 123 所重点学校已核对 2025/26 公开收费表，其余标注“(参考)”为按国别基准估算。</li>
       <li><strong>评价边界提示</strong>：本榜单仅衡量 <em>Bac général</em>（普通高中会考）的<strong>学术产出水平</strong>，不等同于法国教育部 IVAL 式的“教学增值评价”（未扣除生源筛选、家庭社会经济背景 IPS 及分流/留存率差异），亦无法完全剥离 2021 新会考制度下 <strong>40% 校内平时分（Contrôle continu）</strong> 的给分宽严差异及分考区命题差异；且不含 BFI/IB 赛道与升学去向。择校建议结合跨年走势、办学体制、学费与口碑综合研判。</li>
     </ul>
@@ -1736,20 +1740,22 @@ function getBoardBannerHtml(bkey) {
   const b = RAW_DATA.boards[bkey];
   const n = b.rows.length;
   const imp = b.imp_count || 0;
+  const mic = b.micro_count || 0;
   const totN = b.total_N.toLocaleString();
+  const micStr = mic ? ` · ${mic} 所 N&lt;20 微校` : '';
   if (bkey === '2026') {
-    return `<strong>2026 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：已剔除中东与马里 53 所平时分替代校及 &lt;20 人小校，计入年度冲击 σ<sub>yr</sub>。`;
+    return `<strong>2026 单年精算（${n} 校，含 ${imp} 校补全${micStr}）</strong>：已解锁京都、台北、都柏林等微校并启用方差护栏；已剔除中东与马里 53 所平时分替代校。`;
   }
   if (bkey === '2025') {
-    return `<strong>2025 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：含中东与纽约 LFNY、米兰、慕尼黑、卢森堡等 2026 缺席强校。`;
+    return `<strong>2025 单年精算（${n} 校，含 ${imp} 校补全${micStr}）</strong>：含中东、纽约 LFNY、米兰、慕尼黑及京都、波士顿、佛罗伦萨、开普敦等微校。`;
   }
   if (bkey === '2024') {
-    return `<strong>2024 单年精算（${n} 校，含 ${imp} 校残缺补全）</strong>：借用 25–26 实考均人数代理（~），并纳入都灵、纽约 LFNY、迪拜等含 TB/B 锚点校。`;
+    return `<strong>2024 单年精算（${n} 校，含 ${imp} 校补全${micStr}）</strong>：借用 25–26 实考均人数代理（~），并纳入都灵、纽约 LFNY、迪拜等含 TB/B 锚点校。`;
   }
   if (bkey === '25_26') {
-    return `<strong>2025+2026 两年合并（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：按逆方差精度加权池化（总 N ≥ 20），自动降权补全与小样本年份。`;
+    return `<strong>2025+2026 两年合并（${n} 校 · ${totN} 人次，含 ${imp} 校补全${micStr}）</strong>：逆方差精度加权池化，全量解锁 N&lt;20 微校并自动降权补全与小样本年份。`;
   }
-  return `<strong>2024–2026 三年合并稳态方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全）</strong>：层级 EB + 逆方差精度池化，纳入 2024 含 TB/B 锚点校并显式计入补全与年度误差。`;
+  return `<strong>2024–2026 三年合并稳态方案（${n} 校 · ${totN} 人次，含 ${imp} 校补全${micStr}）</strong>：层级 EB + 逆方差池化，全量纳入京都、波士顿、都柏林、佛罗伦萨等微校与 2024 补全校。`;
 }
 
 // Persistent Favorites & Last View State
@@ -1772,7 +1778,7 @@ function loadSavedState() {
   const validGovs = new Set(['ALL', 'EGD', 'CONV', 'PART']);
   const validFees = new Set(['ALL', 'T1', 'T2', 'T3', 'T4', 'T5']);
   const validTiers = new Set(['ALL', 'S', 'A+', 'A', 'B', 'C']);
-  const validSizes = new Set(['ALL', 'large', 'mid', 'small']);
+  const validSizes = new Set(['ALL', 'reg', 'large', 'mid', 'small', 'micro']);
   const validCovs = new Set(['ALL', 'FULL', 'GE2', 'EXACT_ONLY']);
   const validSorts = new Set(['rank', 'gov', 'fee', 'N', 'score', 'TB', 'sg']);
   try {
@@ -1896,7 +1902,7 @@ function getSigmaMeta(sg) {
 }
 function getSizeCat(n, isMerged, yrsCount) {
   const ann = isMerged ? (n / Math.max(1, yrsCount)) : n;
-  return ann >= 100 ? 'large' : ann >= 50 ? 'mid' : 'small';
+  return ann >= 100 ? 'large' : ann >= 50 ? 'mid' : ann >= 20 ? 'small' : 'micro';
 }
 
 function toggleFav(sid) {
@@ -1996,7 +2002,11 @@ function getFilteredRows() {
     if (state.gov !== 'ALL' && r.s.g !== state.gov) return false;
     if (state.fee !== 'ALL' && r.s.f !== state.fee) return false;
     if (state.tier !== 'ALL' && r.tier !== state.tier) return false;
-    if (state.size !== 'ALL' && getSizeCat(r.N, isMerged, r.yi.length) !== state.size) return false;
+    if (state.size !== 'ALL') {
+      const sz = getSizeCat(r.N, isMerged, r.yi.length);
+      if (state.size === 'reg') { if (sz === 'micro') return false; }
+      else if (sz !== state.size) return false;
+    }
     if (isMerged && state.coverage === 'FULL' && r.yi.length < maxY) return false;
     if (isMerged && state.coverage === 'GE2' && r.yi.length < 2) return false;
     if (state.coverage === 'EXACT_ONLY' && r.hasImp) return false;
@@ -2112,8 +2122,12 @@ function renderAll() {
       nMark = '<span title="按保守下限代入" style="color:#d97706;">*</span>';
       nMarkPlain = '*';
     }
-    const annN = isMerged ? Math.round(r.N / r.yi.length) : r.N;
-    const sizeLabel = annN >= 100 ? '大校' : annN >= 50 ? '中校' : '小校';
+    const annN = isMerged ? (r.N / Math.max(1, r.yi.length)) : r.N;
+    const isMicro = annN < 20;
+    const sizeLabel = annN >= 100 ? '大校' : annN >= 50 ? '中校' : annN >= 20 ? '小校' : '微校';
+    if (isMicro) {
+      badges += `<span class="chip chip-micro" title="年均考生不足 20 人（N=${r.N}），已启用小样本方差护栏并经层级经验贝叶斯平滑">微校 N&lt;20</span>`;
+    }
 
     let extraHtml = '';
     if (isMerged && r.ym) {
@@ -2131,7 +2145,10 @@ function renderAll() {
       extraHtml = `<div class="trend-mini mono"${wTip}>${parts}${deltaHtml}</div>`;
     } else {
       const catLabel = r.oc === '>=80' ? '大校' : r.oc === '<80' ? '中小' : (r.oc === '1000+' ? '千人+' : '500+');
-      extraHtml = `<div class="trend-mini">原${catLabel} <b>#${r.or}</b><div style="font-size:10px;color:#94a3b8;">${r.ip ? 'IP '+r.ip.toFixed(2) : (r.hasImp ? '残缺补全' : '按TB排')}</div></div>`;
+      const isNonClasse = !r.or || String(r.or).toLowerCase().includes('non');
+      const origLbl = isNonClasse ? '原榜 <b>未列排</b>' : `原${catLabel} <b>#${r.or}</b>`;
+      const origSub = r.ip ? 'IP ' + r.ip.toFixed(2) : (r.hasImp ? '残缺补全' : (isNonClasse ? '<20人解锁' : '按TB排'));
+      extraHtml = `<div class="trend-mini">${origLbl}<div style="font-size:10px;color:#94a3b8;">${origSub}</div></div>`;
     }
 
     const cityDisplay = s.cz ? `${s.cz.split(' ')[0]} · ${s.c}` : s.c;
@@ -2329,8 +2346,8 @@ function openDetail(sid) {
       ? (y.imp ? `<span style="color:#b45309;" title="${IMP_LABELS[y.imp] || '条件补全'}">${y.mu.toFixed(2)}~</span>` : y.mu.toFixed(2))
       : '-';
     const scStr = found
-      ? `<b>${found.score.toFixed(2)}</b> (#${found.rank})${found.hasImp ? ' <span class="chip chip-warn" style="font-size:9.5px;padding:0 4px;">补全</span>' : ''}`
-      : (y.st === 'non_classe' ? '<span style="color:#94a3b8;">&lt;20人</span>' : '<span style="color:#94a3b8;">缺TB/B</span>');
+      ? `<b>${found.score.toFixed(2)}</b> (#${found.rank})${found.hasImp ? ' <span class="chip chip-warn" style="font-size:9.5px;padding:0 4px;">补全</span>' : ''}${y.st === 'non_classe' ? ' <span class="chip chip-micro" style="font-size:9.5px;padding:0 4px;">微校</span>' : ''}`
+      : (y.st === 'non_classe' ? '<span style="color:#94a3b8;">缺分档</span>' : '<span style="color:#94a3b8;">缺TB/B</span>');
     const ntBadge = y.nt ? ' <span class="chip chip-warn" style="font-size:9px;padding:0 3px;">校准</span>' : '';
     return `<tr class="mono">
       <td><b>${yr}</b>${ntBadge}</td><td>${nStr}</td><td>${fmt(y.R)}</td><td><b>${fmt(y.TB)}</b></td>

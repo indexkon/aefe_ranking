@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aefe-ranking-v10';
+const CACHE_NAME = 'aefe-ranking-v11';
 const ASSETS = [
   './',
   './index.html',
