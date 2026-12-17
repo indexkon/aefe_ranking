@@ -792,68 +792,407 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
 .modal-head h2 { margin: 0; font-size: 16px; color: var(--navy); }
 .modal-body { padding: 16px 18px 22px; overflow-y: auto; flex: 1; }
 
-.fav-pill-list {
+/* Favorites Comparison Modal Redesign (Zero Horizontal Scroll) */
+.cmp-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
 }
-.fav-school-pill {
-  display: inline-flex;
+.cmp-tb-group {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
+}
+.cmp-seg {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 2px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  font-size: 12px;
+  gap: 2px;
+}
+.cmp-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--text);
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .14s;
+}
+.cmp-seg-btn:hover { color: var(--navy); }
+.cmp-seg-btn.active {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 1px 3px rgba(15,23,42,.12);
+}
+.cmp-sort-sel {
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
   cursor: pointer;
 }
-.fav-school-pill:hover { border-color: var(--primary); background: var(--primary-soft); }
-.fav-pill-dot {
-  width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0;
+
+.cmp-chart-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  margin-bottom: 13px;
 }
-.fav-pill-rm {
-  border: none;
-  background: rgba(15,23,42,.08);
-  color: var(--text-muted);
-  width: 18px; height: 18px;
-  border-radius: 999px;
+.cmp-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cmp-chart-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cmp-chart-sub {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Forest Plot (Responsive HTML/CSS so labels stay sharp on mobile & desktop) */
+.fp-wrap { display: flex; flex-direction: column; gap: 6px; }
+.fp-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 210px) 1fr 94px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background .12s;
+}
+.fp-row:hover { background: #f8fafc; }
+.fp-row.fp-axis-row {
+  cursor: default;
+  padding: 0 6px 4px;
+  border-bottom: 1px solid #eef2f7;
+  margin-bottom: 2px;
+}
+.fp-row.fp-axis-row:hover { background: transparent; }
+.fp-label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fp-dot-leg {
+  width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0;
+}
+.fp-name-wrap { min-width: 0; }
+.fp-city {
   font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fp-school {
+  font-size: 10.5px;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fp-track {
+  position: relative;
+  height: 24px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #edf2f7;
+}
+.fp-axis-track {
+  position: relative;
+  height: 18px;
+}
+.fp-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.fp-gridline {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: #e2e8f0;
+  pointer-events: none;
+}
+.fp-baseline {
+  position: absolute;
+  top: 0; bottom: 0;
+  border-left: 1.5px dashed #94a3b8;
+  pointer-events: none;
+}
+.fp-ci {
+  position: absolute;
+  top: 50%;
+  height: 7px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  opacity: .32;
+}
+.fp-ci-cap {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  opacity: .7;
+}
+.fp-point {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(15,23,42,.28);
+}
+.fp-val {
+  text-align: right;
+  line-height: 1.25;
+}
+.fp-val-main { font-size: 13px; font-weight: 700; color: var(--navy); }
+.fp-val-sub { font-size: 10px; color: var(--text-light); display: block; }
+
+/* Value Quadrant SVG */
+.vq-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.vq-node { cursor: pointer; }
+.vq-node:hover circle { stroke: #0b1f33; stroke-width: 2.4; }
+
+/* Vertical Aligned Comparison Cards (Zero Horizontal Scroll) */
+.cmp-cards { display: flex; flex-direction: column; gap: 9px; }
+.cmp-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: border-color .14s, box-shadow .14s;
+}
+.cmp-card:hover { box-shadow: var(--shadow-sm); }
+.cmp-card.cmp-unranked { opacity: .82; background: #fafbfc; }
+.cmp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cmp-head-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+  cursor: pointer;
+}
+.cmp-rk {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  flex-shrink: 0;
+}
+.cmp-rk.is-top1 { background: #d97706; color: #fff; }
+.cmp-title-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+.cmp-title-link:hover { color: var(--primary); text-decoration: underline; }
+.cmp-sub-loc { font-size: 11.5px; color: var(--text-light); font-weight: 500; }
+.cmp-rm-btn {
+  border: none;
+  background: #f1f5f9;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cmp-rm-btn:hover { background: #fee2e2; color: #dc2626; }
+
+.cmp-card-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.3fr 1.35fr 0.95fr;
+  gap: 8px;
+  align-items: center;
+}
+.cmp-cell {
+  background: var(--surface-2);
+  border: 1px solid #edf2f7;
+  border-radius: 8px;
+  padding: 7px 9px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cmp-cell-lbl {
+  font-size: 10px;
+  color: var(--text-light);
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-best-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #166534;
+  white-space: nowrap;
+}
+.cmp-score-big { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.cmp-delta { font-size: 11px; font-weight: 600; color: #64748b; margin-left: 4px; }
+.cmp-mini-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cmp-spark-vals {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* By-Metric Comparison Bars Grid (Zero Horizontal Scroll) */
+.cmp-legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cmp-leg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px 3px 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.cmp-leg-name { cursor: pointer; }
+.cmp-leg-name:hover { color: var(--primary); text-decoration: underline; }
+.cmp-leg-rm {
+  border: none;
+  background: #f1f5f9;
+  color: var(--text-muted);
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 11px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
 }
-.fav-pill-rm:hover { background: #fee2e2; color: #dc2626; }
-
-.cmp-th-school {
-  text-align: center !important;
-  min-width: 138px;
-  vertical-align: top;
+.cmp-leg-rm:hover { background: #fee2e2; color: #dc2626; }
+.cmp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
-.cmp-th-link {
+.cmp-mcard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.cmp-mcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.cmp-mcard-title { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.cmp-mcard-hint { font-size: 10.5px; color: var(--text-light); }
+.cmp-mrow {
+  display: grid;
+  grid-template-columns: minmax(86px, 124px) 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  border-radius: 6px;
   cursor: pointer;
-  color: var(--navy);
+}
+.cmp-mrow:hover { background: #f8fafc; }
+.cmp-mname {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmp-mbar-track {
+  height: 9px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cmp-mbar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.cmp-mval {
+  font-size: 11.5px;
   font-weight: 700;
-  display: block;
+  color: var(--navy);
+  text-align: right;
+  white-space: nowrap;
 }
-.cmp-th-link:hover { color: var(--primary); text-decoration: underline; }
-.cmp-th-rm {
-  border: none;
-  background: transparent;
-  color: var(--text-light);
-  font-size: 11px;
-  cursor: pointer;
-  margin-top: 4px;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-.cmp-th-rm:hover { background: #fee2e2; color: #dc2626; }
+.cmp-mval.is-best { color: #047857; }
 
 .formula-box {
   background: #f8fafc;
@@ -938,6 +1277,15 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   .legend-hint { display: none; }
   .board-mini-grid { grid-template-columns: repeat(3, 1fr); }
   .info-kv-grid { grid-template-columns: 1fr; }
+  .modal-head { padding: 11px 13px; }
+  .modal-body { padding: 12px 12px 18px; }
+  .cmp-chart-card { padding: 10px 10px; }
+  .fp-row { grid-template-columns: minmax(78px, 106px) 1fr 64px; gap: 6px; padding: 4px 3px; }
+  .fp-school { display: none; }
+  .fp-val-main { font-size: 12px; }
+  .cmp-card-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .cmp-metrics-grid { grid-template-columns: 1fr; }
+  .cmp-mrow { grid-template-columns: minmax(76px, 100px) 1fr auto; gap: 6px; }
   .back-to-top {
     width: 46px;
     height: 46px;
@@ -1174,7 +1522,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   <div class="modal-head">
     <div>
       <h2>★ 收藏对比 (<span id="favModalCount">0</span>)</h2>
-      <div style="font-size:12px;color:#475569;margin-top:2px;">已收藏的学校自动保存于本机，并在此直接横向对比（点击学校名可看详情）</div>
+      <div style="font-size:12px;color:#475569;margin-top:2px;">森林图 · 性价比象限 · 零横滑纵排/按指标对比（点击学校可看三年详情）</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn-reset" id="btnFavFilterOnly" type="button">主列表只看收藏</button>
@@ -1902,7 +2250,80 @@ function openDetail(sid) {
   document.getElementById('detailDrawer').classList.add('open');
 }
 
-// --- FAVORITES & DIRECT COMPARISON MODAL (收藏对比) ---
+// --- FAVORITES & DIRECT COMPARISON MODAL (收藏对比 · 森林图/性价比象限/纵排对比) ---
+const cmpState = {
+  board: null,       // '2026' | '25_26' | '24_25_26'
+  chart: 'forest',   // 'forest' | 'quadrant'
+  layout: 'cards',   // 'cards' | 'metrics'
+  sort: 'score'      // 'score' | 'fee' | 'TB' | 'sg'
+};
+
+function parseFeeMidK(s) {
+  const ft = String(s.ft || '');
+  const nums = [...ft.matchAll(/€\s*([0-9]+(?:\.[0-9]+)?)\s*k/gi)].map(m => parseFloat(m[1]));
+  if (nums.length >= 2) return (nums[0] + nums[1]) / 2;
+  if (nums.length === 1) return ft.includes('<') ? Math.max(0.8, nums[0] * 0.65) : nums[0];
+  const fallback = { T1: 3.5, T2: 7.0, T3: 12.0, T4: 19.0, T5: 28.0 };
+  return fallback[s.f] || 7.0;
+}
+
+// Piecewise-linear mapping onto [0, 5] matching the 5 tuition tier bands
+function feeToBandPos(feeK, tierCode) {
+  const ranges = { T1: [0, 5], T2: [5, 9], T3: [9, 15], T4: [15, 23], T5: [23, 48] };
+  const idxMap = { T1: 0, T2: 1, T3: 2, T4: 3, T5: 4 };
+  const idx = idxMap[tierCode] !== undefined ? idxMap[tierCode] : 1;
+  const [lo, hi] = ranges[tierCode] || [5, 9];
+  const frac = Math.max(0.08, Math.min(0.92, (feeK - lo) / (hi - lo)));
+  return idx + frac;
+}
+
+function getShortCompareName(s, cityCounts) {
+  const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
+  if ((cityCounts[cityShort] || 0) <= 1) return cityShort;
+  const cleaned = s.n
+    .replace(/^Lycée français international (de |d'|du |des )?/i, '')
+    .replace(/^Lycée français (de |d'|du |des )?/i, '')
+    .replace(/^Lycée international (de |d'|du |des )?/i, '')
+    .replace(/^École française internationale (de |d'|du |des )?/i, '')
+    .replace(/^École (internationale )?(de |d')?/i, '')
+    .replace(/^Groupe scolaire (OSUI )?/i, '')
+    .replace(/^Collège (international )?/i, '')
+    .trim();
+  const tail = cleaned.length > 14 ? cleaned.slice(0, 13) + '…' : cleaned;
+  return `${cityShort}·${tail || s.n.slice(0, 10)}`;
+}
+
+function buildMiniSparkSvg(s, col) {
+  const pts = [];
+  ['2024', '2025', '2026'].forEach((yr, idx) => {
+    const y = s.y[yr];
+    if (y && y.mu !== null) pts.push({ yr, idx, mu: y.mu, imp: Boolean(y.imp) });
+  });
+  if (!pts.length) return { svg: '<span style="font-size:10.5px;color:#94a3b8;">暂无走势</span>', valsHtml: '-' };
+  const W = 88, H = 30, pX = 8, pY = 6;
+  const mus = pts.map(p => p.mu);
+  const lo = Math.min(...mus, 14.3) - 0.25;
+  const hi = Math.max(...mus, 15.6) + 0.25;
+  const xP = i => pX + i * ((W - 2 * pX) / 2);
+  const yP = v => pY + (hi - v) / Math.max(0.5, hi - lo) * (H - 2 * pY);
+  const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="flex-shrink:0;overflow:visible;">
+    ${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p => `${xP(p.idx).toFixed(1)},${yP(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
+    ${pts.map(p => p.imp
+      ? `<circle cx="${xP(p.idx).toFixed(1)}" cy="${yP(p.mu).toFixed(1)}" r="3.2" fill="#fff" stroke="#d97706" stroke-width="1.6"/>`
+      : `<circle cx="${xP(p.idx).toFixed(1)}" cy="${yP(p.mu).toFixed(1)}" r="3.0" fill="${col}" stroke="#fff" stroke-width="1.2"/>`
+    ).join('')}
+  </svg>`;
+  const vals = pts.map(p => `${p.yr.slice(2)}:${p.mu.toFixed(1)}${p.imp ? '~' : ''}`).join(' → ');
+  let deltaStr = '';
+  if (pts.length >= 2) {
+    const d = pts[pts.length - 1].mu - pts[0].mu;
+    deltaStr = `<div class="${d >= 0 ? 'delta-up' : 'delta-dn'}">${d >= 0 ? '+' : ''}${d.toFixed(2)}</div>`;
+  } else {
+    deltaStr = `<div style="color:#94a3b8;">单年</div>`;
+  }
+  return { svg, valsHtml: `<div class="cmp-spark-vals mono"><div>${vals}</div>${deltaStr}</div>` };
+}
+
 function renderFavCompareModal() {
   const ids = state.favIds;
   document.getElementById('favModalCount').textContent = ids.length;
@@ -1916,108 +2337,366 @@ function renderFavCompareModal() {
     body.innerHTML = `<div class="empty-state">
       <div style="font-size:34px;margin-bottom:8px;color:#f59e0b;">☆</div>
       <div style="font-size:15px;font-weight:600;color:var(--navy);">尚未收藏任何学校</div>
-      <div style="font-size:12.5px;margin-top:6px;">点击列表或卡片上的星标 ☆ 收藏目标学校，即可在此直接进行三年走势与多维指标横向对比。</div>
+      <div style="font-size:12.5px;margin-top:6px;">点击列表或卡片上的星标 ☆ 收藏目标学校，即可在此通过森林图、性价比象限与纵排对比卡直观筛选。</div>
     </div>`;
     return;
   }
 
+  const validCmpBoards = ['2026', '25_26', '24_25_26'];
+  if (!validCmpBoards.includes(cmpState.board)) {
+    cmpState.board = validCmpBoards.includes(state.board) ? state.board : '24_25_26';
+  }
+  const bKey = cmpState.board;
+  const bInfo = COMPUTED[bKey];
+  const boardNameMap = { '2026': '2026 单年', '25_26': '25+26 两年', '24_25_26': '24–26 三年合并' };
   const palette = ['#1d4ed8', '#0f766e', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#0284c7', '#65a30d'];
 
-  // Top removable school chips
-  const pillsHtml = ids.map((id, ci) => {
-    const s = RAW_DATA.schools[id];
-    const col = palette[ci % palette.length];
-    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
-    return `<span class="fav-school-pill" data-open-sid="${id}">
-      <i class="fav-pill-dot" style="background:${col};"></i>
-      <span>${cityShort} · ${s.n}</span>
-      <button class="fav-pill-rm" type="button" data-rm-fav="${id}" title="移出收藏">×</button>
-    </span>`;
-  }).join('');
-
-  // Multi-school 3-year SVG trend chart
-  const W = 920, H = 210, padL = 42, padR = 26, padT = 20, padB = 28;
-  let allMus = [14.5];
+  const cityCounts = {};
   ids.forEach(id => {
-    ['2024','2025','2026'].forEach(yr => {
-      const y = RAW_DATA.schools[id].y[yr];
-      if (y && y.mu !== null) allMus.push(y.mu);
-    });
-  });
-  const minY = Math.min(...allMus) - 0.35, maxY = Math.max(...allMus) + 0.35;
-  const xPos = i => padL + i * ((W - padL - padR) / 2);
-  const yPos = v => padT + (maxY - v) / (maxY - minY) * (H - padT - padB);
-
-  const linesSvg = ids.map((id, ci) => {
     const s = RAW_DATA.schools[id];
-    const pts = [];
-    ['2024','2025','2026'].forEach((yr, idx) => {
-      if (s.y[yr] && s.y[yr].mu !== null) pts.push({ idx, mu: s.y[yr].mu, imp: Boolean(s.y[yr].imp) });
+    const cs = s.cz ? s.cz.split(' ')[0] : s.c;
+    cityCounts[cs] = (cityCounts[cs] || 0) + 1;
+  });
+
+  const items = ids.map((id, ci) => {
+    const s = RAW_DATA.schools[id];
+    const row = bInfo.rows.find(r => r.id === id) || null;
+    const row3 = COMPUTED['24_25_26'].rows.find(r => r.id === id) || null;
+    const row26 = COMPUTED['2026'].rows.find(r => r.id === id) || null;
+    const gm = GOV_META[s.g] || GOV_META.PART;
+    const fm = FEE_META[s.f] || FEE_META.T2;
+    const feeMid = parseFeeMidK(s);
+    const shortName = getShortCompareName(s, cityCounts);
+    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
+    return { id, s, row, row3, row26, gm, fm, feeMid, shortName, cityShort, col: palette[ci % palette.length] };
+  });
+
+  const ranked = items.filter(it => it.row !== null);
+  const unranked = items.filter(it => it.row === null);
+
+  // Best-in-group benchmarks (only highlight when >= 2 valid schools)
+  const bestScore = ranked.length >= 2 ? Math.max(...ranked.map(it => it.row.score)) : null;
+  const bestTB = ranked.length >= 2 ? Math.max(...ranked.map(it => it.row.TB)) : null;
+  const bestSg = ranked.length >= 2 ? Math.min(...ranked.map(it => it.row.sg)) : null;
+  const bestFee = items.length >= 2 ? Math.min(...items.map(it => it.feeMid)) : null;
+  const topScoreRef = ranked.length ? Math.max(...ranked.map(it => it.row.score)) : null;
+
+  // Toolbar HTML
+  const toolbarHtml = `<div class="cmp-toolbar">
+    <div class="cmp-tb-group">
+      <div class="cmp-seg" role="group" aria-label="对比口径">
+        <button class="cmp-seg-btn ${bKey==='2026'?'active':''}" type="button" data-cmp-board="2026">2026 单年</button>
+        <button class="cmp-seg-btn ${bKey==='25_26'?'active':''}" type="button" data-cmp-board="25_26">25+26</button>
+        <button class="cmp-seg-btn ${bKey==='24_25_26'?'active':''}" type="button" data-cmp-board="24_25_26">24–26 三年</button>
+      </div>
+      <div class="cmp-seg" role="group" aria-label="图表视图">
+        <button class="cmp-seg-btn ${cmpState.chart==='forest'?'active':''}" type="button" data-cmp-chart="forest">森林图 (分+CI)</button>
+        <button class="cmp-seg-btn ${cmpState.chart==='quadrant'?'active':''}" type="button" data-cmp-chart="quadrant">性价比象限</button>
+      </div>
+    </div>
+    <div class="cmp-tb-group">
+      <div class="cmp-seg" role="group" aria-label="明细视图">
+        <button class="cmp-seg-btn ${cmpState.layout==='cards'?'active':''}" type="button" data-cmp-layout="cards">按学校纵排</button>
+        <button class="cmp-seg-btn ${cmpState.layout==='metrics'?'active':''}" type="button" data-cmp-layout="metrics">按指标对比</button>
+      </div>
+      ${cmpState.layout === 'cards' ? `<select class="cmp-sort-sel" id="cmpSortSelect" aria-label="组内排序">
+        <option value="score" ${cmpState.sort==='score'?'selected':''}>按精算分 (高→低)</option>
+        <option value="fee" ${cmpState.sort==='fee'?'selected':''}>按学费 (低→高)</option>
+        <option value="TB" ${cmpState.sort==='TB'?'selected':''}>按 TB 率 (高→低)</option>
+        <option value="sg" ${cmpState.sort==='sg'?'selected':''}>按离散 σ (稳→散)</option>
+      </select>` : ''}
+    </div>
+  </div>`;
+
+  // --- CHART SECTION (Forest Plot OR Value Quadrant) ---
+  let chartHtml = '';
+  if (!ranked.length) {
+    chartHtml = `<div class="cmp-chart-card" style="text-align:center;padding:22px 14px;color:var(--text-muted);">
+      当前收藏的学校在「${boardNameMap[bKey]}」榜均未入榜（可能为中东平时分替代或当年缺分档）。
+      ${bKey !== '24_25_26' ? `<div style="margin-top:9px;"><button class="btn-reset" type="button" data-cmp-board="24_25_26" style="font-weight:600;color:var(--primary);border-color:#93c5fd;">切换至 24–26 三年合并查看</button></div>` : ''}
+    </div>`;
+  } else if (cmpState.chart === 'forest') {
+    const fpList = [...ranked].sort((a, b) => b.row.score - a.row.score || b.row.N - a.row.N);
+    const allLo = fpList.map(it => it.row.ci_lo).concat([bInfo.mu0]);
+    const allHi = fpList.map(it => it.row.ci_hi).concat([bInfo.mu0]);
+    const scaleMin = Math.floor((Math.min(...allLo) - 0.15) * 2) / 2;
+    const scaleMax = Math.ceil((Math.max(...allHi) + 0.15) * 2) / 2;
+    const span = Math.max(1.0, scaleMax - scaleMin);
+    const pct = v => Math.max(0, Math.min(100, ((v - scaleMin) / span) * 100));
+    const step = span > 4.5 ? 1.0 : 0.5;
+    const ticks = [];
+    for (let t = Math.ceil(scaleMin / step) * step; t <= scaleMax + 1e-6; t = +(t + step).toFixed(2)) {
+      ticks.push(t);
+    }
+    const basePct = pct(bInfo.mu0).toFixed(2);
+    const fpRowsHtml = fpList.map(it => {
+      const r = it.row;
+      const loP = pct(r.ci_lo).toFixed(2);
+      const hiP = pct(r.ci_hi).toFixed(2);
+      const wP = Math.max(1.2, pct(r.ci_hi) - pct(r.ci_lo)).toFixed(2);
+      const scP = pct(r.score).toFixed(2);
+      const halfCi = (1.96 * r.se).toFixed(2);
+      return `<div class="fp-row" data-open-sid="${it.id}" title="${it.s.n}：精算分 ${r.score.toFixed(2)} (95%CI ${r.ci_lo.toFixed(2)}–${r.ci_hi.toFixed(2)}) · 全网 #${r.rank}">
+        <div class="fp-label">
+          <span class="fp-dot-leg" style="background:${it.col};"></span>
+          <div class="fp-name-wrap">
+            <div class="fp-city">${it.shortName}</div>
+            <div class="fp-school">${it.s.n}</div>
+          </div>
+        </div>
+        <div class="fp-track">
+          ${ticks.map(t => `<span class="fp-gridline" style="left:${pct(t).toFixed(2)}%;"></span>`).join('')}
+          <span class="fp-baseline" style="left:${basePct}%;"></span>
+          <span class="fp-ci" style="left:${loP}%;width:${wP}%;background:${it.col};"></span>
+          <span class="fp-ci-cap" style="left:${loP}%;background:${it.col};"></span>
+          <span class="fp-ci-cap" style="left:${hiP}%;background:${it.col};"></span>
+          <span class="fp-point" style="left:${scP}%;background:${it.col};"></span>
+        </div>
+        <div class="fp-val mono">
+          <span class="fp-val-main">${r.score.toFixed(2)}</span>
+          <span class="fp-val-sub">±${halfCi} · #${r.rank}</span>
+        </div>
+      </div>`;
+    }).join('');
+    chartHtml = `<div class="cmp-chart-card">
+      <div class="cmp-chart-head">
+        <span class="cmp-chart-title">实力与稳健度森林图（${boardNameMap[bKey]}）</span>
+        <span class="cmp-chart-sub mono">圆点 = 精算分 · 横杠 = 95% CI（越窄越稳）· 虚线 = AEFE 基准 ${bInfo.mu0.toFixed(2)}</span>
+      </div>
+      <div class="fp-wrap">
+        <div class="fp-row fp-axis-row">
+          <div style="font-size:10.5px;color:#94a3b8;font-weight:600;">学校（高→低）</div>
+          <div class="fp-axis-track mono">
+            ${ticks.map(t => `<span class="fp-tick" style="left:${pct(t).toFixed(2)}%;">${t.toFixed(1)}</span>`).join('')}
+          </div>
+          <div style="font-size:10.5px;color:#94a3b8;text-align:right;font-weight:600;">分 / ±CI</div>
+        </div>
+        ${fpRowsHtml}
+      </div>
+    </div>`;
+  } else {
+    // Value Quadrant SVG (Tuition Tier X vs Score Y, bubble radius ~ sqrt(N), collision-avoided labels)
+    const W = 640, H = 272, padL = 44, padR = 20, padT = 30, padB = 34;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const scVals = ranked.map(it => it.row.score).concat([bInfo.mu0]);
+    const minY = Math.min(...scVals) - 0.35;
+    const maxY = Math.max(...scVals) + 0.45;
+    const xBand = u => padL + (u / 5) * pW;
+    const yVal = v => padT + ((maxY - v) / Math.max(0.6, maxY - minY)) * pH;
+    const yBase = yVal(bInfo.mu0);
+    const xMidCost = xBand(2.0); // €9k divider between T1/T2 (affordable) and T3+
+
+    const tierLabels = ['<€5k', '€5k–9k', '€9k–15k', '€15k–23k', '>€23k'];
+    const nodes = ranked.map(it => {
+      const r = it.row;
+      const annN = (bKey === '24_25_26' || bKey === '25_26') ? (r.N / Math.max(1, (r.yi || []).length)) : r.N;
+      const rad = Math.max(6.5, Math.min(13.5, 4.5 + Math.sqrt(annN) * 0.52));
+      const bx = feeToBandPos(it.feeMid, it.s.f);
+      return { it, cx: xBand(bx), cy: yVal(r.score), rad };
     });
-    const col = palette[ci % palette.length];
-    return `${pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${pts.map(p=>`${xPos(p.idx).toFixed(1)},${yPos(p.mu).toFixed(1)}`).join(' ')}"/>` : ''}
-      ${pts.map(p => p.imp
-        ? `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.8" fill="#fff" stroke="${col}" stroke-width="2.2"/>`
-        : `<circle cx="${xPos(p.idx).toFixed(1)}" cy="${yPos(p.mu).toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`
-      ).join('')}`;
-  }).join('');
+
+    // Slight horizontal spread for nodes sharing almost identical (cx, cy)
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[j].cx - nodes[i].cx;
+        const dy = nodes[j].cy - nodes[i].cy;
+        if (Math.hypot(dx, dy) < 14) {
+          nodes[i].cx = Math.max(padL + 10, nodes[i].cx - 7);
+          nodes[j].cx = Math.min(W - padR - 10, nodes[j].cx + 7);
+        }
+      }
+    }
+    // Label placement with vertical collision nudging
+    const labeled = nodes.map(n => {
+      const toLeft = n.cx > W - 125;
+      return { ...n, lx: toLeft ? n.cx - n.rad - 5 : n.cx + n.rad + 5, ly: Math.max(padT + 22, Math.min(H - padB - 6, n.cy + 4)), anchor: toLeft ? 'end' : 'start' };
+    }).sort((a, b) => a.ly - b.ly);
+    for (let i = 1; i < labeled.length; i++) {
+      for (let j = 0; j < i; j++) {
+        if (Math.abs(labeled[i].lx - labeled[j].lx) < 88 && Math.abs(labeled[i].ly - labeled[j].ly) < 13) {
+          labeled[i].ly = Math.min(H - padB - 6, labeled[j].ly + 13.5);
+        }
+      }
+    }
+
+    const yTicks = [];
+    const yStep = (maxY - minY) > 3.2 ? 1.0 : 0.5;
+    for (let v = Math.ceil(minY / yStep) * yStep; v <= maxY; v = +(v + yStep).toFixed(2)) yTicks.push(v);
+
+    chartHtml = `<div class="cmp-chart-card">
+      <div class="cmp-chart-head">
+        <span class="cmp-chart-title">性价比象限图：学费区间 × 精算分（${boardNameMap[bKey]}）</span>
+        <span class="cmp-chart-sub">越靠左上越具性价比（高分亲民）· 气泡大小代表年均考生规模 N · 点击气泡看详情</span>
+      </div>
+      <svg class="vq-svg" viewBox="0 0 ${W} ${H}">
+        <rect x="${padL}" y="${padT}" width="${(xMidCost - padL).toFixed(1)}" height="${Math.max(0, yBase - padT).toFixed(1)}" fill="#ecfdf5" opacity=".75"/>
+        <text x="${padL + 7}" y="${padT + 12}" font-size="10.5" font-weight="700" fill="#047857">高分高性价比区 (≤€9k 且高于基准)</text>
+        <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end" font-size="10" fill="#64748b">高分国际大都会/顶奢区</text>
+        ${[1,2,3,4].map(i => `<line x1="${xBand(i).toFixed(1)}" y1="${padT}" x2="${xBand(i).toFixed(1)}" y2="${H-padB}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`).join('')}
+        ${yTicks.map(v => `
+          <line x1="${padL}" y1="${yVal(v).toFixed(1)}" x2="${W-padR}" y2="${yVal(v).toFixed(1)}" stroke="#e2e8f0"/>
+          <text x="${padL-6}" y="${(yVal(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v.toFixed(1)}</text>
+        `).join('')}
+        <line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${W-padR}" y2="${yBase.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+        <text x="${W-padR-4}" y="${(yBase-4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">基准 ${bInfo.mu0.toFixed(2)}</text>
+        ${tierLabels.map((lbl, i) => `<text x="${xBand(i + 0.5).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${lbl}</text>`).join('')}
+        ${labeled.map(n => `<g class="vq-node" data-open-sid="${n.it.id}">
+          <title>${n.it.s.n} · 精算分 ${n.it.row.score.toFixed(2)} (#${n.it.row.rank}) · ${n.it.s.ft} · N=${n.it.row.N}</title>
+          <circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${n.rad.toFixed(1)}" fill="${n.it.col}" fill-opacity=".82" stroke="#fff" stroke-width="1.6"/>
+          <text x="${n.lx.toFixed(1)}" y="${n.ly.toFixed(1)}" text-anchor="${n.anchor}" font-size="11" font-weight="700" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" paint-order="stroke">${n.it.shortName} ${n.it.row.score.toFixed(2)}</text>
+        </g>`).join('')}
+      </svg>
+    </div>`;
+  }
+
+  // --- LOWER SECTION: Vertical Aligned Comparison Cards OR By-Metric Comparison Bars ---
+  let lowerHtml = '';
+  if (cmpState.layout === 'cards') {
+    const sortedRanked = [...ranked].sort((a, b) => {
+      if (cmpState.sort === 'fee') return (a.feeMid - b.feeMid) || (b.row.score - a.row.score);
+      if (cmpState.sort === 'TB') return (b.row.TB - a.row.TB) || (b.row.score - a.row.score);
+      if (cmpState.sort === 'sg') return (a.row.sg - b.row.sg) || (b.row.score - a.row.score);
+      return (b.row.score - a.row.score) || (b.row.N - a.row.N);
+    });
+    const ordered = sortedRanked.concat(unranked);
+    lowerHtml = `<div class="cmp-cards">${ordered.map((it, idx) => {
+      const r = it.row;
+      const isLowestFee = bestFee !== null && Math.abs(it.feeMid - bestFee) < 0.01;
+      const spark = buildMiniSparkSvg(it.s, it.col);
+      if (!r) {
+        const stText = bKey === '2026' ? (it.s.y['2026']?.st || '2026 未收录/缺分档') : '该口径暂无有效分档';
+        const alt3 = it.row3 ? `24–26 三年分 <b>${it.row3.score.toFixed(2)}</b> (#${it.row3.rank})` : '三年榜亦未收录';
+        return `<div class="cmp-card cmp-unranked" style="border-left-color:${it.col};">
+          <div class="cmp-card-head">
+            <div class="cmp-head-left" data-open-sid="${it.id}">
+              <span class="cmp-rk" style="background:#94a3b8;">-</span>
+              <span class="cmp-title-link">${it.s.n}</span>
+              <span class="cmp-sub-loc">${it.cityShort} · ${it.s.cn}</span>
+              <span class="chip ${it.gm.cls}">${it.gm.short}</span>
+              <span class="chip ${it.fm.cls}">${it.s.ft}</span>
+            </div>
+            <button class="cmp-rm-btn" type="button" data-rm-fav="${it.id}">移出</button>
+          </div>
+          <div style="font-size:12px;color:#64748b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+            <span>「${boardNameMap[bKey]}」未入榜（${stText}） · ${alt3}</span>
+            ${it.row3 && bKey !== '24_25_26' ? `<button class="btn-reset" type="button" data-cmp-board="24_25_26" style="padding:3px 8px;font-size:11px;">切三年榜对比</button>` : ''}
+          </div>
+        </div>`;
+      }
+      const isBestSc = bestScore !== null && Math.abs(r.score - bestScore) < 0.0005;
+      const isBestTB = bestTB !== null && Math.abs(r.TB - bestTB) < 0.05;
+      const isBestSg = bestSg !== null && Math.abs(r.sg - bestSg) < 0.005;
+      const deltaTop = topScoreRef !== null ? (r.score - topScoreRef) : 0;
+      const deltaHtml = (ranked.length >= 2)
+        ? (isBestSc ? `<span class="cmp-best-tag">组内最高</span>` : `<span class="cmp-delta mono">${deltaTop.toFixed(2)}</span>`)
+        : '';
+      const [sgText, sgCls] = getSigmaMeta(r.sg);
+      const yrTag = bKey === '2026' ? (r.hasImp ? '含补全' : '26实考') : `${r.yi.length}年${r.hasImp ? '·含补全' : ''}`;
+      return `<div class="cmp-card" style="border-left-color:${it.col};">
+        <div class="cmp-card-head">
+          <div class="cmp-head-left" data-open-sid="${it.id}">
+            <span class="cmp-rk mono ${idx===0?'is-top1':''}">组#${idx+1}</span>
+            <span class="tier-badge ${getTierClass(r.tier)}">${r.tier}</span>
+            <span class="cmp-title-link">${it.s.n}</span>
+            <span class="cmp-sub-loc">${it.cityShort} · ${it.s.cn}</span>
+            <span class="chip ${it.gm.cls}">${it.gm.short}</span>
+            <span class="chip ${it.fm.cls}">${it.s.ft}${isLowestFee ? ' ★最省' : ''}</span>
+          </div>
+          <button class="cmp-rm-btn" type="button" data-rm-fav="${it.id}">移出</button>
+        </div>
+        <div class="cmp-card-grid">
+          <div class="cmp-cell">
+            <div class="cmp-cell-lbl"><span>精算分 (${boardNameMap[bKey]})</span>${deltaHtml}</div>
+            <div class="mono"><span class="cmp-score-big">${r.score.toFixed(2)}</span> <span style="font-size:11px;color:#475569;">全网 #${r.rank}</span></div>
+            <div class="ci-sub mono">95% CI ${r.ci_lo.toFixed(2)}–${r.ci_hi.toFixed(2)}</div>
+          </div>
+          <div class="cmp-cell">
+            <div class="cmp-cell-lbl"><span>五档结构 (TB · B+ · 过)</span>${isBestTB ? '<span class="cmp-best-tag">TB最高</span>' : ''}</div>
+            <div class="dist-bar" style="height:8px;margin-bottom:4px;">
+              <span class="db-tb" style="width:${r.TB}%"></span>
+              <span class="db-b"  style="width:${r.B}%"></span>
+              <span class="db-ab" style="width:${r.AB}%"></span>
+              <span class="db-sm" style="width:${r.SM}%"></span>
+              <span class="db-f"  style="width:${r.F}%"></span>
+            </div>
+            <div class="dist-nums mono">
+              <span>TB <b>${r.TB.toFixed(1)}%</b></span>
+              <span>B+ <b>${r.tbb.toFixed(1)}%</b></span>
+              <span>过 <b>${r.R.toFixed(0)}%</b></span>
+            </div>
+          </div>
+          <div class="cmp-cell">
+            <div class="cmp-cell-lbl"><span>24→26 裸均走势</span><span>${yrTag}</span></div>
+            <div class="cmp-mini-line">${spark.svg}${spark.valsHtml}</div>
+          </div>
+          <div class="cmp-cell">
+            <div class="cmp-cell-lbl"><span>规模与离散 σ</span>${isBestSg ? '<span class="cmp-best-tag">最整齐</span>' : ''}</div>
+            <div class="mono" style="font-size:12.5px;font-weight:700;color:var(--navy);">N = ${r.N} <span style="font-weight:500;font-size:11px;color:#64748b;">${bKey==='2026'?'人':'人次'}</span></div>
+            <div class="mono" style="font-size:11px;margin-top:2px;">σ ${r.sg.toFixed(2)} <span class="sigma-tag ${sgCls}" style="margin-top:0;">${sgText}</span></div>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  } else {
+    // By-Metric Horizontal Comparison Bars (Zero Horizontal Scroll)
+    const buildMetricCard = (title, hint, list, getVal, fmtVal, higherIsBetter, minVal, maxVal) => {
+      const valid = list.filter(x => getVal(x) !== null && getVal(x) !== undefined);
+      const missing = list.filter(x => getVal(x) === null || getVal(x) === undefined);
+      valid.sort((a, b) => higherIsBetter ? (getVal(b) - getVal(a)) : (getVal(a) - getVal(b)));
+      const bestV = valid.length >= 2 ? getVal(valid[0]) : null;
+      const rowsH = valid.map(it => {
+        const v = getVal(it);
+        const pctW = Math.max(8, Math.min(100, ((v - minVal) / Math.max(0.01, maxVal - minVal)) * 100));
+        const isB = bestV !== null && Math.abs(v - bestV) < 1e-4;
+        return `<div class="cmp-mrow" data-open-sid="${it.id}" title="${it.s.n}">
+          <div class="cmp-mname">${it.shortName}</div>
+          <div class="cmp-mbar-track"><div class="cmp-mbar-fill" style="width:${pctW.toFixed(1)}%;background:${it.col};opacity:${isB?1:0.72};"></div></div>
+          <div class="cmp-mval mono ${isB?'is-best':''}">${fmtVal(it, v)}${isB?' ★':''}</div>
+        </div>`;
+      }).join('') + missing.map(it => `<div class="cmp-mrow" data-open-sid="${it.id}" style="opacity:.55;">
+        <div class="cmp-mname">${it.shortName}</div>
+        <div class="cmp-mbar-track"></div>
+        <div class="cmp-mval mono" style="color:#94a3b8;">未入榜</div>
+      </div>`).join('');
+      return `<div class="cmp-mcard">
+        <div class="cmp-mcard-head"><span class="cmp-mcard-title">${title}</span><span class="cmp-mcard-hint">${hint}</span></div>
+        ${rowsH}
+      </div>`;
+    };
+
+    const altBoardKey = bKey === '24_25_26' ? '2026' : '24_25_26';
+    const altTitle = bKey === '24_25_26' ? '2026 单年精算分' : '24–26 三年稳态分';
+    const getAltRow = it => (altBoardKey === '2026' ? it.row26 : it.row3);
+    const maxFeeM = Math.max(25, ...items.map(it => it.feeMid));
+    const maxScM = Math.max(17.2, ...ranked.map(it => it.row.score + 0.15));
+    const maxAltScM = Math.max(17.2, ...items.map(it => getAltRow(it) ? getAltRow(it).score + 0.15 : 16.0));
+    const legendStrip = `<div class="cmp-legend-strip">${items.map(it => `<span class="cmp-leg-chip">
+      <span class="fp-dot-leg" style="background:${it.col};"></span>
+      <span class="cmp-leg-name" data-open-sid="${it.id}" title="${it.s.n}">${it.shortName}</span>
+      <button class="cmp-leg-rm" type="button" data-rm-fav="${it.id}" title="移出收藏">×</button>
+    </span>`).join('')}</div>`;
+
+    lowerHtml = `${legendStrip}<div class="cmp-metrics-grid">
+      ${buildMetricCard(`精算分（${boardNameMap[bKey]}）`, '越高越好 · 20分制', items, it => it.row ? it.row.score : null, (it, v) => `${v.toFixed(2)} (#${it.row.rank})`, true, 12.0, maxScM)}
+      ${buildMetricCard(altTitle, '对照口径', items, it => getAltRow(it) ? getAltRow(it).score : null, (it, v) => `${v.toFixed(2)} (#${getAltRow(it).rank})`, true, 12.0, maxAltScM)}
+      ${buildMetricCard(`Très Bien (TB) 率`, '≥16/20 尖子占比', items, it => it.row ? it.row.TB : null, (it, v) => `${v.toFixed(1)}%`, true, 0, 100)}
+      ${buildMetricCard(`优秀率 (TB + B)`, '≥14/20 优良占比', items, it => it.row ? it.row.tbb : null, (it, v) => `${v.toFixed(1)}%`, true, 0, 100)}
+      ${buildMetricCard(`校内离散度 σ`, '越小越整齐', items, it => it.row ? it.row.sg : null, (it, v) => `${v.toFixed(2)}`, false, 1.0, 2.8)}
+      ${buildMetricCard(`年学费区间参考`, '越低越亲民 (欧元)', items, it => it.feeMid, (it) => it.s.ft.replace('/年', '').replace(' (参考)', '~'), false, 0, maxFeeM)}
+    </div>`;
+  }
 
   const oneSchoolTip = ids.length === 1
-    ? `<div style="font-size:12px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;padding:7px 11px;border-radius:8px;margin-bottom:12px;">当前已收藏 1 所学校；继续在列表中点 ☆ 收藏其他学校，即可在此叠加曲线并列对比。</div>`
+    ? `<div style="font-size:12px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;padding:7px 11px;border-radius:8px;margin-bottom:10px;">当前已收藏 1 所学校；继续在列表中点 ☆ 收藏更多学校，即可在森林图、性价比象限与对比卡中并列筛选。</div>`
     : '';
 
-  const metricRows = [
-    ['城市 / 国家', id => { const s = RAW_DATA.schools[id]; const cityShort = s.cz ? s.cz.split(' ')[0] : s.c; return `${cityShort} · ${s.cn}`; }],
-    ['AEFE 办学体制', id => { const g = GOV_META[RAW_DATA.schools[id].g] || GOV_META.PART; return `<span class="chip ${g.cls}">${g.short}</span>`; }],
-    ['年学费区间 (参考)', id => { const s = RAW_DATA.schools[id]; const f = FEE_META[s.f] || FEE_META.T2; return `<span class="chip ${f.cls}">${s.ft}</span>`; }],
-    ['24–26 三年合并', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank}) <span class="tier-badge ${getTierClass(f.tier)}" style="font-size:9.5px;padding:0 4px;min-width:22px;">${f.tier}</span>` : '-'; }],
-    ['25+26 两年合并', id => { const f = COMPUTED['25_26'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})` : '-'; }],
-    ['2026 单年精算分', id => { const f = COMPUTED['2026'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2026']?.st || '-'); }],
-    ['2025 单年精算分', id => { const f = COMPUTED['2025'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2025']?.st || '-'); }],
-    ['2024 单年精算分', id => { const f = COMPUTED['2024'].rows.find(r=>r.id===id); return f ? `<b>${f.score.toFixed(2)}</b> (#${f.rank})${f.hasImp?'~':''}` : (RAW_DATA.schools[id].y['2024']?.TB ? `TB ${RAW_DATA.schools[id].y['2024'].TB}%` : '-'); }],
-    ['三年合并 TB / B+', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.TB.toFixed(1)}% / ${f.tbb.toFixed(1)}%` : '-'; }],
-    ['三年合并通过率 R', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.R.toFixed(1)}%` : '-'; }],
-    ['三年合并离散 σ', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.sg.toFixed(2)} (${getSigmaMeta(f.sg)[0]})` : '-'; }],
-    ['三年累计样本 N', id => { const f = COMPUTED['24_25_26'].rows.find(r=>r.id===id); return f ? `${f.N} 人次` : '-'; }]
-  ];
-
-  const ths = ids.map((id, ci) => {
-    const s = RAW_DATA.schools[id];
-    const col = palette[ci % palette.length];
-    const cityShort = s.cz ? s.cz.split(' ')[0] : s.c;
-    return `<th class="cmp-th-school" style="border-top:3px solid ${col};">
-      <span class="cmp-th-link" data-open-sid="${id}">${cityShort}<br><span style="font-weight:500;font-size:11px;">${s.n}</span></span>
-      <button class="cmp-th-rm" type="button" data-rm-fav="${id}">移出</button>
-    </th>`;
-  }).join('');
-
-  const trs = metricRows.map(([lbl, fn]) =>
-    `<tr><td style="font-weight:600;color:var(--navy);white-space:nowrap;">${lbl}</td>${ids.map(id => `<td class="mono" style="text-align:center;">${fn(id)}</td>`).join('')}</tr>`
-  ).join('');
-
-  body.innerHTML = `
-    ${oneSchoolTip}
-    <div class="fav-pill-list">${pillsHtml}</div>
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;">
-      <line x1="${padL}" y1="${yPos(14.5).toFixed(1)}" x2="${W-padR}" y2="${yPos(14.5).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
-      <text x="${W-padR-2}" y="${(yPos(14.5)-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">AEFE 基准 ≈ 14.50（空心点为残缺补全）</text>
-      ${[12,13,14,15,16,17].filter(v=>v>=minY && v<=maxY).map(v => `
-        <line x1="${padL}" y1="${yPos(v).toFixed(1)}" x2="${W-padR}" y2="${yPos(v).toFixed(1)}" stroke="#e2e8f0"/>
-        <text x="${padL-6}" y="${(yPos(v)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>
-      `).join('')}
-      ${['2024','2025','2026'].map((yr,i) => `<text x="${xPos(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${yr}</text>`).join('')}
-      ${linesSvg}
-    </svg>
-    <div style="overflow-x:auto;">
-      <table class="mini-table">
-        <thead><tr><th style="min-width:128px;">对比维度</th>${ths}</tr></thead>
-        <tbody>${trs}</tbody>
-      </table>
-    </div>`;
+  body.innerHTML = `${oneSchoolTip}${toolbarHtml}${chartHtml}${lowerHtml}`;
 }
 
 function openFavCompareModal() {
   closeAllModals();
+  const validCmpBoards = ['2026', '25_26', '24_25_26'];
+  cmpState.board = validCmpBoards.includes(state.board) ? state.board : '24_25_26';
   renderFavCompareModal();
   document.getElementById('overlay').classList.add('open');
   document.getElementById('favModal').classList.add('open');
@@ -2143,8 +2822,30 @@ function handleRowOrCardClick(e) {
 document.getElementById('tableBody').addEventListener('click', handleRowOrCardClick);
 document.getElementById('mobileCards').addEventListener('click', handleRowOrCardClick);
 
-// Delegated click inside Favorites-Compare modal
-document.getElementById('favBody').addEventListener('click', e => {
+// Delegated click & change inside Favorites-Compare modal
+const favBodyEl = document.getElementById('favBody');
+favBodyEl.addEventListener('click', e => {
+  const bBtn = e.target.closest('[data-cmp-board]');
+  if (bBtn) {
+    e.stopPropagation();
+    cmpState.board = bBtn.dataset.cmpBoard;
+    renderFavCompareModal();
+    return;
+  }
+  const cBtn = e.target.closest('[data-cmp-chart]');
+  if (cBtn) {
+    e.stopPropagation();
+    cmpState.chart = cBtn.dataset.cmpChart;
+    renderFavCompareModal();
+    return;
+  }
+  const lBtn = e.target.closest('[data-cmp-layout]');
+  if (lBtn) {
+    e.stopPropagation();
+    cmpState.layout = lBtn.dataset.cmpLayout;
+    renderFavCompareModal();
+    return;
+  }
   const rm = e.target.closest('[data-rm-fav]');
   if (rm) {
     e.stopPropagation();
@@ -2154,6 +2855,12 @@ document.getElementById('favBody').addEventListener('click', e => {
   const openEl = e.target.closest('[data-open-sid]');
   if (openEl) {
     openDetail(openEl.dataset.openSid);
+  }
+});
+favBodyEl.addEventListener('change', e => {
+  if (e.target && e.target.id === 'cmpSortSelect') {
+    cmpState.sort = e.target.value;
+    renderFavCompareModal();
   }
 });
 
