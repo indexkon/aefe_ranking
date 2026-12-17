@@ -1068,6 +1068,12 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
+}
+.cmp-cell .dist-nums {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  white-space: normal;
 }
 .cmp-cell-lbl {
   font-size: 10px;
@@ -1093,12 +1099,22 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   display: flex;
   align-items: center;
   gap: 7px;
+  min-width: 0;
 }
 .cmp-spark-vals {
   font-size: 10.5px;
   color: var(--text-muted);
   line-height: 1.35;
+  min-width: 0;
 }
+.cmp-spark-seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 4px;
+}
+.cmp-spark-tok { white-space: nowrap; }
+.cmp-spark-delta { white-space: nowrap; font-weight: 700; }
 
 /* By-Metric Comparison Bars Grid (Zero Horizontal Scroll) */
 .cmp-legend-strip {
@@ -1151,6 +1167,7 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 6px;
   margin-bottom: 8px;
   padding-bottom: 5px;
   border-bottom: 1px solid #f1f5f9;
@@ -1193,6 +1210,10 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   white-space: nowrap;
 }
 .cmp-mval.is-best { color: #047857; }
+.fp-tick.is-first { transform: translateX(0); }
+.fp-tick.is-last { transform: translateX(-100%); }
+.modal-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+.modal-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
 
 .formula-box {
   background: #f8fafc;
@@ -1277,21 +1298,126 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   .legend-hint { display: none; }
   .board-mini-grid { grid-template-columns: repeat(3, 1fr); }
   .info-kv-grid { grid-template-columns: 1fr; }
-  .modal-head { padding: 11px 13px; }
-  .modal-body { padding: 12px 12px 18px; }
-  .cmp-chart-card { padding: 10px 10px; }
-  .fp-row { grid-template-columns: minmax(78px, 106px) 1fr 64px; gap: 6px; padding: 4px 3px; }
-  .fp-school { display: none; }
-  .fp-val-main { font-size: 12px; }
-  .cmp-card-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .cmp-card-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .cmp-metrics-grid { grid-template-columns: 1fr; }
-  .cmp-mrow { grid-template-columns: minmax(76px, 100px) 1fr auto; gap: 6px; }
   .back-to-top {
     width: 46px;
     height: 46px;
     right: max(14px, env(safe-area-inset-right));
     bottom: max(18px, calc(14px + env(safe-area-inset-bottom)));
   }
+}
+/* Portrait Phone Optimization for Compare Modal & Charts (<= 680px) */
+@media (max-width: 680px) {
+  .modal, .modal.open {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    transform: none;
+    border-radius: 0;
+  }
+  .modal-head {
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .modal-head h2 { font-size: 15px; white-space: nowrap; }
+  .modal-sub { display: none; }
+  .hide-sm { display: none; }
+  .modal-head-actions { gap: 6px; flex-wrap: nowrap; }
+  .modal-head-actions .btn-reset { padding: 5px 8px; font-size: 11.5px; }
+  .modal-body { padding: 10px 12px calc(22px + env(safe-area-inset-bottom)); }
+
+  /* Full-width aligned toolbar rows on portrait */
+  .cmp-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px;
+  }
+  .cmp-tb-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cmp-seg-board, .cmp-seg-chart { width: 100%; }
+  .cmp-seg-board .cmp-seg-btn,
+  .cmp-seg-chart .cmp-seg-btn { flex: 1; text-align: center; padding: 5px 6px; }
+  .cmp-seg-layout { flex: 1; }
+  .cmp-seg-layout .cmp-seg-btn { flex: 1; text-align: center; padding: 5px 6px; }
+  .cmp-sort-sel { flex: 1; min-width: 118px; padding: 5px 7px; font-size: 11.5px; }
+
+  /* Forest Plot: 2-line stacked rows so track spans 100% width with spacious ticks */
+  .cmp-chart-card { padding: 10px 11px; }
+  .fp-axis-lbl-l, .fp-axis-lbl-r { display: none; }
+  .fp-row.fp-axis-row {
+    grid-template-columns: 1fr;
+    padding: 0 2px 5px;
+    margin-bottom: 4px;
+  }
+  .fp-row:not(.fp-axis-row) {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "lbl val"
+      "track track";
+    gap: 5px 8px;
+    padding: 7px 2px;
+    border-radius: 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .fp-row:not(.fp-axis-row):last-child { border-bottom: none; }
+  .fp-label { grid-area: lbl; }
+  .fp-school { display: none; }
+  .fp-city { font-size: 12.5px; }
+  .fp-val {
+    grid-area: val;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    text-align: right;
+  }
+  .fp-val-main { font-size: 13px; }
+  .fp-val-sub { display: inline; font-size: 10.5px; }
+  .fp-track { grid-area: track; height: 22px; }
+
+  /* Comparison Card: compact pair on Row 1 + full-width visual bars on Rows 2 & 3 */
+  .cmp-card { padding: 10px 11px; }
+  .cmp-card-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .cmp-cell { padding: 8px 10px; }
+  .cmp-cell-score { order: 1; }
+  .cmp-cell-size  { order: 2; }
+  .cmp-cell-dist  { order: 3; grid-column: 1 / -1; }
+  .cmp-cell-trend { order: 4; grid-column: 1 / -1; }
+  .cmp-cell-dist .dist-nums { font-size: 11.5px; justify-content: space-between; gap: 8px; }
+  .cmp-cell-trend .cmp-mini-line { justify-content: space-between; gap: 6px; }
+  .cmp-cell-trend .cmp-spark-vals {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex: 1;
+    font-size: 10.5px;
+  }
+  .cmp-cell-trend .cmp-spark-seq { gap: 1px 2px; }
+
+  /* By-Metric Bars: 2-line stacked rows so bars span 100% width without squeezing names/values */
+  .cmp-mrow {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name val"
+      "bar bar";
+    gap: 4px 8px;
+    padding: 6px 2px;
+  }
+  .cmp-mname { grid-area: name; font-size: 12px; }
+  .cmp-mval  { grid-area: val;  font-size: 12px; }
+  .cmp-mbar-track { grid-area: bar; height: 7px; }
 }
 @media (max-width: 440px) {
   .brand-badge { display: none; }
@@ -1522,11 +1648,11 @@ table.mini-table thead th { background: #f8fafc; color: var(--text-muted); font-
   <div class="modal-head">
     <div>
       <h2>★ 收藏对比 (<span id="favModalCount">0</span>)</h2>
-      <div style="font-size:12px;color:#475569;margin-top:2px;">森林图 · 性价比象限 · 零横滑纵排/按指标对比（点击学校可看三年详情）</div>
+      <div class="modal-sub">森林图 · 性价比象限 · 零横滑纵排/按指标对比（点击学校可看三年详情）</div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <button class="btn-reset" id="btnFavFilterOnly" type="button">主列表只看收藏</button>
-      <button class="btn-reset" id="btnFavClearAll" type="button" style="color:#dc2626;">清空收藏</button>
+    <div class="modal-head-actions">
+      <button class="btn-reset" id="btnFavFilterOnly" type="button"><span class="hide-sm">主列表</span>只看收藏</button>
+      <button class="btn-reset" id="btnFavClearAll" type="button" style="color:#dc2626;">清空<span class="hide-sm">收藏</span></button>
       <button class="drawer-close" id="favClose" type="button">×</button>
     </div>
   </div>
@@ -2300,7 +2426,7 @@ function buildMiniSparkSvg(s, col) {
     if (y && y.mu !== null) pts.push({ yr, idx, mu: y.mu, imp: Boolean(y.imp) });
   });
   if (!pts.length) return { svg: '<span style="font-size:10.5px;color:#94a3b8;">暂无走势</span>', valsHtml: '-' };
-  const W = 88, H = 30, pX = 8, pY = 6;
+  const W = 64, H = 24, pX = 6, pY = 5;
   const mus = pts.map(p => p.mu);
   const lo = Math.min(...mus, 14.3) - 0.25;
   const hi = Math.max(...mus, 15.6) + 0.25;
@@ -2313,15 +2439,15 @@ function buildMiniSparkSvg(s, col) {
       : `<circle cx="${xP(p.idx).toFixed(1)}" cy="${yP(p.mu).toFixed(1)}" r="3.0" fill="${col}" stroke="#fff" stroke-width="1.2"/>`
     ).join('')}
   </svg>`;
-  const vals = pts.map(p => `${p.yr.slice(2)}:${p.mu.toFixed(1)}${p.imp ? '~' : ''}`).join(' → ');
+  const valsSeq = pts.map((p, i) => `<span class="cmp-spark-tok">${i > 0 ? '→' : ''}${p.yr.slice(2)}:${p.mu.toFixed(1)}${p.imp ? '~' : ''}</span>`).join('');
   let deltaStr = '';
   if (pts.length >= 2) {
     const d = pts[pts.length - 1].mu - pts[0].mu;
-    deltaStr = `<div class="${d >= 0 ? 'delta-up' : 'delta-dn'}">${d >= 0 ? '+' : ''}${d.toFixed(2)}</div>`;
+    deltaStr = `<div class="cmp-spark-delta ${d >= 0 ? 'delta-up' : 'delta-dn'}">${d >= 0 ? '+' : ''}${d.toFixed(2)}</div>`;
   } else {
-    deltaStr = `<div style="color:#94a3b8;">单年</div>`;
+    deltaStr = `<div class="cmp-spark-delta" style="color:#94a3b8;font-weight:500;">单年</div>`;
   }
-  return { svg, valsHtml: `<div class="cmp-spark-vals mono"><div>${vals}</div>${deltaStr}</div>` };
+  return { svg, valsHtml: `<div class="cmp-spark-vals mono"><div class="cmp-spark-seq">${valsSeq}</div>${deltaStr}</div>` };
 }
 
 function renderFavCompareModal() {
@@ -2384,31 +2510,32 @@ function renderFavCompareModal() {
   // Toolbar HTML
   const toolbarHtml = `<div class="cmp-toolbar">
     <div class="cmp-tb-group">
-      <div class="cmp-seg" role="group" aria-label="对比口径">
+      <div class="cmp-seg cmp-seg-board" role="group" aria-label="对比口径">
         <button class="cmp-seg-btn ${bKey==='2026'?'active':''}" type="button" data-cmp-board="2026">2026 单年</button>
         <button class="cmp-seg-btn ${bKey==='25_26'?'active':''}" type="button" data-cmp-board="25_26">25+26</button>
         <button class="cmp-seg-btn ${bKey==='24_25_26'?'active':''}" type="button" data-cmp-board="24_25_26">24–26 三年</button>
       </div>
-      <div class="cmp-seg" role="group" aria-label="图表视图">
+      <div class="cmp-seg cmp-seg-chart" role="group" aria-label="图表视图">
         <button class="cmp-seg-btn ${cmpState.chart==='forest'?'active':''}" type="button" data-cmp-chart="forest">森林图 (分+CI)</button>
         <button class="cmp-seg-btn ${cmpState.chart==='quadrant'?'active':''}" type="button" data-cmp-chart="quadrant">性价比象限</button>
       </div>
     </div>
     <div class="cmp-tb-group">
-      <div class="cmp-seg" role="group" aria-label="明细视图">
+      <div class="cmp-seg cmp-seg-layout" role="group" aria-label="明细视图">
         <button class="cmp-seg-btn ${cmpState.layout==='cards'?'active':''}" type="button" data-cmp-layout="cards">按学校纵排</button>
         <button class="cmp-seg-btn ${cmpState.layout==='metrics'?'active':''}" type="button" data-cmp-layout="metrics">按指标对比</button>
       </div>
       ${cmpState.layout === 'cards' ? `<select class="cmp-sort-sel" id="cmpSortSelect" aria-label="组内排序">
-        <option value="score" ${cmpState.sort==='score'?'selected':''}>按精算分 (高→低)</option>
-        <option value="fee" ${cmpState.sort==='fee'?'selected':''}>按学费 (低→高)</option>
-        <option value="TB" ${cmpState.sort==='TB'?'selected':''}>按 TB 率 (高→低)</option>
-        <option value="sg" ${cmpState.sort==='sg'?'selected':''}>按离散 σ (稳→散)</option>
+        <option value="score" ${cmpState.sort==='score'?'selected':''}>精算分 高→低</option>
+        <option value="fee" ${cmpState.sort==='fee'?'selected':''}>学费 低→高</option>
+        <option value="TB" ${cmpState.sort==='TB'?'selected':''}>TB率 高→低</option>
+        <option value="sg" ${cmpState.sort==='sg'?'selected':''}>离散σ 稳→散</option>
       </select>` : ''}
     </div>
   </div>`;
 
   // --- CHART SECTION (Forest Plot OR Value Quadrant) ---
+  const isNarrow = typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth <= 680;
   let chartHtml = '';
   if (!ranked.length) {
     chartHtml = `<div class="cmp-chart-card" style="text-align:center;padding:22px 14px;color:var(--text-muted);">
@@ -2423,7 +2550,7 @@ function renderFavCompareModal() {
     const scaleMax = Math.ceil((Math.max(...allHi) + 0.15) * 2) / 2;
     const span = Math.max(1.0, scaleMax - scaleMin);
     const pct = v => Math.max(0, Math.min(100, ((v - scaleMin) / span) * 100));
-    const step = span > 4.5 ? 1.0 : 0.5;
+    const step = span > (isNarrow ? 3.2 : 4.5) ? 1.0 : 0.5;
     const ticks = [];
     for (let t = Math.ceil(scaleMin / step) * step; t <= scaleMax + 1e-6; t = +(t + step).toFixed(2)) {
       ticks.push(t);
@@ -2465,18 +2592,26 @@ function renderFavCompareModal() {
       </div>
       <div class="fp-wrap">
         <div class="fp-row fp-axis-row">
-          <div style="font-size:10.5px;color:#94a3b8;font-weight:600;">学校（高→低）</div>
+          <div class="fp-axis-lbl-l" style="font-size:10.5px;color:#94a3b8;font-weight:600;">学校（高→低）</div>
           <div class="fp-axis-track mono">
-            ${ticks.map(t => `<span class="fp-tick" style="left:${pct(t).toFixed(2)}%;">${t.toFixed(1)}</span>`).join('')}
+            ${ticks.map(t => {
+              const p = pct(t);
+              const edgeCls = p < 6 ? ' is-first' : (p > 94 ? ' is-last' : '');
+              return `<span class="fp-tick${edgeCls}" style="left:${p.toFixed(2)}%;">${t.toFixed(1)}</span>`;
+            }).join('')}
           </div>
-          <div style="font-size:10.5px;color:#94a3b8;text-align:right;font-weight:600;">分 / ±CI</div>
+          <div class="fp-axis-lbl-r" style="font-size:10.5px;color:#94a3b8;text-align:right;font-weight:600;">分 / ±CI</div>
         </div>
         ${fpRowsHtml}
       </div>
     </div>`;
   } else {
-    // Value Quadrant SVG (Tuition Tier X vs Score Y, bubble radius ~ sqrt(N), collision-avoided labels)
-    const W = 640, H = 272, padL = 44, padR = 20, padT = 30, padB = 34;
+    // Value Quadrant SVG: adapt coordinate space to viewport so text stays native-crisp on portrait phones & desktop
+    const W = isNarrow ? 360 : 640;
+    const H = isNarrow ? 248 : 272;
+    const padL = isNarrow ? 34 : 44;
+    const padR = isNarrow ? 12 : 20;
+    const padT = 30, padB = isNarrow ? 30 : 34;
     const pW = W - padL - padR, pH = H - padT - padB;
     const scVals = ranked.map(it => it.row.score).concat([bInfo.mu0]);
     const minY = Math.min(...scVals) - 0.35;
@@ -2486,11 +2621,13 @@ function renderFavCompareModal() {
     const yBase = yVal(bInfo.mu0);
     const xMidCost = xBand(2.0); // €9k divider between T1/T2 (affordable) and T3+
 
-    const tierLabels = ['<€5k', '€5k–9k', '€9k–15k', '€15k–23k', '>€23k'];
+    const tierLabels = isNarrow ? ['<5k', '5–9k', '9–15k', '15–23k', '>23k'] : ['<€5k', '€5k–9k', '€9k–15k', '€15k–23k', '>€23k'];
     const nodes = ranked.map(it => {
       const r = it.row;
       const annN = (bKey === '24_25_26' || bKey === '25_26') ? (r.N / Math.max(1, (r.yi || []).length)) : r.N;
-      const rad = Math.max(6.5, Math.min(13.5, 4.5 + Math.sqrt(annN) * 0.52));
+      const rad = isNarrow
+        ? Math.max(5.5, Math.min(10.5, 4.0 + Math.sqrt(annN) * 0.38))
+        : Math.max(6.5, Math.min(13.5, 4.5 + Math.sqrt(annN) * 0.52));
       const bx = feeToBandPos(it.feeMid, it.s.f);
       return { it, cx: xBand(bx), cy: yVal(r.score), rad };
     });
@@ -2500,21 +2637,50 @@ function renderFavCompareModal() {
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[j].cx - nodes[i].cx;
         const dy = nodes[j].cy - nodes[i].cy;
-        if (Math.hypot(dx, dy) < 14) {
-          nodes[i].cx = Math.max(padL + 10, nodes[i].cx - 7);
-          nodes[j].cx = Math.min(W - padR - 10, nodes[j].cx + 7);
+        if (Math.hypot(dx, dy) < (isNarrow ? 12 : 14)) {
+          nodes[i].cx = Math.max(padL + 8, nodes[i].cx - 6);
+          nodes[j].cx = Math.min(W - padR - 8, nodes[j].cx + 6);
         }
       }
     }
-    // Label placement with vertical collision nudging
+    // Label placement with text-width-aware side flipping & interval collision avoidance
+    const lblFs = isNarrow ? 10 : 11;
+    const estTextW = (txt, fs) => {
+      let w = 0;
+      for (const ch of txt) w += ch.charCodeAt(0) > 255 ? fs * 1.04 : fs * 0.62;
+      return w + 4;
+    };
     const labeled = nodes.map(n => {
-      const toLeft = n.cx > W - 125;
-      return { ...n, lx: toLeft ? n.cx - n.rad - 5 : n.cx + n.rad + 5, ly: Math.max(padT + 22, Math.min(H - padB - 6, n.cy + 4)), anchor: toLeft ? 'end' : 'start' };
+      let qName = n.it.shortName;
+      if (isNarrow && qName.length > 10) qName = qName.slice(0, 9) + '…';
+      const lblText = `${qName} ${n.it.row.score.toFixed(2)}`;
+      const estW = estTextW(lblText, lblFs);
+      const rightX = n.cx + n.rad + 4;
+      const leftX = n.cx - n.rad - 4;
+      const fitsRight = (rightX + estW) <= (W - padR - 2);
+      const fitsLeft = (leftX - estW) >= (padL + 2);
+      let anchor = 'start', lx = rightX, ly = n.cy + 4;
+      if (fitsRight) {
+        anchor = 'start'; lx = rightX;
+      } else if (fitsLeft) {
+        anchor = 'end'; lx = leftX;
+      } else if ((leftX - padL) >= (W - padR - rightX)) {
+        anchor = 'end'; lx = Math.max(padL + estW + 2, leftX);
+        if (lx > n.cx - n.rad) ly = n.cy - n.rad - 4;
+      } else {
+        anchor = 'start'; lx = Math.min(W - padR - estW - 2, rightX);
+        if (lx < n.cx + n.rad) ly = n.cy - n.rad - 4;
+      }
+      ly = Math.max(padT + 22, Math.min(H - padB - 5, ly));
+      const x0 = anchor === 'start' ? lx : lx - estW;
+      const x1 = anchor === 'start' ? lx + estW : lx;
+      return { ...n, lblText, lx, ly, anchor, x0, x1 };
     }).sort((a, b) => a.ly - b.ly);
     for (let i = 1; i < labeled.length; i++) {
       for (let j = 0; j < i; j++) {
-        if (Math.abs(labeled[i].lx - labeled[j].lx) < 88 && Math.abs(labeled[i].ly - labeled[j].ly) < 13) {
-          labeled[i].ly = Math.min(H - padB - 6, labeled[j].ly + 13.5);
+        const horizOverlap = Math.min(labeled[i].x1, labeled[j].x1) > Math.max(labeled[i].x0, labeled[j].x0) - 4;
+        if (horizOverlap && Math.abs(labeled[i].ly - labeled[j].ly) < 13) {
+          labeled[i].ly = Math.min(H - padB - 5, labeled[j].ly + 13.5);
         }
       }
     }
@@ -2530,20 +2696,20 @@ function renderFavCompareModal() {
       </div>
       <svg class="vq-svg" viewBox="0 0 ${W} ${H}">
         <rect x="${padL}" y="${padT}" width="${(xMidCost - padL).toFixed(1)}" height="${Math.max(0, yBase - padT).toFixed(1)}" fill="#ecfdf5" opacity=".75"/>
-        <text x="${padL + 7}" y="${padT + 12}" font-size="10.5" font-weight="700" fill="#047857">高分高性价比区 (≤€9k 且高于基准)</text>
-        <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end" font-size="10" fill="#64748b">高分国际大都会/顶奢区</text>
+        <text x="${padL + 6}" y="${padT + 12}" font-size="${isNarrow ? 9.5 : 10.5}" font-weight="700" fill="#047857">${isNarrow ? '高性价比区 (≤€9k)' : '高分高性价比区 (≤€9k 且高于基准)'}</text>
+        <text x="${W - padR - 5}" y="${padT + 12}" text-anchor="end" font-size="${isNarrow ? 9 : 10}" fill="#64748b">${isNarrow ? '高学费国际区' : '高分国际大都会/顶奢区'}</text>
         ${[1,2,3,4].map(i => `<line x1="${xBand(i).toFixed(1)}" y1="${padT}" x2="${xBand(i).toFixed(1)}" y2="${H-padB}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`).join('')}
         ${yTicks.map(v => `
           <line x1="${padL}" y1="${yVal(v).toFixed(1)}" x2="${W-padR}" y2="${yVal(v).toFixed(1)}" stroke="#e2e8f0"/>
-          <text x="${padL-6}" y="${(yVal(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v.toFixed(1)}</text>
+          <text x="${padL-5}" y="${(yVal(v)+3.5).toFixed(1)}" text-anchor="end" font-size="${isNarrow ? 9.5 : 10}" fill="#94a3b8">${v.toFixed(1)}</text>
         `).join('')}
         <line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${W-padR}" y2="${yBase.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4"/>
         <text x="${W-padR-4}" y="${(yBase-4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">基准 ${bInfo.mu0.toFixed(2)}</text>
-        ${tierLabels.map((lbl, i) => `<text x="${xBand(i + 0.5).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${lbl}</text>`).join('')}
+        ${tierLabels.map((lbl, i) => `<text x="${xBand(i + 0.5).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="${isNarrow ? 10 : 10.5}" font-weight="600" fill="#475569">${lbl}</text>`).join('')}
         ${labeled.map(n => `<g class="vq-node" data-open-sid="${n.it.id}">
           <title>${n.it.s.n} · 精算分 ${n.it.row.score.toFixed(2)} (#${n.it.row.rank}) · ${n.it.s.ft} · N=${n.it.row.N}</title>
           <circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${n.rad.toFixed(1)}" fill="${n.it.col}" fill-opacity=".82" stroke="#fff" stroke-width="1.6"/>
-          <text x="${n.lx.toFixed(1)}" y="${n.ly.toFixed(1)}" text-anchor="${n.anchor}" font-size="11" font-weight="700" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" paint-order="stroke">${n.it.shortName} ${n.it.row.score.toFixed(2)}</text>
+          <text x="${n.lx.toFixed(1)}" y="${n.ly.toFixed(1)}" text-anchor="${n.anchor}" font-size="${lblFs}" font-weight="700" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" paint-order="stroke">${n.lblText}</text>
         </g>`).join('')}
       </svg>
     </div>`;
@@ -2559,6 +2725,7 @@ function renderFavCompareModal() {
       return (b.row.score - a.row.score) || (b.row.N - a.row.N);
     });
     const ordered = sortedRanked.concat(unranked);
+    const shortBoardLbl = bKey === '2026' ? '26单年' : (bKey === '25_26' ? '25+26' : '24–26');
     lowerHtml = `<div class="cmp-cards">${ordered.map((it, idx) => {
       const r = it.row;
       const isLowestFee = bestFee !== null && Math.abs(it.feeMid - bestFee) < 0.01;
@@ -2605,12 +2772,12 @@ function renderFavCompareModal() {
           <button class="cmp-rm-btn" type="button" data-rm-fav="${it.id}">移出</button>
         </div>
         <div class="cmp-card-grid">
-          <div class="cmp-cell">
-            <div class="cmp-cell-lbl"><span>精算分 (${boardNameMap[bKey]})</span>${deltaHtml}</div>
+          <div class="cmp-cell cmp-cell-score">
+            <div class="cmp-cell-lbl"><span>精算分<span class="hide-sm"> (${shortBoardLbl})</span></span>${deltaHtml}</div>
             <div class="mono"><span class="cmp-score-big">${r.score.toFixed(2)}</span> <span style="font-size:11px;color:#475569;">全网 #${r.rank}</span></div>
             <div class="ci-sub mono">95% CI ${r.ci_lo.toFixed(2)}–${r.ci_hi.toFixed(2)}</div>
           </div>
-          <div class="cmp-cell">
+          <div class="cmp-cell cmp-cell-dist">
             <div class="cmp-cell-lbl"><span>五档结构 (TB · B+ · 过)</span>${isBestTB ? '<span class="cmp-best-tag">TB最高</span>' : ''}</div>
             <div class="dist-bar" style="height:8px;margin-bottom:4px;">
               <span class="db-tb" style="width:${r.TB}%"></span>
@@ -2625,11 +2792,11 @@ function renderFavCompareModal() {
               <span>过 <b>${r.R.toFixed(0)}%</b></span>
             </div>
           </div>
-          <div class="cmp-cell">
+          <div class="cmp-cell cmp-cell-trend">
             <div class="cmp-cell-lbl"><span>24→26 裸均走势</span><span>${yrTag}</span></div>
             <div class="cmp-mini-line">${spark.svg}${spark.valsHtml}</div>
           </div>
-          <div class="cmp-cell">
+          <div class="cmp-cell cmp-cell-size">
             <div class="cmp-cell-lbl"><span>规模与离散 σ</span>${isBestSg ? '<span class="cmp-best-tag">最整齐</span>' : ''}</div>
             <div class="mono" style="font-size:12.5px;font-weight:700;color:var(--navy);">N = ${r.N} <span style="font-weight:500;font-size:11px;color:#64748b;">${bKey==='2026'?'人':'人次'}</span></div>
             <div class="mono" style="font-size:11px;margin-top:2px;">σ ${r.sg.toFixed(2)} <span class="sigma-tag ${sgCls}" style="margin-top:0;">${sgText}</span></div>
@@ -2861,6 +3028,16 @@ favBodyEl.addEventListener('change', e => {
   if (e.target && e.target.id === 'cmpSortSelect') {
     cmpState.sort = e.target.value;
     renderFavCompareModal();
+  }
+});
+let _lastCmpNarrow = typeof window !== 'undefined' && window.innerWidth <= 680;
+window.addEventListener('resize', () => {
+  const nowNarrow = window.innerWidth <= 680;
+  if (nowNarrow !== _lastCmpNarrow) {
+    _lastCmpNarrow = nowNarrow;
+    if (document.getElementById('favModal').classList.contains('open')) {
+      renderFavCompareModal();
+    }
   }
 });
 
